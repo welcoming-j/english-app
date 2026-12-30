@@ -28,6 +28,15 @@ let currentView = 'home'; // 'home' | 'day' | 'other'
 let noticeMessage = '';
 let syncedUid = null;
 
+function escapeHtml(text) {
+  return String(text ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function setNotice(message) {
   noticeMessage = message;
   const existing = document.getElementById('app-notice');
@@ -64,7 +73,7 @@ function renderNoticeHtml() {
   if (!noticeMessage) return '';
   return `
     <div id="app-notice" class="notice-banner" role="alert">
-      <span class="notice-text">${noticeMessage}</span>
+      <span class="notice-text">${escapeHtml(noticeMessage)}</span>
       <button type="button" class="notice-close" aria-label="안내 닫기">닫기</button>
     </div>
   `;
@@ -87,7 +96,7 @@ function renderAuthBarHtml() {
     const label = currentUser.displayName || currentUser.email || '로그인됨';
     return `
       <div class="auth-bar" aria-label="계정 상태">
-        <span class="auth-user">${label}</span>
+        <span class="auth-user">${escapeHtml(label)}</span>
         <button type="button" class="auth-btn" id="logout-btn">
           로그아웃
         </button>
@@ -158,12 +167,12 @@ function renderHome() {
       <button
         type="button"
         class="course-card"
-        data-course-id="${course.id}"
+        data-course-id="${escapeHtml(course.id)}"
       >
-        <span class="course-name">${course.name}</span>
-        <span class="course-desc">${course.description}</span>
+        <span class="course-name">${escapeHtml(course.name)}</span>
+        <span class="course-desc">${escapeHtml(course.description)}</span>
         <span class="course-meta">
-          수준: ${info.level.label} · 외운 단어 ${info.memorized}개 · 복습 ${info.dueToday}개
+          수준: ${escapeHtml(info.level.label)} · 외운 단어 ${Number(info.memorized)}개 · 복습 ${Number(info.dueToday)}개
         </span>
       </button>
     `;
@@ -180,15 +189,15 @@ function renderHome() {
       <section class="home-stats" aria-label="학습 현황 요약">
         <div class="stat-box">
           <span class="stat-label">수준</span>
-          <span class="stat-value">${summary.overallLevelLabel}</span>
+          <span class="stat-value">${escapeHtml(summary.overallLevelLabel)}</span>
         </div>
         <div class="stat-box">
           <span class="stat-label">외운 단어</span>
-          <span class="stat-value">${summary.memorizedTotal}개</span>
+          <span class="stat-value">${Number(summary.memorizedTotal)}개</span>
         </div>
         <div class="stat-box">
           <span class="stat-label">오늘 복습</span>
-          <span class="stat-value">${summary.dueTodayTotal}개</span>
+          <span class="stat-value">${Number(summary.dueTodayTotal)}개</span>
         </div>
       </section>
       <section class="course-grid" aria-label="과정 선택">
@@ -279,8 +288,8 @@ async function renderDaySelect() {
         </button>
       </div>
       <header class="page-header">
-        <h1 class="page-title">${selectedCourse.name} · Day 선택</h1>
-        <p class="page-subtitle">${selectedCourse.description}</p>
+        <h1 class="page-title">${escapeHtml(selectedCourse.name)} · Day 선택</h1>
+        <p class="page-subtitle">${escapeHtml(selectedCourse.description)}</p>
       </header>
       <section class="day-placeholder" aria-live="polite">
         단어 목록을 불러오는 중입니다...
@@ -314,10 +323,11 @@ async function renderDaySelect() {
       .map((day) => {
         const count = allWords.filter((item) => item.day === day).length;
         const isDone = completedDays.includes(day);
+        const safeDay = Number(day);
         return `
           <div class="day-card">
             <div class="day-card-info">
-              <span class="day-title">Day ${day} ${isDone ? '✓' : ''}</span>
+              <span class="day-title">Day ${safeDay} ${isDone ? '✓' : ''}</span>
               <span class="day-count">${count}개</span>
             </div>
             <div class="day-card-actions">
@@ -325,7 +335,7 @@ async function renderDaySelect() {
                 type="button"
                 class="day-action-btn"
                 data-action="study"
-                data-day="${day}"
+                data-day="${safeDay}"
               >
                 단어 카드
               </button>
@@ -333,7 +343,7 @@ async function renderDaySelect() {
                 type="button"
                 class="day-action-btn day-action-quiz"
                 data-action="quiz"
-                data-day="${day}"
+                data-day="${safeDay}"
               >
                 뜻 퀴즈
               </button>
@@ -362,8 +372,8 @@ async function renderDaySelect() {
           id="today-study-btn"
           ${todayCount === 0 ? 'disabled' : ''}
         >
-          <span class="course-name">오늘의 학습 · ${todayPlan.levelInfo.label}</span>
-          <span class="course-desc">${todaySub}</span>
+          <span class="course-name">오늘의 학습 · ${escapeHtml(todayPlan.levelInfo.label)}</span>
+          <span class="course-desc">${escapeHtml(todaySub)}</span>
         </button>
       </section>
       <section class="day-grid" aria-label="Day 목록">
