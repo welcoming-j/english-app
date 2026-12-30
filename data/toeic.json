@@ -1,0 +1,122 @@
+[
+  {
+    "word": "schedule",
+    "meaning": "일정, 일정을 잡다",
+    "example": "Let us schedule the team meeting for Tuesday morning.",
+    "day": 1
+  },
+  {
+    "word": "invoice",
+    "meaning": "청구서, 송장",
+    "example": "Please send the updated invoice to the accounting team.",
+    "day": 1
+  },
+  {
+    "word": "confirm",
+    "meaning": "확인하다, 확정하다",
+    "example": "Could you confirm your attendance by Friday afternoon?",
+    "day": 1
+  },
+  {
+    "word": "deadline",
+    "meaning": "마감 기한",
+    "example": "We submitted the design proposal ahead of the deadline.",
+    "day": 1
+  },
+  {
+    "word": "approve",
+    "meaning": "승인하다, 찬성하다",
+    "example": "The director will approve the travel budget tomorrow.",
+    "day": 1
+  },
+  {
+    "word": "refund",
+    "meaning": "환불, 환불하다",
+    "example": "Customers may request a full refund within fourteen days.",
+    "day": 1
+  },
+  {
+    "word": "submit",
+    "meaning": "제출하다",
+    "example": "All applicants must submit their forms online.",
+    "day": 1
+  },
+  {
+    "word": "available",
+    "meaning": "이용 가능한, 시간이 되는",
+    "example": "The conference room is available after three o'clock.",
+    "day": 1
+  },
+  {
+    "word": "revise",
+    "meaning": "수정하다, 개정하다",
+    "example": "We need to revise the user guide before the release.",
+    "day": 1
+  },
+  {
+    "word": "expense",
+    "meaning": "비용, 지출",
+    "example": "Keep every receipt to claim your business travel expense.",
+    "day": 1
+  },
+  {
+    "word": "collaborate",
+    "meaning": "협력하다, 공동 작업하다",
+    "example": "Two departments will collaborate on the autumn campaign.",
+    "day": 2
+  },
+  {
+    "word": "inventory",
+    "meaning": "재고, 재고 목록",
+    "example": "Staff check the warehouse inventory at the end of each month.",
+    "day": 2
+  },
+  {
+    "word": "postpone",
+    "meaning": "연기하다, 미루다",
+    "example": "They decided to postpone the outdoor event due to wind.",
+    "day": 2
+  },
+  {
+    "word": "efficient",
+    "meaning": "효율적인",
+    "example": "The new filing system provides a faster and more efficient workflow.",
+    "day": 2
+  },
+  {
+    "word": "notify",
+    "meaning": "알리다, 통지하다",
+    "example": "Please notify reception when your guest arrives.",
+    "day": 2
+  },
+  {
+    "word": "contract",
+    "meaning": "계약, 계약서",
+    "example": "Both companies signed the service contract this morning.",
+    "day": 2
+  },
+  {
+    "word": "expand",
+    "meaning": "확장하다, 넓히다",
+    "example": "The bakery plans to expand into two nearby towns.",
+    "day": 2
+  },
+  {
+    "word": "qualified",
+    "meaning": "자격을 갖춘",
+    "example": "We are looking for a qualified technician for night shifts.",
+    "day": 2
+  },
+  {
+    "word": "guarantee",
+    "meaning": "보장하다, 보증",
+    "example": "This appliance comes with a two-year repair guarantee.",
+    "day": 2
+  },
+  {
+    "word": "inspect",
+    "meaning": "점검하다, 검사하다",
+    "example": "Engineers inspect the equipment before every shift.",
+    "day": 2
+  }
+]

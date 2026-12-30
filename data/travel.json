@@ -1,0 +1,122 @@
+[
+  {
+    "word": "Check in, please.",
+    "meaning": "체크인 부탁합니다.",
+    "example": "Check in, please. Here is my passport and reservation.",
+    "day": 1
+  },
+  {
+    "word": "Where is the gate?",
+    "meaning": "탑승구가 어디인가요?",
+    "example": "Excuse me, where is the gate for flight 204?",
+    "day": 1
+  },
+  {
+    "word": "How much is this?",
+    "meaning": "이거 얼마인가요?",
+    "example": "How much is this postcard with the city map?",
+    "day": 1
+  },
+  {
+    "word": "A window seat, please.",
+    "meaning": "창가 자리로 부탁합니다.",
+    "example": "I would like a window seat, please, if one is open.",
+    "day": 1
+  },
+  {
+    "word": "One ticket to downtown.",
+    "meaning": "시내행 표 한 장 주세요.",
+    "example": "One ticket to downtown on the next express bus, please.",
+    "day": 1
+  },
+  {
+    "word": "Could you speak slowly?",
+    "meaning": "천천히 말씀해 주시겠어요?",
+    "example": "Sorry, could you speak slowly so I can follow?",
+    "day": 1
+  },
+  {
+    "word": "Is Wi-Fi free here?",
+    "meaning": "여기 와이파이가 무료인가요?",
+    "example": "Is Wi-Fi free here, or do I need a password?",
+    "day": 1
+  },
+  {
+    "word": "The bill, please.",
+    "meaning": "계산서 부탁합니다.",
+    "example": "We are finished with dinner. The bill, please.",
+    "day": 1
+  },
+  {
+    "word": "Can I pay by card?",
+    "meaning": "카드로 결제할 수 있나요?",
+    "example": "Can I pay by card, or do you only take cash?",
+    "day": 1
+  },
+  {
+    "word": "Where is the restroom?",
+    "meaning": "화장실이 어디인가요?",
+    "example": "Excuse me, where is the restroom on this floor?",
+    "day": 1
+  },
+  {
+    "word": "I lost my bag.",
+    "meaning": "가방을 잃어버렸어요.",
+    "example": "I lost my bag near the station exit ten minutes ago.",
+    "day": 2
+  },
+  {
+    "word": "Can you take a photo?",
+    "meaning": "사진 좀 찍어 주시겠어요?",
+    "example": "Can you take a photo of us in front of the fountain?",
+    "day": 2
+  },
+  {
+    "word": "Keep my luggage, please.",
+    "meaning": "짐을 맡아 주세요.",
+    "example": "Could you keep my luggage, please, until check-in time?",
+    "day": 2
+  },
+  {
+    "word": "What time is check-out?",
+    "meaning": "체크아웃이 몇 시인가요?",
+    "example": "What time is check-out tomorrow morning?",
+    "day": 2
+  },
+  {
+    "word": "Does this bus go there?",
+    "meaning": "이 버스가 거기에 가나요?",
+    "example": "Does this bus go there, or should I transfer?",
+    "day": 2
+  },
+  {
+    "word": "No ice, please.",
+    "meaning": "얼음은 빼 주세요.",
+    "example": "I will have an iced tea with no ice, please.",
+    "day": 2
+  },
+  {
+    "word": "Is this seat taken?",
+    "meaning": "이 자리 주인이 있나요?",
+    "example": "Excuse me, is this seat taken, or may I sit here?",
+    "day": 2
+  },
+  {
+    "word": "I need a pharmacy.",
+    "meaning": "약국이 필요해요.",
+    "example": "I need a pharmacy nearby to buy cold medicine.",
+    "day": 2
+  },
+  {
+    "word": "Write it down, please.",
+    "meaning": "여기에 적어 주세요.",
+    "example": "Write it down, please, so I can show the driver.",
+    "day": 2
+  },
+  {
+    "word": "Have a safe trip!",
+    "meaning": "안전한 여행 되세요!",
+    "example": "Thank you for your help, and have a safe trip!",
+    "day": 2
+  }
+]
