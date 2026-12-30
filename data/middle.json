@@ -1,122 +1,1082 @@
 [
   {
+    "id": "m001",
     "word": "habit",
     "meaning": "습관, 버릇",
     "example": "Reading before sleep is a good habit.",
+    "exampleKo": "자기 전에 책을 읽는 것은 좋은 습관이다.",
+    "answer": "habit",
     "day": 1
   },
   {
+    "id": "m002",
     "word": "promise",
     "meaning": "약속, 약속하다",
     "example": "I will keep my promise to call you tonight.",
+    "exampleKo": "오늘 밤 너에게 전화하겠다는 약속을 지킬게.",
+    "answer": "promise",
     "day": 1
   },
   {
+    "id": "m003",
     "word": "bridge",
     "meaning": "다리, 교량",
     "example": "We walked across the old stone bridge.",
+    "exampleKo": "우리는 오래된 돌다리를 건너 걸었다.",
+    "answer": "bridge",
     "day": 1
   },
   {
+    "id": "m004",
     "word": "quiet",
     "meaning": "조용한",
     "example": "Please stay quiet inside the library.",
+    "exampleKo": "도서관 안에서는 조용히 해 주세요.",
+    "answer": "quiet",
     "day": 1
   },
   {
+    "id": "m005",
     "word": "choose",
     "meaning": "고르다, 선택하다",
     "example": "You can choose any seat by the window.",
+    "exampleKo": "창가 쪽 아무 자리나 고를 수 있어요.",
+    "answer": "choose",
     "day": 1
   },
   {
+    "id": "m006",
     "word": "weather",
     "meaning": "날씨",
     "example": "The weather looks clear enough for a picnic.",
+    "exampleKo": "날씨가 소풍 가기에 충분히 맑아 보인다.",
+    "answer": "weather",
     "day": 1
   },
   {
+    "id": "m007",
     "word": "neighbor",
     "meaning": "이웃",
     "example": "Our next-door neighbor grows tomatoes in pots.",
+    "exampleKo": "우리 옆집 이웃은 화분에 토마토를 키운다.",
+    "answer": "neighbor",
     "day": 1
   },
   {
+    "id": "m008",
     "word": "borrow",
     "meaning": "빌리다",
     "example": "May I borrow your eraser for a minute?",
+    "exampleKo": "잠깐 지우개를 빌려도 될까요?",
+    "answer": "borrow",
     "day": 1
   },
   {
+    "id": "m009",
     "word": "arrive",
     "meaning": "도착하다",
     "example": "The school bus will arrive at eight.",
+    "exampleKo": "스쿨버스는 8시에 도착할 것이다.",
+    "answer": "arrive",
     "day": 1
   },
   {
+    "id": "m010",
     "word": "share",
     "meaning": "나누다, 함께 쓰다",
     "example": "Let us share the umbrella in the rain.",
+    "exampleKo": "빗속에서 우산을 함께 쓰자.",
+    "answer": "share",
     "day": 1
   },
   {
+    "id": "m011",
     "word": "mistake",
     "meaning": "실수",
     "example": "Everyone can learn from a small mistake.",
+    "exampleKo": "누구나 작은 실수로부터 배울 수 있다.",
+    "answer": "mistake",
     "day": 2
   },
   {
+    "id": "m012",
     "word": "hungry",
     "meaning": "배고픈",
     "example": "I feel hungry after playing soccer.",
+    "exampleKo": "축구를 하고 나니 배가 고프다.",
+    "answer": "hungry",
     "day": 2
   },
   {
+    "id": "m013",
     "word": "collect",
     "meaning": "모으다, 수집하다",
     "example": "She likes to collect colorful leaves in autumn.",
+    "exampleKo": "그녀는 가을에 알록달록한 나뭇잎을 모으는 것을 좋아한다.",
+    "answer": "collect",
     "day": 2
   },
   {
+    "id": "m014",
     "word": "present",
     "meaning": "선물, 현재의",
     "example": "He wrapped a small present for his sister.",
+    "exampleKo": "그는 여동생을 위해 작은 선물을 포장했다.",
+    "answer": "present",
     "day": 2
   },
   {
+    "id": "m015",
     "word": "explain",
     "meaning": "설명하다",
     "example": "Can you explain this math step again?",
+    "exampleKo": "이 수학 풀이 과정을 다시 설명해 줄 수 있나요?",
+    "answer": "explain",
     "day": 2
   },
   {
+    "id": "m016",
     "word": "safety",
     "meaning": "안전",
     "example": "Wearing a helmet is important for your safety.",
+    "exampleKo": "헬멧을 쓰는 것은 안전을 위해 중요하다.",
+    "answer": "safety",
     "day": 2
   },
   {
+    "id": "m017",
     "word": "invite",
     "meaning": "초대하다",
     "example": "We plan to invite five friends to dinner.",
+    "exampleKo": "우리는 저녁 식사에 친구 다섯 명을 초대할 계획이다.",
+    "answer": "invite",
     "day": 2
   },
   {
+    "id": "m018",
     "word": "bright",
     "meaning": "밝은, 환한",
     "example": "The morning sun made the classroom bright.",
+    "exampleKo": "아침 햇살이 교실을 환하게 만들었다.",
+    "answer": "bright",
     "day": 2
   },
   {
+    "id": "m019",
     "word": "travel",
     "meaning": "여행하다, 이동하다",
     "example": "My family will travel by train this weekend.",
+    "exampleKo": "우리 가족은 이번 주말에 기차로 여행할 것이다.",
+    "answer": "travel",
     "day": 2
   },
   {
+    "id": "m020",
     "word": "remember",
     "meaning": "기억하다",
     "example": "Do you remember the name of that song?",
+    "exampleKo": "그 노래 제목을 기억하나요?",
+    "answer": "remember",
     "day": 2
+  },
+  {
+    "id": "m021",
+    "word": "able",
+    "meaning": "할 수 있는, 유능한",
+    "example": "She is able to swim across the pool.",
+    "exampleKo": "그녀는 수영장을 가로질러 헤엄칠 수 있다.",
+    "answer": "able",
+    "day": 3
+  },
+  {
+    "id": "m022",
+    "word": "accept",
+    "meaning": "받아들이다, 수락하다",
+    "example": "He was glad to accept the kind offer.",
+    "exampleKo": "그는 친절한 제안을 기쁘게 수락했다.",
+    "answer": "accept",
+    "day": 3
+  },
+  {
+    "id": "m023",
+    "word": "accident",
+    "meaning": "사고, 우연",
+    "example": "No one was hurt in the minor car accident.",
+    "exampleKo": "그 가벼운 자동차 사고로 다친 사람은 없었다.",
+    "answer": "accident",
+    "day": 3
+  },
+  {
+    "id": "m024",
+    "word": "achieve",
+    "meaning": "이루다, 달성하다",
+    "example": "With steady effort, you can achieve your goal.",
+    "exampleKo": "꾸준히 노력하면 목표를 이룰 수 있다.",
+    "answer": "achieve",
+    "day": 3
+  },
+  {
+    "id": "m025",
+    "word": "admire",
+    "meaning": "존경하다, 감탄하다",
+    "example": "Many students admire her calm leadership.",
+    "exampleKo": "많은 학생들이 그녀의 차분한 리더십을 존경한다.",
+    "answer": "admire",
+    "day": 3
+  },
+  {
+    "id": "m026",
+    "word": "advice",
+    "meaning": "조언, 충고",
+    "example": "My teacher gave me helpful advice on reading.",
+    "exampleKo": "선생님께서 독서에 관한 유용한 조언을 해 주셨다.",
+    "answer": "advice",
+    "day": 3
+  },
+  {
+    "id": "m027",
+    "word": "advise",
+    "meaning": "조언하다, 권하다",
+    "example": "Doctors advise us to drink enough water daily.",
+    "exampleKo": "의사들은 매일 물을 충분히 마시라고 권한다.",
+    "answer": "advise",
+    "day": 3
+  },
+  {
+    "id": "m028",
+    "word": "afford",
+    "meaning": "~할 여유가 되다",
+    "example": "We cannot afford a new bicycle right now.",
+    "exampleKo": "우리는 지금 당장 새 자전거를 살 여유가 없다.",
+    "answer": "afford",
+    "day": 3
+  },
+  {
+    "id": "m029",
+    "word": "airport",
+    "meaning": "공항",
+    "example": "They arrived at the airport two hours early.",
+    "exampleKo": "그들은 공항에 두 시간 일찍 도착했다.",
+    "answer": "airport",
+    "day": 3
+  },
+  {
+    "id": "m030",
+    "word": "alarm",
+    "meaning": "알람, 경보",
+    "example": "I set my morning alarm for six thirty.",
+    "exampleKo": "나는 아침 알람을 6시 30분으로 맞추었다.",
+    "answer": "alarm",
+    "day": 3
+  },
+  {
+    "id": "m031",
+    "word": "alive",
+    "meaning": "살아 있는",
+    "example": "The small plant stayed alive through the winter.",
+    "exampleKo": "그 작은 식물은 겨울 내내 살아남았다.",
+    "answer": "alive",
+    "day": 3
+  },
+  {
+    "id": "m032",
+    "word": "allow",
+    "meaning": "허락하다, 허용하다",
+    "example": "The museum does not allow flash photos inside.",
+    "exampleKo": "박물관 안에서는 플래시 촬영이 허용되지 않는다.",
+    "answer": "allow",
+    "day": 3
+  },
+  {
+    "id": "m033",
+    "word": "aloud",
+    "meaning": "소리 내어, 큰 소리로",
+    "example": "Please read the short poem aloud to the class.",
+    "exampleKo": "반 친구들 앞에서 그 짧은 시를 소리 내어 읽어 주세요.",
+    "answer": "aloud",
+    "day": 3
+  },
+  {
+    "id": "m034",
+    "word": "although",
+    "meaning": "비록 ~일지라도",
+    "example": "Although it rained, we enjoyed the walk.",
+    "exampleKo": "비가 왔지만 우리는 산책을 즐겼다.",
+    "answer": "Although",
+    "day": 3
+  },
+  {
+    "id": "m035",
+    "word": "amaze",
+    "meaning": "놀라게 하다",
+    "example": "Her quick drawing skills never fail to amaze me.",
+    "exampleKo": "그녀의 빠른 그림 실력은 언제나 나를 놀라게 한다.",
+    "answer": "amaze",
+    "day": 3
+  },
+  {
+    "id": "m036",
+    "word": "ambulance",
+    "meaning": "구급차",
+    "example": "An ambulance reached the park within five minutes.",
+    "exampleKo": "구급차가 5분 만에 공원에 도착했다.",
+    "answer": "ambulance",
+    "day": 3
+  },
+  {
+    "id": "m037",
+    "word": "among",
+    "meaning": "~ 사이에, ~ 가운데",
+    "example": "We found a quiet bench among the tall trees.",
+    "exampleKo": "우리는 큰 나무들 사이에서 조용한 벤치를 찾았다.",
+    "answer": "among",
+    "day": 3
+  },
+  {
+    "id": "m038",
+    "word": "amount",
+    "meaning": "양, 금액",
+    "example": "Add a small amount of salt to the soup.",
+    "exampleKo": "수프에 소금을 적은 양만 넣으세요.",
+    "answer": "amount",
+    "day": 3
+  },
+  {
+    "id": "m039",
+    "word": "anger",
+    "meaning": "화, 분노",
+    "example": "Take a deep breath to calm your anger.",
+    "exampleKo": "화를 가라앉히려면 깊게 숨을 들이마시세요.",
+    "answer": "anger",
+    "day": 3
+  },
+  {
+    "id": "m040",
+    "word": "announce",
+    "meaning": "발표하다, 알리다",
+    "example": "The principal will announce the winners today.",
+    "exampleKo": "교장 선생님께서 오늘 수상자를 발표하실 것이다.",
+    "answer": "announce",
+    "day": 3
+  },
+  {
+    "id": "m041",
+    "word": "annoy",
+    "meaning": "짜증 나게 하다, 성가시게 하다",
+    "example": "Loud noises outside can annoy the neighbors.",
+    "exampleKo": "밖의 큰 소음은 이웃들을 성가시게 할 수 있다.",
+    "answer": "annoy",
+    "day": 4
+  },
+  {
+    "id": "m042",
+    "word": "anxious",
+    "meaning": "불안해하는, 걱정하는",
+    "example": "He felt anxious before his first piano recital.",
+    "exampleKo": "그는 첫 피아노 발표회를 앞두고 불안감을 느꼈다.",
+    "answer": "anxious",
+    "day": 4
+  },
+  {
+    "id": "m043",
+    "word": "appear",
+    "meaning": "나타나다, ~처럼 보이다",
+    "example": "Bright stars appear in the clear night sky.",
+    "exampleKo": "맑은 밤하늘에 밝은 별들이 나타난다.",
+    "answer": "appear",
+    "day": 4
+  },
+  {
+    "id": "m044",
+    "word": "appreciate",
+    "meaning": "감사하다, 진가를 인정하다",
+    "example": "I truly appreciate your help with the boxes.",
+    "exampleKo": "상자 옮기는 것을 도와주셔서 진심으로 감사합니다.",
+    "answer": "appreciate",
+    "day": 4
+  },
+  {
+    "id": "m045",
+    "word": "approach",
+    "meaning": "다가가다, 접근하다",
+    "example": "Walk slowly when you approach a shy puppy.",
+    "exampleKo": "수줍어하는 강아지에게 다가갈 때는 천천히 걸으세요.",
+    "answer": "approach",
+    "day": 4
+  },
+  {
+    "id": "m046",
+    "word": "argue",
+    "meaning": "다투다, 주장하다",
+    "example": "Brothers sometimes argue over small things.",
+    "exampleKo": "형제들은 가끔 사소한 일로 다투기도 한다.",
+    "answer": "argue",
+    "day": 4
+  },
+  {
+    "id": "m047",
+    "word": "army",
+    "meaning": "군대, 육군",
+    "example": "Her older brother joined the army last spring.",
+    "exampleKo": "그녀의 오빠는 지난봄에 군대에 입대했다.",
+    "answer": "army",
+    "day": 4
+  },
+  {
+    "id": "m048",
+    "word": "arrange",
+    "meaning": "정리하다, 마련하다",
+    "example": "Let us arrange the chairs in a neat circle.",
+    "exampleKo": "의자들을 깔끔한 원형으로 배치합시다.",
+    "answer": "arrange",
+    "day": 4
+  },
+  {
+    "id": "m049",
+    "word": "asleep",
+    "meaning": "잠든",
+    "example": "The baby fell asleep during the car ride.",
+    "exampleKo": "아기는 차를 타고 가는 동안 잠이 들었다.",
+    "answer": "asleep",
+    "day": 4
+  },
+  {
+    "id": "m050",
+    "word": "attack",
+    "meaning": "공격, 공격하다",
+    "example": "The castle walls protected the town from attack.",
+    "exampleKo": "성벽이 마을을 공격으로부터 지켜 주었다.",
+    "answer": "attack",
+    "day": 4
+  },
+  {
+    "id": "m051",
+    "word": "attend",
+    "meaning": "참석하다, 다니다",
+    "example": "All club members will attend Friday’s meeting.",
+    "exampleKo": "모든 동아리 부원이 금요일 모임에 참석할 것이다.",
+    "answer": "attend",
+    "day": 4
+  },
+  {
+    "id": "m052",
+    "word": "attention",
+    "meaning": "주의, 관심",
+    "example": "Please pay attention to the safety sign.",
+    "exampleKo": "안전 표지판에 주의를 기울여 주세요.",
+    "answer": "attention",
+    "day": 4
+  },
+  {
+    "id": "m053",
+    "word": "attitude",
+    "meaning": "태도, 마음가짐",
+    "example": "A positive attitude makes group work easier.",
+    "exampleKo": "긍정적인 태도는 모둠 활동을 더 수월하게 만든다.",
+    "answer": "attitude",
+    "day": 4
+  },
+  {
+    "id": "m054",
+    "word": "attract",
+    "meaning": "끌어당기다, 매료하다",
+    "example": "Sweet flowers attract bees to the garden.",
+    "exampleKo": "달콤한 꽃들이 정원으로 벌들을 끌어모은다.",
+    "answer": "attract",
+    "day": 4
+  },
+  {
+    "id": "m055",
+    "word": "audience",
+    "meaning": "관객, 청중",
+    "example": "The audience clapped loudly after the play.",
+    "exampleKo": "연극이 끝난 뒤 관객들이 크게 박수를 쳤다.",
+    "answer": "audience",
+    "day": 4
+  },
+  {
+    "id": "m056",
+    "word": "average",
+    "meaning": "평균, 보통의",
+    "example": "The average temperature in May is mild here.",
+    "exampleKo": "이곳의 5월 평균 기온은 온화하다.",
+    "answer": "average",
+    "day": 4
+  },
+  {
+    "id": "m057",
+    "word": "avoid",
+    "meaning": "피하다",
+    "example": "Leave early to avoid the morning traffic.",
+    "exampleKo": "아침 교통 체증을 피하려면 일찍 출발하세요.",
+    "answer": "avoid",
+    "day": 4
+  },
+  {
+    "id": "m058",
+    "word": "awake",
+    "meaning": "깨어 있는, 깨우다",
+    "example": "I stayed awake until midnight finishing my book.",
+    "exampleKo": "나는 책을 다 읽느라 자정까지 깨어 있었다.",
+    "answer": "awake",
+    "day": 4
+  },
+  {
+    "id": "m059",
+    "word": "award",
+    "meaning": "상, 수여하다",
+    "example": "She won an award for her science poster.",
+    "exampleKo": "그녀는 과학 포스터로 상을 받았다.",
+    "answer": "award",
+    "day": 4
+  },
+  {
+    "id": "m060",
+    "word": "background",
+    "meaning": "배경",
+    "example": "You can see snowy mountains in the background.",
+    "exampleKo": "배경으로 눈 덮인 산들을 볼 수 있다.",
+    "answer": "background",
+    "day": 4
+  },
+  {
+    "id": "m061",
+    "word": "balance",
+    "meaning": "균형, 균형을 잡다",
+    "example": "It takes practice to keep your balance on skates.",
+    "exampleKo": "스케이트 위에서 균형을 잡으려면 연습이 필요하다.",
+    "answer": "balance",
+    "day": 5
+  },
+  {
+    "id": "m062",
+    "word": "balloon",
+    "meaning": "풍선",
+    "example": "A red balloon floated up toward the ceiling.",
+    "exampleKo": "빨간 풍선 하나가 천장을 향해 떠올랐다.",
+    "answer": "balloon",
+    "day": 5
+  },
+  {
+    "id": "m063",
+    "word": "band",
+    "meaning": "밴드, 띠",
+    "example": "Our school band will play at the autumn festival.",
+    "exampleKo": "우리 학교 밴드가 가을 축제에서 연주할 것이다.",
+    "answer": "band",
+    "day": 5
+  },
+  {
+    "id": "m064",
+    "word": "bark",
+    "meaning": "짖다, 나무껍질",
+    "example": "Our dog likes to bark at passing bicycles.",
+    "exampleKo": "우리 개는 지나가는 자전거를 보고 짖기를 좋아한다.",
+    "answer": "bark",
+    "day": 5
+  },
+  {
+    "id": "m065",
+    "word": "battery",
+    "meaning": "배터리, 건전지",
+    "example": "My phone battery ran low before evening.",
+    "exampleKo": "내 휴대폰 배터리가 저녁이 되기 전에 거의 다 닳았다.",
+    "answer": "battery",
+    "day": 5
+  },
+  {
+    "id": "m066",
+    "word": "bean",
+    "meaning": "콩",
+    "example": "We planted a green bean seed in a paper cup.",
+    "exampleKo": "우리는 종이컵에 강낭콩 씨앗을 심었다.",
+    "answer": "bean",
+    "day": 5
+  },
+  {
+    "id": "m067",
+    "word": "beat",
+    "meaning": "이기다, 두드리다, 박자",
+    "example": "Follow the steady beat of the drum.",
+    "exampleKo": "일정한 북소리의 박자를 따라가세요.",
+    "answer": "beat",
+    "day": 5
+  },
+  {
+    "id": "m068",
+    "word": "beg",
+    "meaning": "간청하다, 애원하다",
+    "example": "The puppy seemed to beg for another treat.",
+    "exampleKo": "강아지가 간식을 하나 더 달라고 조르는 것 같았다.",
+    "answer": "beg",
+    "day": 5
+  },
+  {
+    "id": "m069",
+    "word": "belief",
+    "meaning": "믿음, 신념",
+    "example": "She held a strong belief in fair play.",
+    "exampleKo": "그녀는 정정당당한 승부에 대한 강한 믿음을 지녔다.",
+    "answer": "belief",
+    "day": 5
+  },
+  {
+    "id": "m070",
+    "word": "belong",
+    "meaning": "속하다, ~의 것이다",
+    "example": "Does this blue jacket belong to anyone here?",
+    "exampleKo": "여기 이 파란 재킷 주인이 누구인가요?",
+    "answer": "belong",
+    "day": 5
+  },
+  {
+    "id": "m071",
+    "word": "bench",
+    "meaning": "벤치, 긴 의자",
+    "example": "Grandpa rested on a wooden bench by the lake.",
+    "exampleKo": "할아버지는 호숫가의 나무 벤치에서 쉬셨다.",
+    "answer": "bench",
+    "day": 5
+  },
+  {
+    "id": "m072",
+    "word": "bend",
+    "meaning": "구부리다, 굽다",
+    "example": "Bend your knees slightly when you jump down.",
+    "exampleKo": "아래로 뛰어내릴 때는 무릎을 살짝 구부리세요.",
+    "answer": "Bend",
+    "day": 5
+  },
+  {
+    "id": "m073",
+    "word": "benefit",
+    "meaning": "이익, 혜택",
+    "example": "Daily walking brings a clear health benefit.",
+    "exampleKo": "매일 걷는 것은 분명한 건강상의 이점을 준다.",
+    "answer": "benefit",
+    "day": 5
+  },
+  {
+    "id": "m074",
+    "word": "bitter",
+    "meaning": "쓴, 쓰라린",
+    "example": "Dark chocolate has a rich, slightly bitter taste.",
+    "exampleKo": "다크 초콜릿은 진하고 약간 쓴맛이 난다.",
+    "answer": "bitter",
+    "day": 5
+  },
+  {
+    "id": "m075",
+    "word": "blame",
+    "meaning": "탓하다, 비난하다",
+    "example": "Do not blame others for your own mistake.",
+    "exampleKo": "자신의 실수를 남 탓으로 돌리지 마세요.",
+    "answer": "blame",
+    "day": 5
+  },
+  {
+    "id": "m076",
+    "word": "blanket",
+    "meaning": "담요",
+    "example": "She pulled a warm blanket over her shoulders.",
+    "exampleKo": "그녀는 어깨 위로 따뜻한 담요를 끌어당겼다.",
+    "answer": "blanket",
+    "day": 5
+  },
+  {
+    "id": "m077",
+    "word": "blind",
+    "meaning": "눈이 먼, 가려진",
+    "example": "The guide dog helps its blind owner cross safely.",
+    "exampleKo": "안내견은 시각장애인 주인이 안전하게 건너도록 돕는다.",
+    "answer": "blind",
+    "day": 5
+  },
+  {
+    "id": "m078",
+    "word": "block",
+    "meaning": "막다, 블록, 구역",
+    "example": "Fallen branches blocked the narrow forest trail.",
+    "exampleKo": "떨어진 나뭇가지들이 좁은 숲길을 막았다.",
+    "answer": "blocked",
+    "day": 5
+  },
+  {
+    "id": "m079",
+    "word": "bloom",
+    "meaning": "꽃이 피다, 개화",
+    "example": "Cherry blossoms bloom across the park in April.",
+    "exampleKo": "4월이면 공원 곳곳에 벚꽃이 핀다.",
+    "answer": "bloom",
+    "day": 5
+  },
+  {
+    "id": "m080",
+    "word": "blow",
+    "meaning": "불다",
+    "example": "Cool breezes blow from the sea every evening.",
+    "exampleKo": "매일 저녁 바다에서 시원한 바람이 불어온다.",
+    "answer": "blow",
+    "day": 5
+  },
+  {
+    "id": "m081",
+    "word": "boil",
+    "meaning": "끓다, 끓이다",
+    "example": "Wait until the water starts to boil.",
+    "exampleKo": "물이 끓기 시작할 때까지 기다리세요.",
+    "answer": "boil",
+    "day": 6
+  },
+  {
+    "id": "m082",
+    "word": "boot",
+    "meaning": "부츠, 장화",
+    "example": "Put on your rain boots before stepping outside.",
+    "exampleKo": "밖에 나가기 전에 장화를 신으세요.",
+    "answer": "boots",
+    "day": 6
+  },
+  {
+    "id": "m083",
+    "word": "bore",
+    "meaning": "지루하게 하다",
+    "example": "Long speeches often bore young listeners.",
+    "exampleKo": "긴 연설은 어린 청중을 지루하게 만드는 경우가 많다.",
+    "answer": "bore",
+    "day": 6
+  },
+  {
+    "id": "m084",
+    "word": "boss",
+    "meaning": "상사, 사장",
+    "example": "Our boss thanked the team for finishing on time.",
+    "exampleKo": "우리 상사는 제시간에 일을 마친 팀에게 감사해했다.",
+    "answer": "boss",
+    "day": 6
+  },
+  {
+    "id": "m085",
+    "word": "bother",
+    "meaning": "방해하다, 괴롭히다",
+    "example": "Sorry to bother you while you are studying.",
+    "exampleKo": "공부하는 중에 방해해서 미안해요.",
+    "answer": "bother",
+    "day": 6
+  },
+  {
+    "id": "m086",
+    "word": "bounce",
+    "meaning": "튀다, 튀기다",
+    "example": "Watch how high the rubber ball can bounce.",
+    "exampleKo": "고무공이 얼마나 높이 튀어 오르는지 보세요.",
+    "answer": "bounce",
+    "day": 6
+  },
+  {
+    "id": "m087",
+    "word": "brain",
+    "meaning": "뇌, 두뇌",
+    "example": "Enough sleep helps your brain stay sharp.",
+    "exampleKo": "충분한 수면은 뇌가 명석하게 유지되도록 돕는다.",
+    "answer": "brain",
+    "day": 6
+  },
+  {
+    "id": "m088",
+    "word": "branch",
+    "meaning": "나뭇가지, 지점",
+    "example": "A small sparrow landed on the oak branch.",
+    "exampleKo": "작은 참새 한 마리가 참나무 가지에 앉았다.",
+    "answer": "branch",
+    "day": 6
+  },
+  {
+    "id": "m089",
+    "word": "breath",
+    "meaning": "숨, 호흡",
+    "example": "He caught his breath at the top of the hill.",
+    "exampleKo": "그는 언덕 꼭대기에서 숨을 고르며 쉬었다.",
+    "answer": "breath",
+    "day": 6
+  },
+  {
+    "id": "m090",
+    "word": "breathe",
+    "meaning": "숨 쉬다, 호흡하다",
+    "example": "Open the window to breathe fresh morning air.",
+    "exampleKo": "상쾌한 아침 공기를 마시려면 창문을 여세요.",
+    "answer": "breathe",
+    "day": 6
+  },
+  {
+    "id": "m091",
+    "word": "brick",
+    "meaning": "벽돌",
+    "example": "The old library is built of red brick.",
+    "exampleKo": "그 오래된 도서관은 붉은 벽돌로 지어졌다.",
+    "answer": "brick",
+    "day": 6
+  },
+  {
+    "id": "m092",
+    "word": "brilliant",
+    "meaning": "뛰어난, 눈부신",
+    "example": "That was a brilliant idea for our class project.",
+    "exampleKo": "그것은 우리 반 프로젝트를 위한 뛰어난 생각이었다.",
+    "answer": "brilliant",
+    "day": 6
+  },
+  {
+    "id": "m093",
+    "word": "bubble",
+    "meaning": "거품, 비눗방울",
+    "example": "Kids chased floating soap bubbles across the yard.",
+    "exampleKo": "아이들이 마당에서 떠다니는 비눗방울을 쫓아다녔다.",
+    "answer": "bubbles",
+    "day": 6
+  },
+  {
+    "id": "m094",
+    "word": "budget",
+    "meaning": "예산",
+    "example": "We planned the school trip on a tight budget.",
+    "exampleKo": "우리는 빠듯한 예산 안에서 수학여행을 계획했다.",
+    "answer": "budget",
+    "day": 6
+  },
+  {
+    "id": "m095",
+    "word": "bug",
+    "meaning": "벌레, 오류",
+    "example": "A tiny green bug rested on the window screen.",
+    "exampleKo": "작은 초록 벌레 한 마리가 방충망 위에 앉아 있었다.",
+    "answer": "bug",
+    "day": 6
+  },
+  {
+    "id": "m096",
+    "word": "calendar",
+    "meaning": "달력",
+    "example": "Mark the exam date on your wall calendar.",
+    "exampleKo": "벽 달력에 시험 날짜를 표시해 두세요.",
+    "answer": "calendar",
+    "day": 6
+  },
+  {
+    "id": "m097",
+    "word": "calm",
+    "meaning": "차분한, 잔잔한",
+    "example": "The lake looked calm early in the morning.",
+    "exampleKo": "이른 아침의 호수는 잔잔해 보였다.",
+    "answer": "calm",
+    "day": 6
+  },
+  {
+    "id": "m098",
+    "word": "carpet",
+    "meaning": "카펫, 양탄자",
+    "example": "Please take off your shoes before walking on the carpet.",
+    "exampleKo": "카펫 위를 걷기 전에 신발을 벗어 주세요.",
+    "answer": "carpet",
+    "day": 6
+  },
+  {
+    "id": "m099",
+    "word": "castle",
+    "meaning": "성, 성곽",
+    "example": "Tourists visited the medieval castle on the hill.",
+    "exampleKo": "관광객들이 언덕 위의 중세 성을 방문했다.",
+    "answer": "castle",
+    "day": 6
+  },
+  {
+    "id": "m100",
+    "word": "ceiling",
+    "meaning": "천장",
+    "example": "Paper stars hung from the classroom ceiling.",
+    "exampleKo": "교실 천장에 종이 별들이 매달려 있었다.",
+    "answer": "ceiling",
+    "day": 6
+  },
+  {
+    "id": "m101",
+    "word": "century",
+    "meaning": "세기, 100년",
+    "example": "This bridge has stood for more than a century.",
+    "exampleKo": "이 다리는 100년 넘게 서 있었다.",
+    "answer": "century",
+    "day": 7
+  },
+  {
+    "id": "m102",
+    "word": "challenge",
+    "meaning": "도전, 도전하다",
+    "example": "Learning a new instrument is a fun challenge.",
+    "exampleKo": "새 악기를 배우는 것은 즐거운 도전이다.",
+    "answer": "challenge",
+    "day": 7
+  },
+  {
+    "id": "m103",
+    "word": "champion",
+    "meaning": "우승자, 챔피언",
+    "example": "She became the city swimming champion at fourteen.",
+    "exampleKo": "그녀는 열네 살에 시 수영 대회 우승자가 되었다.",
+    "answer": "champion",
+    "day": 7
+  },
+  {
+    "id": "m104",
+    "word": "chase",
+    "meaning": "쫓다, 추격하다",
+    "example": "The kitten tried to chase its own shadow.",
+    "exampleKo": "아기 고양이가 자기 그림자를 쫓으려 했다.",
+    "answer": "chase",
+    "day": 7
+  },
+  {
+    "id": "m105",
+    "word": "chat",
+    "meaning": "수다 떨다, 대화하다",
+    "example": "Friends sat in the cafe to chat after school.",
+    "exampleKo": "친구들은 방과 후 카페에 앉아 이야기를 나누었다.",
+    "answer": "chat",
+    "day": 7
+  },
+  {
+    "id": "m106",
+    "word": "cheer",
+    "meaning": "응원하다, 환호하다",
+    "example": "Parents came to cheer for the runners.",
+    "exampleKo": "부모님들이 달리기 선수들을 응원하러 오셨다.",
+    "answer": "cheer",
+    "day": 7
+  },
+  {
+    "id": "m107",
+    "word": "choice",
+    "meaning": "선택",
+    "example": "Choosing fruit over candy is a healthy choice.",
+    "exampleKo": "사탕 대신 과일을 고르는 것은 건강한 선택이다.",
+    "answer": "choice",
+    "day": 7
+  },
+  {
+    "id": "m108",
+    "word": "citizen",
+    "meaning": "시민, 국민",
+    "example": "Every citizen can help keep the neighborhood clean.",
+    "exampleKo": "모든 시민이 동네를 깨끗하게 지키는 데 힘을 보탤 수 있다.",
+    "answer": "citizen",
+    "day": 7
+  },
+  {
+    "id": "m109",
+    "word": "climate",
+    "meaning": "기후",
+    "example": "The island enjoys a warm climate all year round.",
+    "exampleKo": "그 섬은 일 년 내내 따뜻한 기후를 보인다.",
+    "answer": "climate",
+    "day": 7
+  },
+  {
+    "id": "m110",
+    "word": "clue",
+    "meaning": "단서, 실마리",
+    "example": "Each riddle gives a small clue to the next room.",
+    "exampleKo": "각 수수께끼는 다음 방으로 가는 작은 단서를 준다.",
+    "answer": "clue",
+    "day": 7
+  },
+  {
+    "id": "m111",
+    "word": "coach",
+    "meaning": "코치, 감독, 지도하다",
+    "example": "Our soccer coach taught us a new passing drill.",
+    "exampleKo": "우리 축구 코치님이 새로운 패스 훈련을 가르쳐 주셨다.",
+    "answer": "coach",
+    "day": 7
+  },
+  {
+    "id": "m112",
+    "word": "coin",
+    "meaning": "동전",
+    "example": "He dropped a shiny coin into the charity box.",
+    "exampleKo": "그는 반짝이는 동전 하나를 모금함에 넣었다.",
+    "answer": "coin",
+    "day": 7
+  },
+  {
+    "id": "m113",
+    "word": "comfort",
+    "meaning": "위로, 편안함",
+    "example": "Warm tea brings comfort on a chilly evening.",
+    "exampleKo": "따뜻한 차는 쌀쌀한 저녁에 편안함을 준다.",
+    "answer": "comfort",
+    "day": 7
+  },
+  {
+    "id": "m114",
+    "word": "common",
+    "meaning": "흔한, 공통의",
+    "example": "Colds are common when the weather turns cold.",
+    "exampleKo": "날씨가 추워지면 감기에 흔히 걸린다.",
+    "answer": "common",
+    "day": 7
+  },
+  {
+    "id": "m115",
+    "word": "compare",
+    "meaning": "비교하다",
+    "example": "Compare the two prices before you buy the bag.",
+    "exampleKo": "가방을 사기 전에 두 가격을 비교해 보세요.",
+    "answer": "Compare",
+    "day": 7
+  },
+  {
+    "id": "m116",
+    "word": "complain",
+    "meaning": "불평하다, 항의하다",
+    "example": "Nobody likes to hear people complain all day.",
+    "exampleKo": "하루 종일 불평하는 소리를 듣고 싶어 하는 사람은 없다.",
+    "answer": "complain",
+    "day": 7
+  },
+  {
+    "id": "m117",
+    "word": "complete",
+    "meaning": "완성하다, 완전한",
+    "example": "You have twenty minutes to complete the worksheet.",
+    "exampleKo": "활동지를 완성할 시간은 20분입니다.",
+    "answer": "complete",
+    "day": 7
+  },
+  {
+    "id": "m118",
+    "word": "concert",
+    "meaning": "콘서트, 연주회",
+    "example": "We bought tickets for the spring orchestra concert.",
+    "exampleKo": "우리는 봄 오케스트라 연주회 표를 샀다.",
+    "answer": "concert",
+    "day": 7
+  },
+  {
+    "id": "m119",
+    "word": "connect",
+    "meaning": "연결하다, 잇다",
+    "example": "This wooden path connects the park to the river.",
+    "exampleKo": "이 나무 길은 공원과 강을 연결한다.",
+    "answer": "connects",
+    "day": 7
+  },
+  {
+    "id": "m120",
+    "word": "continue",
+    "meaning": "계속하다",
+    "example": "Let us continue reading from page twelve.",
+    "exampleKo": "12쪽부터 계속 읽어 봅시다.",
+    "answer": "continue",
+    "day": 7
   }
 ]

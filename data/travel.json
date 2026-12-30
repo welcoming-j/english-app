@@ -1,122 +1,1082 @@
 [
   {
+    "id": "tr001",
     "word": "Check in, please.",
     "meaning": "체크인 부탁합니다.",
     "example": "Check in, please. Here is my passport and reservation.",
+    "exampleKo": "체크인 부탁합니다. 여권과 예약 내역 여기 있습니다.",
+    "answer": "Check in, please.",
     "day": 1
   },
   {
+    "id": "tr002",
     "word": "Where is the gate?",
     "meaning": "탑승구가 어디인가요?",
     "example": "Excuse me, where is the gate for flight 204?",
+    "exampleKo": "실례지만 204편 탑승구가 어디인가요?",
+    "answer": "where is the gate",
     "day": 1
   },
   {
+    "id": "tr003",
     "word": "How much is this?",
     "meaning": "이거 얼마인가요?",
     "example": "How much is this postcard with the city map?",
+    "exampleKo": "도시 지도가 그려진 이 엽서는 얼마인가요?",
+    "answer": "How much is this",
     "day": 1
   },
   {
+    "id": "tr004",
     "word": "A window seat, please.",
     "meaning": "창가 자리로 부탁합니다.",
     "example": "I would like a window seat, please, if one is open.",
+    "exampleKo": "빈자리가 있다면 창가 자리로 부탁합니다.",
+    "answer": "a window seat, please",
     "day": 1
   },
   {
+    "id": "tr005",
     "word": "One ticket to downtown.",
     "meaning": "시내행 표 한 장 주세요.",
     "example": "One ticket to downtown on the next express bus, please.",
+    "exampleKo": "다음 급행버스 시내행 표 한 장 주세요.",
+    "answer": "One ticket to downtown",
     "day": 1
   },
   {
+    "id": "tr006",
     "word": "Could you speak slowly?",
     "meaning": "천천히 말씀해 주시겠어요?",
     "example": "Sorry, could you speak slowly so I can follow?",
+    "exampleKo": "죄송하지만 이해할 수 있게 천천히 말씀해 주시겠어요?",
+    "answer": "could you speak slowly",
     "day": 1
   },
   {
+    "id": "tr007",
     "word": "Is Wi-Fi free here?",
     "meaning": "여기 와이파이가 무료인가요?",
     "example": "Is Wi-Fi free here, or do I need a password?",
+    "exampleKo": "여기 와이파이가 무료인가요, 아니면 비밀번호가 필요한가요?",
+    "answer": "Is Wi-Fi free here",
     "day": 1
   },
   {
+    "id": "tr008",
     "word": "The bill, please.",
     "meaning": "계산서 부탁합니다.",
     "example": "We are finished with dinner. The bill, please.",
+    "exampleKo": "저녁 식사 다 마쳤습니다. 계산서 부탁합니다.",
+    "answer": "The bill, please.",
     "day": 1
   },
   {
+    "id": "tr009",
     "word": "Can I pay by card?",
     "meaning": "카드로 결제할 수 있나요?",
     "example": "Can I pay by card, or do you only take cash?",
+    "exampleKo": "카드로 결제할 수 있나요, 아니면 현금만 받나요?",
+    "answer": "Can I pay by card",
     "day": 1
   },
   {
+    "id": "tr010",
     "word": "Where is the restroom?",
     "meaning": "화장실이 어디인가요?",
     "example": "Excuse me, where is the restroom on this floor?",
+    "exampleKo": "실례지만 이 층 화장실이 어디인가요?",
+    "answer": "where is the restroom",
     "day": 1
   },
   {
+    "id": "tr011",
     "word": "I lost my bag.",
     "meaning": "가방을 잃어버렸어요.",
     "example": "I lost my bag near the station exit ten minutes ago.",
+    "exampleKo": "10분 전에 역 출구 근처에서 가방을 잃어버렸어요.",
+    "answer": "I lost my bag",
     "day": 2
   },
   {
+    "id": "tr012",
     "word": "Can you take a photo?",
     "meaning": "사진 좀 찍어 주시겠어요?",
     "example": "Can you take a photo of us in front of the fountain?",
+    "exampleKo": "분수대 앞에서 저희 사진 좀 찍어 주시겠어요?",
+    "answer": "Can you take a photo",
     "day": 2
   },
   {
+    "id": "tr013",
     "word": "Keep my luggage, please.",
     "meaning": "짐을 맡아 주세요.",
     "example": "Could you keep my luggage, please, until check-in time?",
+    "exampleKo": "체크인 시간까지 짐을 맡아 주시겠어요?",
+    "answer": "keep my luggage, please",
     "day": 2
   },
   {
+    "id": "tr014",
     "word": "What time is check-out?",
     "meaning": "체크아웃이 몇 시인가요?",
     "example": "What time is check-out tomorrow morning?",
+    "exampleKo": "내일 아침 체크아웃이 몇 시인가요?",
+    "answer": "What time is check-out",
     "day": 2
   },
   {
+    "id": "tr015",
     "word": "Does this bus go there?",
     "meaning": "이 버스가 거기에 가나요?",
     "example": "Does this bus go there, or should I transfer?",
+    "exampleKo": "이 버스가 거기에 가나요, 아니면 갈아타야 하나요?",
+    "answer": "Does this bus go there",
     "day": 2
   },
   {
+    "id": "tr016",
     "word": "No ice, please.",
     "meaning": "얼음은 빼 주세요.",
     "example": "I will have an iced tea with no ice, please.",
+    "exampleKo": "아이스티를 얼음 빼고 주세요.",
+    "answer": "no ice, please",
     "day": 2
   },
   {
+    "id": "tr017",
     "word": "Is this seat taken?",
     "meaning": "이 자리 주인이 있나요?",
     "example": "Excuse me, is this seat taken, or may I sit here?",
+    "exampleKo": "실례지만 이 자리 주인이 있나요, 아니면 앉아도 될까요?",
+    "answer": "is this seat taken",
     "day": 2
   },
   {
+    "id": "tr018",
     "word": "I need a pharmacy.",
     "meaning": "약국이 필요해요.",
     "example": "I need a pharmacy nearby to buy cold medicine.",
+    "exampleKo": "감기약을 사려고 근처 약국이 필요해요.",
+    "answer": "I need a pharmacy",
     "day": 2
   },
   {
+    "id": "tr019",
     "word": "Write it down, please.",
     "meaning": "여기에 적어 주세요.",
     "example": "Write it down, please, so I can show the driver.",
+    "exampleKo": "기사님께 보여드릴 수 있게 적어 주세요.",
+    "answer": "Write it down, please",
     "day": 2
   },
   {
+    "id": "tr020",
     "word": "Have a safe trip!",
     "meaning": "안전한 여행 되세요!",
     "example": "Thank you for your help, and have a safe trip!",
+    "exampleKo": "도움 감사드리며 안전한 여행 되세요!",
+    "answer": "have a safe trip",
     "day": 2
+  },
+  {
+    "id": "tr021",
+    "word": "airport",
+    "meaning": "공항",
+    "example": "The express bus goes straight to the airport.",
+    "exampleKo": "급행버스는 공항으로 바로 갑니다.",
+    "answer": "airport",
+    "day": 3
+  },
+  {
+    "id": "tr022",
+    "word": "airline",
+    "meaning": "항공사",
+    "example": "Which airline are you flying with to Tokyo?",
+    "exampleKo": "도쿄로 가는 어느 항공사를 이용하시나요?",
+    "answer": "airline",
+    "day": 3
+  },
+  {
+    "id": "tr023",
+    "word": "terminal",
+    "meaning": "터미널",
+    "example": "International flights depart from Terminal 2.",
+    "exampleKo": "국제선 항공편은 제2터미널에서 출발합니다.",
+    "answer": "Terminal",
+    "day": 3
+  },
+  {
+    "id": "tr024",
+    "word": "flight",
+    "meaning": "항공편, 비행",
+    "example": "My flight was delayed by thirty minutes.",
+    "exampleKo": "제 항공편이 30분 지연되었습니다.",
+    "answer": "flight",
+    "day": 3
+  },
+  {
+    "id": "tr025",
+    "word": "passport",
+    "meaning": "여권",
+    "example": "Please have your passport ready at the counter.",
+    "exampleKo": "카운터에서 여권을 미리 준비해 주세요.",
+    "answer": "passport",
+    "day": 3
+  },
+  {
+    "id": "tr026",
+    "word": "baggage",
+    "meaning": "수하물",
+    "example": "Where is the baggage claim area for this flight?",
+    "exampleKo": "이 항공편의 수하물 찾는 곳은 어디인가요?",
+    "answer": "baggage",
+    "day": 3
+  },
+  {
+    "id": "tr027",
+    "word": "suitcase",
+    "meaning": "여행용 가방, 캐리어",
+    "example": "This black suitcase belongs to our family.",
+    "exampleKo": "이 검은색 여행용 가방은 우리 가족 것입니다.",
+    "answer": "suitcase",
+    "day": 3
+  },
+  {
+    "id": "tr028",
+    "word": "aisle",
+    "meaning": "통로",
+    "example": "I prefer an aisle seat on long flights.",
+    "exampleKo": "장거리 비행에서는 통로 쪽 자리를 선호합니다.",
+    "answer": "aisle",
+    "day": 3
+  },
+  {
+    "id": "tr029",
+    "word": "depart",
+    "meaning": "출발하다",
+    "example": "The train will depart from platform three.",
+    "exampleKo": "기차는 3번 승강장에서 출발할 것입니다.",
+    "answer": "depart",
+    "day": 3
+  },
+  {
+    "id": "tr030",
+    "word": "departure",
+    "meaning": "출발, 출국",
+    "example": "Check the board for your exact departure gate.",
+    "exampleKo": "정확한 출발 탑승구는 안내판에서 확인하세요.",
+    "answer": "departure",
+    "day": 3
+  },
+  {
+    "id": "tr031",
+    "word": "destination",
+    "meaning": "목적지",
+    "example": "Please tell the driver your final destination.",
+    "exampleKo": "기사님께 최종 목적지를 말씀해 주세요.",
+    "answer": "destination",
+    "day": 3
+  },
+  {
+    "id": "tr032",
+    "word": "shuttle",
+    "meaning": "셔틀버스",
+    "example": "Does the hotel offer a free airport shuttle?",
+    "exampleKo": "호텔에서 무료 공항 셔틀을 제공하나요?",
+    "answer": "shuttle",
+    "day": 3
+  },
+  {
+    "id": "tr033",
+    "word": "subway",
+    "meaning": "지하철",
+    "example": "You can reach the museum easily by subway.",
+    "exampleKo": "지하철을 타면 박물관에 쉽게 갈 수 있습니다.",
+    "answer": "subway",
+    "day": 3
+  },
+  {
+    "id": "tr034",
+    "word": "cab",
+    "meaning": "택시",
+    "example": "Let us take a cab because it is raining.",
+    "exampleKo": "비가 오니까 택시를 탑시다.",
+    "answer": "cab",
+    "day": 3
+  },
+  {
+    "id": "tr035",
+    "word": "fare",
+    "meaning": "요금, 운임",
+    "example": "How much is the bus fare to the city center?",
+    "exampleKo": "시내 중심가까지 버스 요금이 얼마인가요?",
+    "answer": "fare",
+    "day": 3
+  },
+  {
+    "id": "tr036",
+    "word": "itinerary",
+    "meaning": "여행 일정표",
+    "example": "I printed a copy of our three-day itinerary.",
+    "exampleKo": "사흘 치 여행 일정표 사본을 인쇄해 왔어요.",
+    "answer": "itinerary",
+    "day": 3
+  },
+  {
+    "id": "tr037",
+    "word": "ferry",
+    "meaning": "여객선, 페리",
+    "example": "The morning ferry crosses the bay in twenty minutes.",
+    "exampleKo": "아침 페리는 만을 20분 만에 건넙니다.",
+    "answer": "ferry",
+    "day": 3
+  },
+  {
+    "id": "tr038",
+    "word": "cruise",
+    "meaning": "유람선 여행, 크루즈",
+    "example": "We booked a short river cruise for sunset.",
+    "exampleKo": "우리는 일몰 시간에 맞춰 짧은 강 유람선 투어를 예약했다.",
+    "answer": "cruise",
+    "day": 3
+  },
+  {
+    "id": "tr039",
+    "word": "exit",
+    "meaning": "출구",
+    "example": "Take exit four to find the bus stop.",
+    "exampleKo": "버스 정류장을 찾으려면 4번 출구로 나가세요.",
+    "answer": "exit",
+    "day": 3
+  },
+  {
+    "id": "tr040",
+    "word": "highway",
+    "meaning": "고속도로",
+    "example": "The highway along the coast has great views.",
+    "exampleKo": "해안을 따라 이어진 고속도로는 전망이 아주 좋다.",
+    "answer": "highway",
+    "day": 3
+  },
+  {
+    "id": "tr041",
+    "word": "hotel",
+    "meaning": "호텔",
+    "example": "Our hotel is a five-minute walk from the station.",
+    "exampleKo": "우리 호텔은 역에서 걸어서 5분 거리에 있다.",
+    "answer": "hotel",
+    "day": 4
+  },
+  {
+    "id": "tr042",
+    "word": "reservation",
+    "meaning": "예약",
+    "example": "I have a room reservation under the name Kim.",
+    "exampleKo": "김이라는 이름으로 객실 예약을 했습니다.",
+    "answer": "reservation",
+    "day": 4
+  },
+  {
+    "id": "tr043",
+    "word": "lobby",
+    "meaning": "로비",
+    "example": "We can meet in the hotel lobby at nine.",
+    "exampleKo": "아홉 시에 호텔 로비에서 만납시다.",
+    "answer": "lobby",
+    "day": 4
+  },
+  {
+    "id": "tr044",
+    "word": "reception",
+    "meaning": "안내 데스크, 접수처",
+    "example": "Leave your room key at reception when going out.",
+    "exampleKo": "외출할 때 객실 열쇠를 안내 데스크에 맡기세요.",
+    "answer": "reception",
+    "day": 4
+  },
+  {
+    "id": "tr045",
+    "word": "receptionist",
+    "meaning": "접수원, 프런트 직원",
+    "example": "The receptionist gave us a city map.",
+    "exampleKo": "프런트 직원이 우리에게 시내 지도를 주었다.",
+    "answer": "receptionist",
+    "day": 4
+  },
+  {
+    "id": "tr046",
+    "word": "suite",
+    "meaning": "스위트룸",
+    "example": "The family booked a quiet suite on the top floor.",
+    "exampleKo": "그 가족은 꼭대기 층의 조용한 스위트룸을 예약했다.",
+    "answer": "suite",
+    "day": 4
+  },
+  {
+    "id": "tr047",
+    "word": "overnight",
+    "meaning": "하룻밤의, 밤새",
+    "example": "We stayed overnight near the train terminal.",
+    "exampleKo": "우리는 기차역 터미널 근처에서 하룻밤 묵었다.",
+    "answer": "overnight",
+    "day": 4
+  },
+  {
+    "id": "tr048",
+    "word": "elevator",
+    "meaning": "엘리베이터",
+    "example": "The elevator to the rooms is on your right.",
+    "exampleKo": "객실로 가는 엘리베이터는 오른쪽에 있습니다.",
+    "answer": "elevator",
+    "day": 4
+  },
+  {
+    "id": "tr049",
+    "word": "lounge",
+    "meaning": "라운지, 휴게실",
+    "example": "Guests may relax in the lounge until noon.",
+    "exampleKo": "투숙객은 정오까지 라운지에서 쉴 수 있습니다.",
+    "answer": "lounge",
+    "day": 4
+  },
+  {
+    "id": "tr050",
+    "word": "password",
+    "meaning": "비밀번호",
+    "example": "Could you tell me the guest Wi-Fi password?",
+    "exampleKo": "투숙객용 와이파이 비밀번호를 알려 주시겠어요?",
+    "answer": "password",
+    "day": 4
+  },
+  {
+    "id": "tr051",
+    "word": "complimentary",
+    "meaning": "무료의",
+    "example": "Breakfast is complimentary for all hotel guests.",
+    "exampleKo": "모든 호텔 투숙객에게 아침 식사가 무료로 제공됩니다.",
+    "answer": "complimentary",
+    "day": 4
+  },
+  {
+    "id": "tr052",
+    "word": "upgrade",
+    "meaning": "등급을 올리다, 업그레이드",
+    "example": "Can we upgrade to a room with a sea view?",
+    "exampleKo": "바다 전망 객실로 업그레이드할 수 있을까요?",
+    "answer": "upgrade",
+    "day": 4
+  },
+  {
+    "id": "tr053",
+    "word": "confirm",
+    "meaning": "확인하다, 확정하다",
+    "example": "I would like to confirm my booking for tonight.",
+    "exampleKo": "오늘 밤 예약을 확인하고 싶습니다.",
+    "answer": "confirm",
+    "day": 4
+  },
+  {
+    "id": "tr054",
+    "word": "cancel",
+    "meaning": "취소하다",
+    "example": "Do I need to pay a fee if I cancel today?",
+    "exampleKo": "오늘 취소하면 수수료를 내야 하나요?",
+    "answer": "cancel",
+    "day": 4
+  },
+  {
+    "id": "tr055",
+    "word": "reschedule",
+    "meaning": "일정을 변경하다",
+    "example": "We need to reschedule our tour for tomorrow.",
+    "exampleKo": "투어 일정을 내일로 변경해야 합니다.",
+    "answer": "reschedule",
+    "day": 4
+  },
+  {
+    "id": "tr056",
+    "word": "blanket",
+    "meaning": "담요",
+    "example": "Could we have one extra blanket for the room?",
+    "exampleKo": "객실에 여분 담요 하나 더 주실 수 있나요?",
+    "answer": "blanket",
+    "day": 4
+  },
+  {
+    "id": "tr057",
+    "word": "bathroom",
+    "meaning": "욕실, 화장실",
+    "example": "The room has a clean bathroom with fresh towels.",
+    "exampleKo": "그 방에는 깨끗한 욕실과 새 수건이 갖춰져 있다.",
+    "answer": "bathroom",
+    "day": 4
+  },
+  {
+    "id": "tr058",
+    "word": "closet",
+    "meaning": "옷장",
+    "example": "Hang your coat inside the wooden closet.",
+    "exampleKo": "나무 옷장 안에 외투를 걸어 두세요.",
+    "answer": "closet",
+    "day": 4
+  },
+  {
+    "id": "tr059",
+    "word": "available",
+    "meaning": "이용 가능한, 빈",
+    "example": "Do you have any double rooms available tonight?",
+    "exampleKo": "오늘 밤 이용 가능한 더블룸이 있나요?",
+    "answer": "available",
+    "day": 4
+  },
+  {
+    "id": "tr060",
+    "word": "convenient",
+    "meaning": "편리한",
+    "example": "This guesthouse is in a very convenient location.",
+    "exampleKo": "이 게스트하우스는 위치가 매우 편리하다.",
+    "answer": "convenient",
+    "day": 4
+  },
+  {
+    "id": "tr061",
+    "word": "buffet",
+    "meaning": "뷔페",
+    "example": "The breakfast buffet opens at six thirty.",
+    "exampleKo": "아침 뷔페는 6시 30분에 문을 엽니다.",
+    "answer": "buffet",
+    "day": 5
+  },
+  {
+    "id": "tr062",
+    "word": "waiter",
+    "meaning": "웨이터, 남자 종업원",
+    "example": "The waiter brought water and two menus.",
+    "exampleKo": "웨이터가 물과 메뉴판 두 개를 가져다주었다.",
+    "answer": "waiter",
+    "day": 5
+  },
+  {
+    "id": "tr063",
+    "word": "waitress",
+    "meaning": "여종업원",
+    "example": "We asked the waitress for a spoon and fork.",
+    "exampleKo": "우리는 종업원에게 숟가락과 포크를 부탁했다.",
+    "answer": "waitress",
+    "day": 5
+  },
+  {
+    "id": "tr064",
+    "word": "chef",
+    "meaning": "요리사, 셰프",
+    "example": "The chef recommends the grilled fish today.",
+    "exampleKo": "셰프는 오늘 생선 구이를 추천합니다.",
+    "answer": "chef",
+    "day": 5
+  },
+  {
+    "id": "tr065",
+    "word": "beverage",
+    "meaning": "음료",
+    "example": "Would you like a hot or cold beverage?",
+    "exampleKo": "따뜻한 음료와 차가운 음료 중 어떤 것으로 드릴까요?",
+    "answer": "beverage",
+    "day": 5
+  },
+  {
+    "id": "tr066",
+    "word": "dessert",
+    "meaning": "디저트, 후식",
+    "example": "Let us share a fruit tart for dessert.",
+    "exampleKo": "후식으로 과일 타르트 하나를 나눠 먹읍시다.",
+    "answer": "dessert",
+    "day": 5
+  },
+  {
+    "id": "tr067",
+    "word": "salad",
+    "meaning": "샐러드",
+    "example": "I ordered a fresh green salad on the side.",
+    "exampleKo": "곁들임으로 신선한 그린 샐러드를 주문했다.",
+    "answer": "salad",
+    "day": 5
+  },
+  {
+    "id": "tr068",
+    "word": "sandwich",
+    "meaning": "샌드위치",
+    "example": "This bakery makes a warm cheese sandwich.",
+    "exampleKo": "이 빵집은 따뜻한 치즈 샌드위치를 만든다.",
+    "answer": "sandwich",
+    "day": 5
+  },
+  {
+    "id": "tr069",
+    "word": "snack",
+    "meaning": "간식",
+    "example": "Pack a light snack for the train ride.",
+    "exampleKo": "기차 여행을 위해 가벼운 간식을 챙기세요.",
+    "answer": "snack",
+    "day": 5
+  },
+  {
+    "id": "tr070",
+    "word": "delicious",
+    "meaning": "맛있는",
+    "example": "The local seafood soup was truly delicious.",
+    "exampleKo": "현지 해산물 수프가 정말 맛있었습니다.",
+    "answer": "delicious",
+    "day": 5
+  },
+  {
+    "id": "tr071",
+    "word": "flavor",
+    "meaning": "맛, 풍미",
+    "example": "Which ice cream flavor would you like to try?",
+    "exampleKo": "어떤 아이스크림 맛을 드셔 보시겠어요?",
+    "answer": "flavor",
+    "day": 5
+  },
+  {
+    "id": "tr072",
+    "word": "ingredient",
+    "meaning": "재료, 성분",
+    "example": "Does this dish have any peanut ingredient?",
+    "exampleKo": "이 요리에 땅콩 재료가 들어가나요?",
+    "answer": "ingredient",
+    "day": 5
+  },
+  {
+    "id": "tr073",
+    "word": "dine",
+    "meaning": "식사하다",
+    "example": "Many travelers dine by the harbor at night.",
+    "exampleKo": "많은 여행객들이 밤에 항구 근처에서 식사한다.",
+    "answer": "dine",
+    "day": 5
+  },
+  {
+    "id": "tr074",
+    "word": "cafeteria",
+    "meaning": "간이식당, 카페테리아",
+    "example": "There is a quick cafeteria near gate five.",
+    "exampleKo": "5번 탑승구 근처에 간편 식당이 있습니다.",
+    "answer": "cafeteria",
+    "day": 5
+  },
+  {
+    "id": "tr075",
+    "word": "refreshment",
+    "meaning": "다과, 가벼운 음식",
+    "example": "Light refreshments are sold on the ferry deck.",
+    "exampleKo": "여객선 갑판에서 가벼운 다과를 판매합니다.",
+    "answer": "refreshment",
+    "day": 5
+  },
+  {
+    "id": "tr076",
+    "word": "receipt",
+    "meaning": "영수증",
+    "example": "Could I get a printed receipt for this meal?",
+    "exampleKo": "이 식사에 대한 종이 영수증을 받을 수 있을까요?",
+    "answer": "receipt",
+    "day": 5
+  },
+  {
+    "id": "tr077",
+    "word": "refund",
+    "meaning": "환불",
+    "example": "Can I get a refund if the item is damaged?",
+    "exampleKo": "물건이 파손된 경우 환불을 받을 수 있나요?",
+    "answer": "refund",
+    "day": 5
+  },
+  {
+    "id": "tr078",
+    "word": "cash",
+    "meaning": "현금",
+    "example": "This small market stall only accepts cash.",
+    "exampleKo": "이 작은 시장 노점은 현금만 받습니다.",
+    "answer": "cash",
+    "day": 5
+  },
+  {
+    "id": "tr079",
+    "word": "coin",
+    "meaning": "동전",
+    "example": "Do you have a coin for the luggage locker?",
+    "exampleKo": "짐 보관함에 넣을 동전이 있나요?",
+    "answer": "coin",
+    "day": 5
+  },
+  {
+    "id": "tr080",
+    "word": "tip",
+    "meaning": "팁, 봉사료",
+    "example": "Is a service tip included in the total?",
+    "exampleKo": "총액에 봉사료가 포함되어 있나요?",
+    "answer": "tip",
+    "day": 5
+  },
+  {
+    "id": "tr081",
+    "word": "mall",
+    "meaning": "쇼핑몰",
+    "example": "There is a large shopping mall behind the plaza.",
+    "exampleKo": "광장 뒤편에 큰 쇼핑몰이 있습니다.",
+    "answer": "mall",
+    "day": 6
+  },
+  {
+    "id": "tr082",
+    "word": "supermarket",
+    "meaning": "슈퍼마켓",
+    "example": "Let us stop by the supermarket for bottled water.",
+    "exampleKo": "생수를 사러 슈퍼마켓에 들릅시다.",
+    "answer": "supermarket",
+    "day": 6
+  },
+  {
+    "id": "tr083",
+    "word": "bookstore",
+    "meaning": "서점",
+    "example": "I bought a travel postcard at the airport bookstore.",
+    "exampleKo": "공항 서점에서 여행 엽서를 샀다.",
+    "answer": "bookstore",
+    "day": 6
+  },
+  {
+    "id": "tr084",
+    "word": "coupon",
+    "meaning": "할인 쿠폰",
+    "example": "Can I use this discount coupon at checkout?",
+    "exampleKo": "계산할 때 이 할인 쿠폰을 사용할 수 있나요?",
+    "answer": "coupon",
+    "day": 6
+  },
+  {
+    "id": "tr085",
+    "word": "voucher",
+    "meaning": "교환권, 바우처",
+    "example": "Show your mobile voucher at the ticket booth.",
+    "exampleKo": "매표소에서 모바일 바우처를 보여 주세요.",
+    "answer": "voucher",
+    "day": 6
+  },
+  {
+    "id": "tr086",
+    "word": "bargain",
+    "meaning": "싼 물건, 흥정하다",
+    "example": "That leather bag at the market was a real bargain.",
+    "exampleKo": "시장에서 산 그 가죽 가방은 정말 싸게 잘 샀다.",
+    "answer": "bargain",
+    "day": 6
+  },
+  {
+    "id": "tr087",
+    "word": "tag",
+    "meaning": "가격표, 꼬리표",
+    "example": "There is no price tag on this sweater.",
+    "exampleKo": "이 스웨터에는 가격표가 붙어 있지 않네요.",
+    "answer": "tag",
+    "day": 6
+  },
+  {
+    "id": "tr088",
+    "word": "downtown",
+    "meaning": "시내, 중심가",
+    "example": "What is the fastest way to get downtown?",
+    "exampleKo": "시내로 가는 가장 빠른 길은 무엇인가요?",
+    "answer": "downtown",
+    "day": 6
+  },
+  {
+    "id": "tr089",
+    "word": "brochure",
+    "meaning": "안내 책자",
+    "example": "Do you have a museum brochure in Korean?",
+    "exampleKo": "한국어로 된 박물관 안내 책자가 있나요?",
+    "answer": "brochure",
+    "day": 6
+  },
+  {
+    "id": "tr090",
+    "word": "guide",
+    "meaning": "가이드, 안내서",
+    "example": "Our local guide explained the history of the square.",
+    "exampleKo": "현지 가이드가 광장의 역사를 설명해 주었다.",
+    "answer": "guide",
+    "day": 6
+  },
+  {
+    "id": "tr091",
+    "word": "gallery",
+    "meaning": "미술관, 갤러리",
+    "example": "The art gallery is closed on Mondays.",
+    "exampleKo": "그 미술관은 매주 월요일에 휴관합니다.",
+    "answer": "gallery",
+    "day": 6
+  },
+  {
+    "id": "tr092",
+    "word": "castle",
+    "meaning": "성",
+    "example": "We took photos in front of the old stone castle.",
+    "exampleKo": "우리는 오래된 돌 성 앞에서 사진을 찍었다.",
+    "answer": "castle",
+    "day": 6
+  },
+  {
+    "id": "tr093",
+    "word": "admission",
+    "meaning": "입장, 입장료",
+    "example": "How much is adult admission to the garden?",
+    "exampleKo": "정원 성인 입장료가 얼마인가요?",
+    "answer": "admission",
+    "day": 6
+  },
+  {
+    "id": "tr094",
+    "word": "photographer",
+    "meaning": "사진작가",
+    "example": "A street photographer offered to take our portrait.",
+    "exampleKo": "거리 사진작가가 우리 인물 사진을 찍어 주겠다고 했다.",
+    "answer": "photographer",
+    "day": 6
+  },
+  {
+    "id": "tr095",
+    "word": "umbrella",
+    "meaning": "우산",
+    "example": "Take an umbrella in case it rains later.",
+    "exampleKo": "나중에 비가 올지 모르니 우산을 챙기세요.",
+    "answer": "umbrella",
+    "day": 6
+  },
+  {
+    "id": "tr096",
+    "word": "rainy",
+    "meaning": "비 오는",
+    "example": "We visited an indoor market on the rainy afternoon.",
+    "exampleKo": "비 오는 오후에 우리는 실내 시장을 방문했다.",
+    "answer": "rainy",
+    "day": 6
+  },
+  {
+    "id": "tr097",
+    "word": "cloudy",
+    "meaning": "구름 낀, 흐린",
+    "example": "The sky looks cloudy, so bring a light jacket.",
+    "exampleKo": "하늘이 흐려 보이니 얇은 재킷을 챙기세요.",
+    "answer": "cloudy",
+    "day": 6
+  },
+  {
+    "id": "tr098",
+    "word": "sunny",
+    "meaning": "화창한, 맑은",
+    "example": "Tomorrow will be sunny and warm all day.",
+    "exampleKo": "내일은 하루 종일 맑고 따뜻할 것입니다.",
+    "answer": "sunny",
+    "day": 6
+  },
+  {
+    "id": "tr099",
+    "word": "picnic",
+    "meaning": "소풍",
+    "example": "We had a simple picnic by the river.",
+    "exampleKo": "우리는 강가에서 간단한 소풍을 즐겼다.",
+    "answer": "picnic",
+    "day": 6
+  },
+  {
+    "id": "tr100",
+    "word": "hike",
+    "meaning": "하이킹, 도보 여행",
+    "example": "The forest hike takes about two hours round trip.",
+    "exampleKo": "숲길 하이킹은 왕복 약 두 시간 걸립니다.",
+    "answer": "hike",
+    "day": 6
+  },
+  {
+    "id": "tr101",
+    "word": "hospital",
+    "meaning": "병원",
+    "example": "Is there an international hospital near here?",
+    "exampleKo": "이 근처에 외국인 진료가 가능한 병원이 있나요?",
+    "answer": "hospital",
+    "day": 7
+  },
+  {
+    "id": "tr102",
+    "word": "ambulance",
+    "meaning": "구급차",
+    "example": "Please call an ambulance right away.",
+    "exampleKo": "지금 바로 구급차를 불러 주세요.",
+    "answer": "ambulance",
+    "day": 7
+  },
+  {
+    "id": "tr103",
+    "word": "dentist",
+    "meaning": "치과 의사, 치과",
+    "example": "I need to see a dentist for a sudden toothache.",
+    "exampleKo": "갑작스러운 치통 때문에 치과에 가야 합니다.",
+    "answer": "dentist",
+    "day": 7
+  },
+  {
+    "id": "tr104",
+    "word": "medication",
+    "meaning": "약, 약물",
+    "example": "Do you carry motion sickness medication here?",
+    "exampleKo": "여기에 멀미약이 있나요?",
+    "answer": "medication",
+    "day": 7
+  },
+  {
+    "id": "tr105",
+    "word": "prescription",
+    "meaning": "처방전",
+    "example": "Can I fill this prescription at your pharmacy?",
+    "exampleKo": "이 약국에서 이 처방전으로 약을 지을 수 있나요?",
+    "answer": "prescription",
+    "day": 7
+  },
+  {
+    "id": "tr106",
+    "word": "flu",
+    "meaning": "독감",
+    "example": "He stayed inside to rest because of the flu.",
+    "exampleKo": "그는 독감 때문에 실내에 머물며 쉬었다.",
+    "answer": "flu",
+    "day": 7
+  },
+  {
+    "id": "tr107",
+    "word": "cellphone",
+    "meaning": "휴대전화",
+    "example": "My cellphone cannot connect to local roaming.",
+    "exampleKo": "제 휴대전화가 현지 로밍에 연결되지 않아요.",
+    "answer": "cellphone",
+    "day": 7
+  },
+  {
+    "id": "tr108",
+    "word": "battery",
+    "meaning": "배터리",
+    "example": "My phone battery is almost dead.",
+    "exampleKo": "제 휴대폰 배터리가 거의 다 닳았어요.",
+    "answer": "battery",
+    "day": 7
+  },
+  {
+    "id": "tr109",
+    "word": "rental",
+    "meaning": "대여, 렌트",
+    "example": "Where is the car rental desk at this terminal?",
+    "exampleKo": "이 터미널의 렌터카 데스크가 어디인가요?",
+    "answer": "rental",
+    "day": 7
+  },
+  {
+    "id": "tr110",
+    "word": "identification",
+    "meaning": "신분증",
+    "example": "Is a driver’s license valid identification here?",
+    "exampleKo": "여기서는 운전면허증도 유효한 신분증인가요?",
+    "answer": "identification",
+    "day": 7
+  },
+  {
+    "id": "tr111",
+    "word": "signature",
+    "meaning": "서명",
+    "example": "Please put your signature at the bottom line.",
+    "exampleKo": "맨 아래 줄에 서명해 주세요.",
+    "answer": "signature",
+    "day": 7
+  },
+  {
+    "id": "tr112",
+    "word": "foreign",
+    "meaning": "외국의",
+    "example": "Where can I exchange foreign currency nearby?",
+    "exampleKo": "근처에서 외국 화폐를 어디서 환전할 수 있나요?",
+    "answer": "foreign",
+    "day": 7
+  },
+  {
+    "id": "tr113",
+    "word": "traveler",
+    "meaning": "여행자",
+    "example": "Every traveler should keep a copy of emergency numbers.",
+    "exampleKo": "모든 여행자는 비상 연락처 사본을 지니고 있어야 한다.",
+    "answer": "traveler",
+    "day": 7
+  },
+  {
+    "id": "tr114",
+    "word": "vacation",
+    "meaning": "휴가, 여행",
+    "example": "We are here on a five-day summer vacation.",
+    "exampleKo": "우리는 5일간의 여름휴가로 이곳에 왔습니다.",
+    "answer": "vacation",
+    "day": 7
+  },
+  {
+    "id": "tr115",
+    "word": "noon",
+    "meaning": "정오",
+    "example": "Check-out time at this inn is twelve noon.",
+    "exampleKo": "이 숙소의 체크아웃 시간은 정오 12시입니다.",
+    "answer": "noon",
+    "day": 7
+  },
+  {
+    "id": "tr116",
+    "word": "midnight",
+    "meaning": "자정",
+    "example": "Does the airport train run after midnight?",
+    "exampleKo": "자정 이후에도 공항 열차가 운행하나요?",
+    "answer": "midnight",
+    "day": 7
+  },
+  {
+    "id": "tr117",
+    "word": "delay",
+    "meaning": "지연, 늦어짐",
+    "example": "What is the reason for the boarding delay?",
+    "exampleKo": "탑승 지연의 이유가 무엇인가요?",
+    "answer": "delay",
+    "day": 7
+  },
+  {
+    "id": "tr118",
+    "word": "inconvenience",
+    "meaning": "불편",
+    "example": "Thank you for your patience during this brief inconvenience.",
+    "exampleKo": "잠시 불편을 겪으시는 동안 양해해 주셔서 감사합니다.",
+    "answer": "inconvenience",
+    "day": 7
+  },
+  {
+    "id": "tr119",
+    "word": "urgent",
+    "meaning": "긴급한",
+    "example": "I have an urgent issue with my lost passport.",
+    "exampleKo": "분실한 여권과 관련해 긴급한 문제가 있습니다.",
+    "answer": "urgent",
+    "day": 7
+  },
+  {
+    "id": "tr120",
+    "word": "valid",
+    "meaning": "유효한",
+    "example": "How long is this day pass valid?",
+    "exampleKo": "이 일일 패스는 얼마나 오래 유효한가요?",
+    "answer": "valid",
+    "day": 7
   }
 ]

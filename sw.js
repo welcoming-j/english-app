@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-app-v1';
+const CACHE_NAME = 'english-app-v11';
 
 const ASSETS = [
   './',
@@ -8,6 +8,7 @@ const ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './js/app.js',
+  './js/firebase.js',
   './js/study.js',
   './js/storage.js',
   './data/middle.json',

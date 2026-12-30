@@ -1,122 +1,1082 @@
 [
   {
+    "id": "c001",
     "word": "analyze",
     "meaning": "분석하다",
     "example": "Researchers analyze survey results before writing a report.",
+    "exampleKo": "연구자들은 보고서를 작성하기 전에 설문 결과를 분석한다.",
+    "answer": "analyze",
     "day": 1
   },
   {
+    "id": "c002",
     "word": "consistent",
     "meaning": "일관된, 한결같은",
     "example": "Consistent effort matters more than sudden speed.",
+    "exampleKo": "갑작스러운 속도보다 꾸준한 노력이 더 중요하다.",
+    "answer": "Consistent",
     "day": 1
   },
   {
+    "id": "c003",
     "word": "perspective",
     "meaning": "관점, 시각",
     "example": "Traveling alone gave her a fresh perspective on daily life.",
+    "exampleKo": "혼자 여행하면서 그녀는 일상에 대한 새로운 시각을 얻었다.",
+    "answer": "perspective",
     "day": 1
   },
   {
+    "id": "c004",
     "word": "decline",
     "meaning": "감소하다, 거절하다",
     "example": "Local shops saw sales decline during the heavy storm.",
+    "exampleKo": "거센 폭풍 동안 동네 상점들의 매출이 감소했다.",
+    "answer": "decline",
     "day": 1
   },
   {
+    "id": "c005",
     "word": "essential",
     "meaning": "필수적인, 본질적인",
     "example": "Clean water is essential for every living creature.",
+    "exampleKo": "깨끗한 물은 모든 생명체에게 필수적이다.",
+    "answer": "essential",
     "day": 1
   },
   {
+    "id": "c006",
     "word": "adapt",
     "meaning": "적응하다, 맞추다",
     "example": "Animals adapt their behavior when seasons shift.",
+    "exampleKo": "동물은 계절이 바뀔 때 행동을 적응시킨다.",
+    "answer": "adapt",
     "day": 1
   },
   {
+    "id": "c007",
     "word": "evidence",
     "meaning": "증거, 근거",
     "example": "The article offers clear evidence to support its claim.",
+    "exampleKo": "그 기사는 주장을 뒷받침하는 분명한 근거를 제시한다.",
+    "answer": "evidence",
     "day": 1
   },
   {
+    "id": "c008",
     "word": "contribute",
     "meaning": "기여하다, 공헌하다",
     "example": "Small daily actions can contribute to saving energy.",
+    "exampleKo": "매일의 작은 행동이 에너지 절약에 기여할 수 있다.",
+    "answer": "contribute",
     "day": 1
   },
   {
+    "id": "c009",
     "word": "obvious",
     "meaning": "분명한, 명백한",
     "example": "It was obvious from her smile that she passed the test.",
+    "exampleKo": "그녀의 미소만 봐도 시험에 합격한 것이 분명했다.",
+    "answer": "obvious",
     "day": 1
   },
   {
+    "id": "c010",
     "word": "maintain",
     "meaning": "유지하다, 관리하다",
     "example": "You should maintain a steady sleep schedule on weekdays.",
+    "exampleKo": "평일에는 일정한 수면 시간표를 유지해야 한다.",
+    "answer": "maintain",
     "day": 1
   },
   {
+    "id": "c011",
     "word": "significant",
     "meaning": "중요한, 상당한",
     "example": "There was a significant rise in library visitors this year.",
+    "exampleKo": "올해 도서관 방문객 수에 상당한 증가가 있었다.",
+    "answer": "significant",
     "day": 2
   },
   {
+    "id": "c012",
     "word": "resolve",
     "meaning": "해결하다, 결심하다",
     "example": "Open conversation helped them resolve the misunderstanding.",
+    "exampleKo": "솔직한 대화가 그들이 오해를 해결하는 데 도움이 되었다.",
+    "answer": "resolve",
     "day": 2
   },
   {
+    "id": "c013",
     "word": "temporary",
     "meaning": "일시적인, 임시의",
     "example": "The road closure is only a temporary measure for repairs.",
+    "exampleKo": "도로 통제는 보수 공사를 위한 일시적인 조치일 뿐이다.",
+    "answer": "temporary",
     "day": 2
   },
   {
+    "id": "c014",
     "word": "influence",
     "meaning": "영향, 영향을 미치다",
     "example": "Early reading habits strongly influence writing skills.",
+    "exampleKo": "어릴 적 독서 습관은 글쓰기 능력에 큰 영향을 미친다.",
+    "answer": "influence",
     "day": 2
   },
   {
+    "id": "c015",
     "word": "evaluate",
     "meaning": "평가하다",
     "example": "Judges evaluate each project based on clarity and originality.",
+    "exampleKo": "심사위원들은 명확성과 독창성을 기준으로 각 프로젝트를 평가한다.",
+    "answer": "evaluate",
     "day": 2
   },
   {
+    "id": "c016",
     "word": "scarce",
     "meaning": "부족한, 드문",
     "example": "Fresh fruit became scarce after the long drought.",
+    "exampleKo": "긴 가뭄 이후 신선한 과일이 부족해졌다.",
+    "answer": "scarce",
     "day": 2
   },
   {
+    "id": "c017",
     "word": "emerge",
     "meaning": "나타나다, 드러나다",
     "example": "New career fields emerge as technology advances.",
+    "exampleKo": "기술이 발전하면서 새로운 직업 분야가 나타난다.",
+    "answer": "emerge",
     "day": 2
   },
   {
+    "id": "c018",
     "word": "accurate",
     "meaning": "정확한",
     "example": "Check the map to get an accurate walking distance.",
+    "exampleKo": "정확한 도보 거리를 확인하려면 지도를 보세요.",
+    "answer": "accurate",
     "day": 2
   },
   {
+    "id": "c019",
     "word": "preserve",
     "meaning": "보존하다, 지키다",
     "example": "Volunteers work together to preserve the coastal forest.",
+    "exampleKo": "자원봉사자들은 해안 숲을 보존하기 위해 함께 일한다.",
+    "answer": "preserve",
     "day": 2
   },
   {
+    "id": "c020",
     "word": "sufficient",
     "meaning": "충분한",
     "example": "Make sure you allow sufficient time for the transfer.",
+    "exampleKo": "환승할 충분한 시간을 확보하도록 하세요.",
+    "answer": "sufficient",
     "day": 2
+  },
+  {
+    "id": "c021",
+    "word": "abandon",
+    "meaning": "버리다, 포기하다",
+    "example": "They had to abandon the old plan after the budget cut.",
+    "exampleKo": "예산 삭감 이후 그들은 기존 계획을 포기해야 했다.",
+    "answer": "abandon",
+    "day": 3
+  },
+  {
+    "id": "c022",
+    "word": "absorb",
+    "meaning": "흡수하다, 몰두하다",
+    "example": "Dry soil can absorb rainwater very quickly.",
+    "exampleKo": "마른 흙은 빗물을 매우 빠르게 흡수할 수 있다.",
+    "answer": "absorb",
+    "day": 3
+  },
+  {
+    "id": "c023",
+    "word": "abstract",
+    "meaning": "추상적인, 개요",
+    "example": "Young learners often find abstract concepts hard to grasp.",
+    "exampleKo": "어린 학습자들은 추상적인 개념을 이해하기 어려워하는 경우가 많다.",
+    "answer": "abstract",
+    "day": 3
+  },
+  {
+    "id": "c024",
+    "word": "accelerate",
+    "meaning": "가속하다, 촉진하다",
+    "example": "New policies may accelerate the shift to clean energy.",
+    "exampleKo": "새로운 정책이 청정에너지로의 전환을 가속할 수 있다.",
+    "answer": "accelerate",
+    "day": 3
+  },
+  {
+    "id": "c025",
+    "word": "accommodate",
+    "meaning": "수용하다, 맞추다",
+    "example": "The new hall can accommodate up to five hundred guests.",
+    "exampleKo": "새 강당은 최대 500명의 손님을 수용할 수 있다.",
+    "answer": "accommodate",
+    "day": 3
+  },
+  {
+    "id": "c026",
+    "word": "accompany",
+    "meaning": "동행하다, 동반하다",
+    "example": "A brief manual will accompany every shipped device.",
+    "exampleKo": "배송되는 모든 기기에는 간단한 설명서가 동봉될 것이다.",
+    "answer": "accompany",
+    "day": 3
+  },
+  {
+    "id": "c027",
+    "word": "accomplish",
+    "meaning": "성취하다, 완수하다",
+    "example": "Small teams can accomplish remarkable goals together.",
+    "exampleKo": "작은 팀도 함께라면 놀라운 목표를 성취할 수 있다.",
+    "answer": "accomplish",
+    "day": 3
+  },
+  {
+    "id": "c028",
+    "word": "accumulate",
+    "meaning": "축적하다, 모으다",
+    "example": "Dust tends to accumulate behind heavy bookshelves.",
+    "exampleKo": "먼지는 무거운 책장 뒤에 쌓이는 경향이 있다.",
+    "answer": "accumulate",
+    "day": 3
+  },
+  {
+    "id": "c029",
+    "word": "acknowledge",
+    "meaning": "인정하다, 감사를 표하다",
+    "example": "Authors should acknowledge every source they cite.",
+    "exampleKo": "저자는 인용하는 모든 출처를 밝혀 인정해야 한다.",
+    "answer": "acknowledge",
+    "day": 3
+  },
+  {
+    "id": "c030",
+    "word": "acquire",
+    "meaning": "얻다, 습득하다",
+    "example": "Children acquire vocabulary naturally through daily reading.",
+    "exampleKo": "아이들은 매일 책을 읽으면서 자연스럽게 어휘를 습득한다.",
+    "answer": "acquire",
+    "day": 3
+  },
+  {
+    "id": "c031",
+    "word": "adequate",
+    "meaning": "적절한, 충분한",
+    "example": "Ensure adequate lighting before reading small print.",
+    "exampleKo": "작은 글씨를 읽기 전에 적절한 조명을 확보하세요.",
+    "answer": "adequate",
+    "day": 3
+  },
+  {
+    "id": "c032",
+    "word": "adjust",
+    "meaning": "조절하다, 적응하다",
+    "example": "It takes several days to adjust to a new time zone.",
+    "exampleKo": "새로운 시간대에 적응하는 데는 며칠이 걸린다.",
+    "answer": "adjust",
+    "day": 3
+  },
+  {
+    "id": "c033",
+    "word": "advocate",
+    "meaning": "옹호하다, 지지자",
+    "example": "Many educators advocate longer outdoor breaks for students.",
+    "exampleKo": "많은 교육자들이 학생들을 위한 더 긴 야외 휴식 시간을 옹호한다.",
+    "answer": "advocate",
+    "day": 3
+  },
+  {
+    "id": "c034",
+    "word": "aesthetic",
+    "meaning": "미적인, 심미적인",
+    "example": "The museum values both practical use and aesthetic appeal.",
+    "exampleKo": "그 박물관은 실용성과 미적 매력을 모두 중시한다.",
+    "answer": "aesthetic",
+    "day": 3
+  },
+  {
+    "id": "c035",
+    "word": "allocate",
+    "meaning": "할당하다, 배분하다",
+    "example": "The council will allocate extra funds to public libraries.",
+    "exampleKo": "위원회는 공공 도서관에 추가 예산을 배분할 것이다.",
+    "answer": "allocate",
+    "day": 3
+  },
+  {
+    "id": "c036",
+    "word": "alter",
+    "meaning": "바꾸다, 변경하다",
+    "example": "Sudden frost can alter the timing of spring blossoms.",
+    "exampleKo": "갑작스러운 서리는 봄꽃이 피는 시기를 바꿀 수 있다.",
+    "answer": "alter",
+    "day": 3
+  },
+  {
+    "id": "c037",
+    "word": "ambition",
+    "meaning": "야망, 포부",
+    "example": "Her ambition is to design affordable housing for cities.",
+    "exampleKo": "그녀의 포부는 도시를 위한 합리적 가격의 주택을 설계하는 것이다.",
+    "answer": "ambition",
+    "day": 3
+  },
+  {
+    "id": "c038",
+    "word": "anticipate",
+    "meaning": "예상하다, 기대하다",
+    "example": "Planners must anticipate seasonal rises in power demand.",
+    "exampleKo": "기획자들은 계절에 따른 전력 수요 증가를 예상해야 한다.",
+    "answer": "anticipate",
+    "day": 3
+  },
+  {
+    "id": "c039",
+    "word": "anxiety",
+    "meaning": "불안, 염려",
+    "example": "Deep breathing exercises can ease test anxiety.",
+    "exampleKo": "심호흡 운동은 시험 불안을 완화할 수 있다.",
+    "answer": "anxiety",
+    "day": 3
+  },
+  {
+    "id": "c040",
+    "word": "apparent",
+    "meaning": "분명한, 겉보기의",
+    "example": "The benefit of regular sleep soon became apparent.",
+    "exampleKo": "규칙적인 수면의 이점이 곧 분명해졌다.",
+    "answer": "apparent",
+    "day": 3
+  },
+  {
+    "id": "c041",
+    "word": "appropriate",
+    "meaning": "적절한, 알맞은",
+    "example": "Choose an appropriate tone when writing to a professor.",
+    "exampleKo": "교수님께 글을 쓸 때는 적절한 어조를 선택하세요.",
+    "answer": "appropriate",
+    "day": 4
+  },
+  {
+    "id": "c042",
+    "word": "approximate",
+    "meaning": "대략의, 근접하다",
+    "example": "The map shows the approximate distance between villages.",
+    "exampleKo": "지도는 마을들 사이의 대략적인 거리를 보여 준다.",
+    "answer": "approximate",
+    "day": 4
+  },
+  {
+    "id": "c043",
+    "word": "arise",
+    "meaning": "발생하다, 일어나다",
+    "example": "New questions often arise during group discussions.",
+    "exampleKo": "모둠 토의 중에는 새로운 질문이 자주 발생한다.",
+    "answer": "arise",
+    "day": 4
+  },
+  {
+    "id": "c044",
+    "word": "assemble",
+    "meaning": "조립하다, 모으다",
+    "example": "Students worked together to assemble the wooden model.",
+    "exampleKo": "학생들은 나무 모형을 조립하기 위해 함께 작업했다.",
+    "answer": "assemble",
+    "day": 4
+  },
+  {
+    "id": "c045",
+    "word": "assert",
+    "meaning": "주장하다, 단언하다",
+    "example": "The speaker continued to assert that data privacy matters.",
+    "exampleKo": "연사는 데이터 프라이버시가 중요하다고 계속 주장했다.",
+    "answer": "assert",
+    "day": 4
+  },
+  {
+    "id": "c046",
+    "word": "asset",
+    "meaning": "자산, 강점",
+    "example": "Clear writing is a valuable asset in any career.",
+    "exampleKo": "명확한 글쓰기는 어떤 직업에서든 소중한 자산이다.",
+    "answer": "asset",
+    "day": 4
+  },
+  {
+    "id": "c047",
+    "word": "assume",
+    "meaning": "추정하다, 맡다",
+    "example": "Do not assume that everyone shares the same background.",
+    "exampleKo": "모두가 같은 배경을 공유한다고 추정하지 마세요.",
+    "answer": "assume",
+    "day": 4
+  },
+  {
+    "id": "c048",
+    "word": "assure",
+    "meaning": "확신시키다, 보장하다",
+    "example": "The guide tried to assure visitors that the trail was safe.",
+    "exampleKo": "안내원은 방문객들에게 등산로가 안전하다고 안심시키려 했다.",
+    "answer": "assure",
+    "day": 4
+  },
+  {
+    "id": "c049",
+    "word": "astonish",
+    "meaning": "깜짝 놀라게 하다",
+    "example": "The precision of the ancient clock continues to astonish experts.",
+    "exampleKo": "그 고대 시계의 정밀함은 전문가들을 계속 놀라게 한다.",
+    "answer": "astonish",
+    "day": 4
+  },
+  {
+    "id": "c050",
+    "word": "atmosphere",
+    "meaning": "대기, 분위기",
+    "example": "Warm lighting created a welcoming atmosphere in the hall.",
+    "exampleKo": "따뜻한 조명이 홀 안에 반가운 분위기를 만들었다.",
+    "answer": "atmosphere",
+    "day": 4
+  },
+  {
+    "id": "c051",
+    "word": "attribute",
+    "meaning": "속성, ~의 탓으로 돌리다",
+    "example": "Historians attribute the town’s growth to river trade.",
+    "exampleKo": "역사가들은 그 마을의 성장을 강 무역 덕분으로 돌린다.",
+    "answer": "attribute",
+    "day": 4
+  },
+  {
+    "id": "c052",
+    "word": "authentic",
+    "meaning": "진짜의, 진정성 있는",
+    "example": "Readers quickly sense an authentic voice in an essay.",
+    "exampleKo": "독자들은 수필에서 진정성 있는 목소리를 빠르게 느낀다.",
+    "answer": "authentic",
+    "day": 4
+  },
+  {
+    "id": "c053",
+    "word": "barrier",
+    "meaning": "장벽, 장애물",
+    "example": "Language should not become a barrier to sharing science.",
+    "exampleKo": "언어가 과학을 공유하는 데 장벽이 되어서는 안 된다.",
+    "answer": "barrier",
+    "day": 4
+  },
+  {
+    "id": "c054",
+    "word": "basis",
+    "meaning": "기초, 근거",
+    "example": "Fair rules form the basis of trust in a community.",
+    "exampleKo": "공정한 규칙은 공동체 신뢰의 기초를 이룬다.",
+    "answer": "basis",
+    "day": 4
+  },
+  {
+    "id": "c055",
+    "word": "behalf",
+    "meaning": "이익, 대표",
+    "example": "She spoke on behalf of the entire student council.",
+    "exampleKo": "그녀는 전체 학생회를 대표하여 발언했다.",
+    "answer": "behalf",
+    "day": 4
+  },
+  {
+    "id": "c056",
+    "word": "beneath",
+    "meaning": "~ 아래에",
+    "example": "Cool water flows beneath the frozen surface of the stream.",
+    "exampleKo": "얼어붙은 개울 표면 아래로 차가운 물이 흐른다.",
+    "answer": "beneath",
+    "day": 4
+  },
+  {
+    "id": "c057",
+    "word": "betray",
+    "meaning": "배신하다, 드러내다",
+    "example": "His trembling voice did not betray his nervousness.",
+    "exampleKo": "그의 떨리는 목소리는 긴장감을 숨기지 못했다.",
+    "answer": "betray",
+    "day": 4
+  },
+  {
+    "id": "c058",
+    "word": "beyond",
+    "meaning": "~ 너머에, ~을 넘어",
+    "example": "Curiosity pushes learners beyond their comfort zone.",
+    "exampleKo": "호기심은 학습자들을 익숙한 영역 너머로 이끈다.",
+    "answer": "beyond",
+    "day": 4
+  },
+  {
+    "id": "c059",
+    "word": "bias",
+    "meaning": "편견, 편향",
+    "example": "Good journalism aims to report facts without personal bias.",
+    "exampleKo": "좋은 저널리즘은 개인적 편견 없이 사실을 보도하는 것을 목표로 한다.",
+    "answer": "bias",
+    "day": 4
+  },
+  {
+    "id": "c060",
+    "word": "boundary",
+    "meaning": "경계, 한계",
+    "example": "A stone wall marks the boundary between the two farms.",
+    "exampleKo": "돌담이 두 농장 사이의 경계를 표시한다.",
+    "answer": "boundary",
+    "day": 4
+  },
+  {
+    "id": "c061",
+    "word": "burden",
+    "meaning": "부담, 짐",
+    "example": "Shared chores reduce the burden on any single person.",
+    "exampleKo": "집안일을 나누면 한 사람에게 쏠리는 부담이 줄어든다.",
+    "answer": "burden",
+    "day": 5
+  },
+  {
+    "id": "c062",
+    "word": "capable",
+    "meaning": "~할 수 있는, 유능한",
+    "example": "Modern sensors are capable of detecting tiny shifts.",
+    "exampleKo": "현대 센서는 아주 작은 변화도 감지할 수 있다.",
+    "answer": "capable",
+    "day": 5
+  },
+  {
+    "id": "c063",
+    "word": "capture",
+    "meaning": "포착하다, 사로잡다",
+    "example": "The photograph managed to capture the quiet morning mist.",
+    "exampleKo": "그 사진은 고요한 아침 안개를 잘 포착했다.",
+    "answer": "capture",
+    "day": 5
+  },
+  {
+    "id": "c064",
+    "word": "category",
+    "meaning": "범주, 분류",
+    "example": "Books are sorted by category on the second floor.",
+    "exampleKo": "책들은 2층에 범주별로 분류되어 있다.",
+    "answer": "category",
+    "day": 5
+  },
+  {
+    "id": "c065",
+    "word": "cease",
+    "meaning": "그치다, 중단하다",
+    "example": "Heavy rains did not cease until early morning.",
+    "exampleKo": "폭우는 이른 아침이 되어서야 그쳤다.",
+    "answer": "cease",
+    "day": 5
+  },
+  {
+    "id": "c066",
+    "word": "chaos",
+    "meaning": "혼돈, 무질서",
+    "example": "Without traffic signals, the intersection fell into chaos.",
+    "exampleKo": "신호등이 없자 교차로는 혼란에 빠졌다.",
+    "answer": "chaos",
+    "day": 5
+  },
+  {
+    "id": "c067",
+    "word": "characteristic",
+    "meaning": "특징, 특유의",
+    "example": "Adaptability is a key characteristic of thriving species.",
+    "exampleKo": "적응력은 번성하는 종의 핵심 특징이다.",
+    "answer": "characteristic",
+    "day": 5
+  },
+  {
+    "id": "c068",
+    "word": "circulate",
+    "meaning": "순환하다, 유포되다",
+    "example": "Fresh air helps circulate warmth evenly in the room.",
+    "exampleKo": "신선한 공기는 방 안의 온기가 고르게 순환하도록 돕는다.",
+    "answer": "circulate",
+    "day": 5
+  },
+  {
+    "id": "c069",
+    "word": "circumstance",
+    "meaning": "상황, 환경",
+    "example": "Under no circumstance should safety checks be skipped.",
+    "exampleKo": "어떤 상황에서도 안전 점검을 건너뛰어서는 안 된다.",
+    "answer": "circumstance",
+    "day": 5
+  },
+  {
+    "id": "c070",
+    "word": "cite",
+    "meaning": "인용하다, 언급하다",
+    "example": "Essays should cite reliable studies when making claims.",
+    "exampleKo": "에세이는 주장을 펼칠 때 신뢰할 만한 연구를 인용해야 한다.",
+    "answer": "cite",
+    "day": 5
+  },
+  {
+    "id": "c071",
+    "word": "collapse",
+    "meaning": "무너지다, 붕괴하다",
+    "example": "The old wooden pier began to collapse after the flood.",
+    "exampleKo": "오래된 나무 부두가 홍수 이후 무너지기 시작했다.",
+    "answer": "collapse",
+    "day": 5
+  },
+  {
+    "id": "c072",
+    "word": "colleague",
+    "meaning": "동료",
+    "example": "She asked a colleague to review her draft before submission.",
+    "exampleKo": "그녀는 제출 전에 동료에게 초안을 검토해 달라고 부탁했다.",
+    "answer": "colleague",
+    "day": 5
+  },
+  {
+    "id": "c073",
+    "word": "combine",
+    "meaning": "결합하다, 합치다",
+    "example": "Recipes often combine sweet and sour flavors for balance.",
+    "exampleKo": "조리법은 균형을 위해 단맛과 신맛을 자주 결합한다.",
+    "answer": "combine",
+    "day": 5
+  },
+  {
+    "id": "c074",
+    "word": "commodity",
+    "meaning": "상품, 원자재",
+    "example": "Clean energy is becoming an increasingly vital commodity.",
+    "exampleKo": "청정에너지는 점점 더 중요한 자원이 되고 있다.",
+    "answer": "commodity",
+    "day": 5
+  },
+  {
+    "id": "c075",
+    "word": "compatible",
+    "meaning": "양립할 수 있는, 호환되는",
+    "example": "Make sure the new cable is compatible with your monitor.",
+    "exampleKo": "새 케이블이 모니터와 호환되는지 확인하세요.",
+    "answer": "compatible",
+    "day": 5
+  },
+  {
+    "id": "c076",
+    "word": "compel",
+    "meaning": "강요하다, ~하게 만들다",
+    "example": "Strong evidence may compel the board to revise the rule.",
+    "exampleKo": "강력한 근거는 이사회가 규칙을 수정하도록 만들 수 있다.",
+    "answer": "compel",
+    "day": 5
+  },
+  {
+    "id": "c077",
+    "word": "compensate",
+    "meaning": "보상하다, 보완하다",
+    "example": "Extra practice can compensate for a slow start.",
+    "exampleKo": "추가 연습은 느린 출발을 보완할 수 있다.",
+    "answer": "compensate",
+    "day": 5
+  },
+  {
+    "id": "c078",
+    "word": "compile",
+    "meaning": "편집하다, 모으다",
+    "example": "Researchers compile weather logs from across fifty years.",
+    "exampleKo": "연구자들은 50년 치 기상 기록을 모은다.",
+    "answer": "compile",
+    "day": 5
+  },
+  {
+    "id": "c079",
+    "word": "complex",
+    "meaning": "복잡한, 복합체",
+    "example": "Urban transport relies on a complex network of routes.",
+    "exampleKo": "도시 교통은 복잡한 노선망에 의존한다.",
+    "answer": "complex",
+    "day": 5
+  },
+  {
+    "id": "c080",
+    "word": "component",
+    "meaning": "구성 요소, 부품",
+    "example": "Every component of the engine must be tested carefully.",
+    "exampleKo": "엔진의 모든 부품은 세심하게 시험되어야 한다.",
+    "answer": "component",
+    "day": 5
+  },
+  {
+    "id": "c081",
+    "word": "comprise",
+    "meaning": "구성되다, 포함하다",
+    "example": "Twelve chapters comprise the introductory biology textbook.",
+    "exampleKo": "기초 생물학 교과서는 12개의 장으로 구성되어 있다.",
+    "answer": "comprise",
+    "day": 6
+  },
+  {
+    "id": "c082",
+    "word": "compromise",
+    "meaning": "타협, 타협하다",
+    "example": "Both sides reached a fair compromise after long talks.",
+    "exampleKo": "양측은 긴 대화 끝에 공정한 타협에 이르렀다.",
+    "answer": "compromise",
+    "day": 6
+  },
+  {
+    "id": "c083",
+    "word": "conceal",
+    "meaning": "숨기다, 감추다",
+    "example": "Thick clouds can conceal the mountain peak all afternoon.",
+    "exampleKo": "짙은 구름은 오후 내내 산봉우리를 가릴 수 있다.",
+    "answer": "conceal",
+    "day": 6
+  },
+  {
+    "id": "c084",
+    "word": "concentrate",
+    "meaning": "집중하다, 농축하다",
+    "example": "Turn off alerts when you need to concentrate deeply.",
+    "exampleKo": "깊이 집중해야 할 때는 알림을 끄세요.",
+    "answer": "concentrate",
+    "day": 6
+  },
+  {
+    "id": "c085",
+    "word": "concept",
+    "meaning": "개념",
+    "example": "The diagram explains a difficult concept in simple steps.",
+    "exampleKo": "그 도표는 어려운 개념을 간단한 단계로 설명한다.",
+    "answer": "concept",
+    "day": 6
+  },
+  {
+    "id": "c086",
+    "word": "conclude",
+    "meaning": "결론짓다, 끝내다",
+    "example": "From these numbers, we can conclude that interest grew.",
+    "exampleKo": "이 수치들로부터 관심이 증가했다고 결론지을 수 있다.",
+    "answer": "conclude",
+    "day": 6
+  },
+  {
+    "id": "c087",
+    "word": "concrete",
+    "meaning": "구체적인, 콘크리트",
+    "example": "Please provide concrete examples to clarify your point.",
+    "exampleKo": "요점을 명확히 하기 위해 구체적인 예시를 들어 주세요.",
+    "answer": "concrete",
+    "day": 6
+  },
+  {
+    "id": "c088",
+    "word": "condemn",
+    "meaning": "비난하다, 규탄하다",
+    "example": "Public statements widely condemn careless waste dumping.",
+    "exampleKo": "공식 성명들은 무분별한 폐기물 투기를 널리 규탄한다.",
+    "answer": "condemn",
+    "day": 6
+  },
+  {
+    "id": "c089",
+    "word": "conduct",
+    "meaning": "수행하다, 행동",
+    "example": "Students will conduct a simple water quality test.",
+    "exampleKo": "학생들은 간단한 수질 검사를 수행할 것이다.",
+    "answer": "conduct",
+    "day": 6
+  },
+  {
+    "id": "c090",
+    "word": "confess",
+    "meaning": "고백하다, 인정하다",
+    "example": "He had to confess that he forgot the meeting time.",
+    "exampleKo": "그는 회의 시간을 잊었다고 실토해야 했다.",
+    "answer": "confess",
+    "day": 6
+  },
+  {
+    "id": "c091",
+    "word": "conflict",
+    "meaning": "갈등, 충돌하다",
+    "example": "Open dialogue helps resolve conflict before it grows.",
+    "exampleKo": "열린 대화는 갈등이 커지기 전에 해결하도록 돕는다.",
+    "answer": "conflict",
+    "day": 6
+  },
+  {
+    "id": "c092",
+    "word": "conform",
+    "meaning": "따르다, 순응하다",
+    "example": "All helmets must conform to strict safety standards.",
+    "exampleKo": "모든 헬멧은 엄격한 안전 기준을 따라야 한다.",
+    "answer": "conform",
+    "day": 6
+  },
+  {
+    "id": "c093",
+    "word": "confront",
+    "meaning": "직면하다, 맞서다",
+    "example": "Communities must confront rising summer temperatures.",
+    "exampleKo": "지역사회는 상승하는 여름 기온에 맞서야 한다.",
+    "answer": "confront",
+    "day": 6
+  },
+  {
+    "id": "c094",
+    "word": "conscience",
+    "meaning": "양심",
+    "example": "His conscience told him to return the lost wallet.",
+    "exampleKo": "그의 양심은 잃어버린 지갑을 돌려주라고 말했다.",
+    "answer": "conscience",
+    "day": 6
+  },
+  {
+    "id": "c095",
+    "word": "conscious",
+    "meaning": "의식하는, 자각하는",
+    "example": "Consumers are more conscious of packaging waste today.",
+    "exampleKo": "오늘날 소비자들은 포장 쓰레기를 더 의식한다.",
+    "answer": "conscious",
+    "day": 6
+  },
+  {
+    "id": "c096",
+    "word": "consent",
+    "meaning": "동의, 동의하다",
+    "example": "Written consent from a parent is required for the trip.",
+    "exampleKo": "여행을 위해서는 부모님의 서면 동의가 필요하다.",
+    "answer": "consent",
+    "day": 6
+  },
+  {
+    "id": "c097",
+    "word": "conserve",
+    "meaning": "보존하다, 아끼다",
+    "example": "Turning off idle lights helps conserve electricity.",
+    "exampleKo": "쓰지 않는 조명을 끄면 전기를 아끼는 데 도움이 된다.",
+    "answer": "conserve",
+    "day": 6
+  },
+  {
+    "id": "c098",
+    "word": "consider",
+    "meaning": "고려하다, 여기다",
+    "example": "We should consider both cost and durability before buying.",
+    "exampleKo": "구매 전에 비용과 내구성을 모두 고려해야 한다.",
+    "answer": "consider",
+    "day": 6
+  },
+  {
+    "id": "c099",
+    "word": "constant",
+    "meaning": "끊임없는, 일정한",
+    "example": "Constant practice builds confidence in speaking.",
+    "exampleKo": "끊임없는 연습이 말하기에 대한 자신감을 키워 준다.",
+    "answer": "Constant",
+    "day": 6
+  },
+  {
+    "id": "c100",
+    "word": "constrain",
+    "meaning": "제한하다, 제약하다",
+    "example": "Limited space can constrain how many plants we grow.",
+    "exampleKo": "제한된 공간은 우리가 기를 수 있는 식물의 수를 제약할 수 있다.",
+    "answer": "constrain",
+    "day": 6
+  },
+  {
+    "id": "c101",
+    "word": "consume",
+    "meaning": "소비하다, 먹다",
+    "example": "Older appliances often consume more energy than newer ones.",
+    "exampleKo": "오래된 가전제품은 새 제품보다 에너지를 더 많이 소비하는 경우가 많다.",
+    "answer": "consume",
+    "day": 7
+  },
+  {
+    "id": "c102",
+    "word": "contemporary",
+    "meaning": "동시대의, 현대의",
+    "example": "The gallery features works by contemporary artists.",
+    "exampleKo": "그 미술관은 현대 예술가들의 작품을 전시한다.",
+    "answer": "contemporary",
+    "day": 7
+  },
+  {
+    "id": "c103",
+    "word": "contend",
+    "meaning": "주장하다, 다투다",
+    "example": "Some economists contend that remote work boosts output.",
+    "exampleKo": "일부 경제학자들은 원격 근무가 생산성을 높인다고 주장한다.",
+    "answer": "contend",
+    "day": 7
+  },
+  {
+    "id": "c104",
+    "word": "context",
+    "meaning": "맥락, 문맥",
+    "example": "Understanding the historical context makes the novel richer.",
+    "exampleKo": "역사적 맥락을 이해하면 소설이 더욱 풍부해진다.",
+    "answer": "context",
+    "day": 7
+  },
+  {
+    "id": "c105",
+    "word": "contradict",
+    "meaning": "모순되다, 반박하다",
+    "example": "New measurements seem to contradict the earlier theory.",
+    "exampleKo": "새로운 측정값은 이전 이론과 모순되는 것처럼 보인다.",
+    "answer": "contradict",
+    "day": 7
+  },
+  {
+    "id": "c106",
+    "word": "contrary",
+    "meaning": "반대의, 정반대",
+    "example": "Contrary to popular belief, bats are not blind.",
+    "exampleKo": "일반적인 믿음과 달리 박쥐는 앞을 보지 못하는 것이 아니다.",
+    "answer": "Contrary",
+    "day": 7
+  },
+  {
+    "id": "c107",
+    "word": "contrast",
+    "meaning": "대조, 대비되다",
+    "example": "The bright roof forms a sharp contrast with the dark walls.",
+    "exampleKo": "밝은 지붕은 어두운 벽과 뚜렷한 대조를 이룬다.",
+    "answer": "contrast",
+    "day": 7
+  },
+  {
+    "id": "c108",
+    "word": "controversy",
+    "meaning": "논란, 논쟁",
+    "example": "The proposed highway sparked lively local controversy.",
+    "exampleKo": "제안된 고속도로는 활발한 지역 논란을 불러일으켰다.",
+    "answer": "controversy",
+    "day": 7
+  },
+  {
+    "id": "c109",
+    "word": "convert",
+    "meaning": "전환하다, 바꾸다",
+    "example": "Solar panels convert sunlight directly into electricity.",
+    "exampleKo": "태양광 패널은 햇빛을 직접 전기로 전환한다.",
+    "answer": "convert",
+    "day": 7
+  },
+  {
+    "id": "c110",
+    "word": "convey",
+    "meaning": "전달하다, 운반하다",
+    "example": "A single gesture can convey warmth across cultures.",
+    "exampleKo": "하나의 몸짓이 문화를 넘어 따뜻함을 전달할 수 있다.",
+    "answer": "convey",
+    "day": 7
+  },
+  {
+    "id": "c111",
+    "word": "convince",
+    "meaning": "확신시키다, 설득하다",
+    "example": "Clear data helped convince the committee to fund the lab.",
+    "exampleKo": "명확한 자료가 위원회를 설득해 연구실에 자금을 지원하게 했다.",
+    "answer": "convince",
+    "day": 7
+  },
+  {
+    "id": "c112",
+    "word": "cooperate",
+    "meaning": "협력하다, 협동하다",
+    "example": "Neighboring towns cooperate to maintain the shared bike path.",
+    "exampleKo": "이웃 마을들은 공유 자전거 도로를 관리하기 위해 협력한다.",
+    "answer": "cooperate",
+    "day": 7
+  },
+  {
+    "id": "c113",
+    "word": "coordinate",
+    "meaning": "조정하다, 조율하다",
+    "example": "Volunteers coordinate schedules to cover every shift.",
+    "exampleKo": "자원봉사자들은 모든 시간대를 채우기 위해 일정을 조율한다.",
+    "answer": "coordinate",
+    "day": 7
+  },
+  {
+    "id": "c114",
+    "word": "core",
+    "meaning": "핵심, 중심",
+    "example": "Curiosity lies at the core of scientific discovery.",
+    "exampleKo": "호기심은 과학적 발견의 핵심에 놓여 있다.",
+    "answer": "core",
+    "day": 7
+  },
+  {
+    "id": "c115",
+    "word": "correspond",
+    "meaning": "일치하다, 서신을 주고받다",
+    "example": "The written notes correspond closely to the recorded talk.",
+    "exampleKo": "필기 내용은 녹음된 강연과 밀접하게 일치한다.",
+    "answer": "correspond",
+    "day": 7
+  },
+  {
+    "id": "c116",
+    "word": "corrupt",
+    "meaning": "부패한, 타락시키다",
+    "example": "Strict audits help prevent corrupt practices in office.",
+    "exampleKo": "엄격한 감사는 직무상의 부패한 관행을 예방하는 데 도움이 된다.",
+    "answer": "corrupt",
+    "day": 7
+  },
+  {
+    "id": "c117",
+    "word": "criterion",
+    "meaning": "기준, 척도",
+    "example": "Clarity is the main criterion for grading this essay.",
+    "exampleKo": "명확성은 이 에세이를 채점하는 주된 기준이다.",
+    "answer": "criterion",
+    "day": 7
+  },
+  {
+    "id": "c118",
+    "word": "crucial",
+    "meaning": "결정적인, 중대한",
+    "example": "Early detection plays a crucial role in recovery.",
+    "exampleKo": "조기 발견은 회복에 결정적인 역할을 한다.",
+    "answer": "crucial",
+    "day": 7
+  },
+  {
+    "id": "c119",
+    "word": "cultivate",
+    "meaning": "경작하다, 기르다",
+    "example": "Reading widely helps cultivate empathy and patience.",
+    "exampleKo": "폭넓은 독서는 공감 능력과 인내심을 기르는 데 도움이 된다.",
+    "answer": "cultivate",
+    "day": 7
+  },
+  {
+    "id": "c120",
+    "word": "cynical",
+    "meaning": "냉소적인",
+    "example": "A cynical attitude can block fresh ideas before they start.",
+    "exampleKo": "냉소적인 태도는 새로운 생각이 시작되기도 전에 막을 수 있다.",
+    "answer": "cynical",
+    "day": 7
   }
 ]
