@@ -2,11 +2,14 @@
 import {
   addWrongWord,
   inferCourseIdFromWordId,
+  isSoundEnabled,
   markDayCompleted,
   recordCourseAttempt,
+  recordDialogueResult,
   recordWordAttempt,
   removeWrongWord,
   saveProgressForCourses,
+  setSoundEnabled,
 } from './storage.js';
 
 const SET_SIZE = 10;
@@ -21,6 +24,53 @@ const FALLBACK_MEANINGS = [
   '보존하다',
   '협력하다',
 ];
+
+let sharedAudioCtx = null;
+
+function playToneSequence(notes) {
+  if (!isSoundEnabled()) return;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  try {
+    if (!sharedAudioCtx) {
+      sharedAudioCtx = new AudioCtx();
+    }
+    if (sharedAudioCtx.state === 'suspended') {
+      sharedAudioCtx.resume();
+    }
+    const now = sharedAudioCtx.currentTime;
+    notes.forEach(({ freq, start, duration, type = 'sine', gainVal = 0.14 }) => {
+      const osc = sharedAudioCtx.createOscillator();
+      const gain = sharedAudioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now + start);
+      gain.gain.setValueAtTime(0.001, now + start);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + start + duration);
+      osc.connect(gain);
+      gain.connect(sharedAudioCtx.destination);
+      osc.start(now + start);
+      osc.stop(now + start + duration + 0.02);
+    });
+  } catch {
+    // 오디오 재생 불가 환경 무시
+  }
+}
+
+function playCorrectSound() {
+  playToneSequence([
+    { freq: 523.25, start: 0, duration: 0.14 },
+    { freq: 659.25, start: 0.1, duration: 0.2 },
+  ]);
+}
+
+function playStampSound() {
+  playToneSequence([
+    { freq: 523.25, start: 0, duration: 0.14, type: 'triangle' },
+    { freq: 659.25, start: 0.11, duration: 0.14, type: 'triangle' },
+    { freq: 783.99, start: 0.22, duration: 0.28, type: 'triangle' },
+  ]);
+}
 
 function speakWord(text, rate = 1) {
   if (!('speechSynthesis' in window) || !text) {
@@ -183,18 +233,16 @@ export function renderStudyView({
 
     container.innerHTML = `
       <div class="app-container">
-        <div class="top-bar study-top-bar">
+        <div class="top-bar">
           <button type="button" class="back-btn" id="back-to-days">
-            ← 뒤로가기
+            ← 뒤로
           </button>
           <span class="progress-badge" aria-label="진행 상황">
             ${currentIndex + 1}/${total}
           </span>
         </div>
 
-        <header class="page-header study-header">
-          <h1 class="page-title">${escapeHtml(course.name)} · Day ${Number(day)}</h1>
-        </header>
+        <h1 class="page-title">${escapeHtml(course.name)} · Day ${Number(day)}</h1>
 
         <section class="study-stage" aria-label="단어 학습 카드">
           <div
@@ -232,7 +280,7 @@ export function renderStudyView({
             <div class="nav-buttons">
               <button
                 type="button"
-                class="nav-btn"
+                class="btn-secondary"
                 id="prev-btn"
                 ${isFirst ? 'disabled' : ''}
               >
@@ -240,7 +288,7 @@ export function renderStudyView({
               </button>
               <button
                 type="button"
-                class="nav-btn nav-btn-primary"
+                class="btn-primary"
                 id="next-btn"
                 ${isLast ? 'disabled' : ''}
               >
@@ -338,11 +386,26 @@ export function renderQuizView({
   words,
   poolWords = [],
   mixChoiceReview = false,
+  noHints = false,
   isReview = false,
+  onQuizComplete = null,
   onBack,
   onSaveError,
 }) {
-  const initialSet = shuffleArray(words).slice(0, SET_SIZE);
+  const rawSlice = shuffleArray(words).slice(0, SET_SIZE);
+  const initialSet = rawSlice.map((item, idx) => {
+    if (noHints || isReview || item.isReviewTarget) {
+      return { ...item, questionMode: 'blank' };
+    }
+    const wordTokens = String(item.example || '').trim().split(/\s+/);
+    if ((idx === 2 || idx === 6) && hasSpeech) {
+      return { ...item, questionMode: 'dictation' };
+    }
+    if ((idx === 4 || idx === 8) && wordTokens.length >= 3) {
+      return { ...item, questionMode: 'order' };
+    }
+    return { ...item, questionMode: 'blank' };
+  });
   const hasSpeech = 'speechSynthesis' in window;
 
   let quizItems = [...initialSet];
@@ -350,6 +413,8 @@ export function renderQuizView({
   let isExtraReviewRound = false;
   let currentIndex = 0;
   let correctCount = 0;
+  let firstTryNoHintCorrectCount = 0;
+  let streakCombo = 0;
   let wrongCount = 0;
   let attempts = 0;
   let hintStep = 0;
@@ -378,6 +443,17 @@ export function renderQuizView({
       markDayCompleted(course.id, day);
     }
 
+    const stoneOutcome = onQuizComplete
+      ? onQuizComplete({
+          firstTryNoHintCorrectCount,
+          totalInitial: total,
+        })
+      : null;
+
+    if (stoneOutcome?.earnedStamp) {
+      playStampSound();
+    }
+
     const affectedCourseIds = [
       ...new Set(
         initialSet
@@ -399,25 +475,89 @@ export function renderQuizView({
       }
     });
 
+    const starsCount = stoneOutcome?.stars || 0;
+    const starsDisplayHtml = stoneOutcome
+      ? `<div class="result-stars" aria-label="별 ${starsCount}개">${'★'.repeat(starsCount)}${'☆'.repeat(Math.max(0, 3 - starsCount))}</div>`
+      : '';
+
+    const learnedSamples = initialSet.slice(0, 2);
+    const learnedHtml =
+      learnedSamples.length > 0
+        ? `
+          <div class="learned-sentences-card" aria-label="오늘 배운 문장">
+            <h2 class="home-card-title">오늘 배운 문장</h2>
+            ${learnedSamples
+              .map(
+                (s) => `
+                <div class="learned-sentence-item">
+                  <p class="learned-en">${escapeHtml(s.example)}</p>
+                  ${s.exampleKo ? `<p class="learned-ko">${escapeHtml(s.exampleKo)}</p>` : ''}
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        `
+        : '';
+
+    const stoneBannerHtml = stoneOutcome
+      ? stoneOutcome.passed
+        ? `
+          ${
+            stoneOutcome.earnedStamp
+              ? `
+                <div class="stamp-celebration" role="status">
+                  <div class="stamp-seal">${escapeHtml(stoneOutcome.earnedStamp.title)} · 통과</div>
+                  <span class="stamp-date">획득일: ${escapeHtml(stoneOutcome.earnedStamp.date)}</span>
+                </div>
+                ${
+                  stoneOutcome.earnedStamp.souvenir
+                    ? `
+                      <div class="souvenir-banner" role="status">
+                        🎁 기념품 <strong>${escapeHtml(stoneOutcome.earnedStamp.souvenir)}</strong>을 받았어요!
+                      </div>
+                    `
+                    : ''
+                }
+              `
+              : `
+                <div class="stone-result-badge is-passed">
+                  통과! (힌트 없이 첫 시도 ${firstTryNoHintCorrectCount}/${total}개 정답)
+                </div>
+              `
+          }
+        `
+        : `
+          <div class="stone-result-badge is-failed">
+            아쉽네요! 힌트 없이 첫 시도 7개 이상 맞히면 통과합니다 (${firstTryNoHintCorrectCount}/${total}개)
+          </div>
+        `
+      : '';
+
     container.innerHTML = `
       <div class="app-container">
         <div class="top-bar">
           <button type="button" class="back-btn" id="quiz-back-btn">
-            ← 뒤로가기
+            ← 뒤로
           </button>
         </div>
 
         <section class="quiz-result-card" aria-label="퀴즈 결과">
-          <h1 class="page-title">${escapeHtml(title)} 완료</h1>
+          <h1 class="page-title">
+            ${stoneOutcome?.earnedStamp ? escapeHtml(stoneOutcome.earnedStamp.title) + '!' : escapeHtml(title) + ' 완료'}
+          </h1>
+          ${starsDisplayHtml}
           <p class="quiz-score">${total}문제 중 ${correctCount}문제 정답</p>
+          ${stoneBannerHtml}
+          ${learnedHtml}
           <p class="page-subtitle">${summaryText}</p>
 
           <div class="nav-buttons quiz-result-actions">
-            <button type="button" class="nav-btn" id="quiz-retry-btn">
+            <button type="button" class="btn-secondary" id="quiz-retry-btn">
               다시 풀기
             </button>
-            <button type="button" class="nav-btn nav-btn-primary" id="quiz-done-btn">
-              돌아가기
+            <button type="button" class="btn-primary" id="quiz-done-btn">
+              다음 ▶
             </button>
           </div>
         </section>
@@ -435,7 +575,9 @@ export function renderQuizView({
         words,
         poolWords,
         mixChoiceReview,
+        noHints,
         isReview,
+        onQuizComplete,
         onBack,
         onSaveError,
       });
@@ -472,8 +614,8 @@ export function renderQuizView({
 
     hintBtn.textContent =
       hintStep < 3
-        ? `힌트 보기 (${hintStep}/3)`
-        : '힌트 모두 공개 (3/3)';
+        ? `힌트 더 보기 (${hintStep}/3)`
+        : '힌트 모두 공개';
     hintBtn.disabled = hintStep >= 3;
     hintBox.innerHTML = buildHintHtml(item, target);
     hintBox.hidden = hintStep === 0;
@@ -540,13 +682,13 @@ export function renderQuizView({
         .join('');
 
       container.innerHTML = `
-        <div class="app-container quiz-app-container">
-          <div class="top-bar quiz-top-bar">
+        <div class="app-container">
+          <div class="top-bar">
             <button type="button" class="back-btn" id="quiz-back-btn">
-              ← 뒤로가기
+              ← 뒤로
             </button>
-            <span class="quiz-title-inline">${escapeHtml(roundLabel)}</span>
             <span class="progress-badge" aria-label="진행 상황">
+              ${isExtraReviewRound ? '<span class="extra-review-tag">추가 복습</span>' : ''}
               ${currentIndex + 1}/${quizItems.length}
             </span>
           </div>
@@ -573,7 +715,7 @@ export function renderQuizView({
                         : `오답입니다. 정답: ${escapeHtml(item.meaning)}`
                     }
                   </div>
-                  <button type="button" class="nav-btn nav-btn-primary quiz-next-btn" id="quiz-next-btn">
+                  <button type="button" class="btn-primary quiz-next-btn" id="quiz-next-btn">
                     ${
                       currentIndex < quizItems.length - 1
                         ? '다음 문제 →'
@@ -589,7 +731,24 @@ export function renderQuizView({
         </div>
       `;
 
-      document.getElementById('quiz-back-btn').addEventListener('click', () => {
+      document.getElementById('quiz-sound-toggle')?.addEventListener('click', (e) => {
+      const next = !isSoundEnabled();
+      setSoundEnabled(next);
+      e.currentTarget.textContent = next ? '🔊' : '🔇';
+    });
+
+    document.getElementById('dictation-play-btn')?.addEventListener('click', () => {
+      speakWord(item.example, 1);
+    });
+    document.getElementById('dictation-slow-btn')?.addEventListener('click', () => {
+      speakWord(item.example, 0.7);
+    });
+
+    if (isDictation && hasSpeech) {
+      speakWord(item.example, 1);
+    }
+
+    document.getElementById('quiz-back-btn').addEventListener('click', () => {
         clearUnlockTimer();
         stopSpeech();
         onBack();
@@ -652,6 +811,174 @@ export function renderQuizView({
     drawChoice();
   }
 
+  function renderOrderQuestion(item) {
+    const tokens = String(item.example || '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    const shuffledTokens = shuffleArray(
+      tokens.map((word, idx) => ({ id: idx, word }))
+    );
+    const selectedIds = [];
+    let orderFinished = false;
+    let orderAttempts = 0;
+
+    const targetCourseId =
+      item.courseId ||
+      inferCourseIdFromWordId(item.id) ||
+      (course?.id !== 'review' ? course?.id : null);
+    const targetCourseName = item.courseName || course?.name || '';
+
+    function drawOrder() {
+      const selectedWords = selectedIds.map(
+        (id) => shuffledTokens.find((t) => t.id === id)?.word || ''
+      );
+      const selectedHtml = selectedIds
+        .map((id) => {
+          const tok = shuffledTokens.find((t) => t.id === id);
+          return `<button type="button" class="order-chip is-selected" data-remove-id="${id}" ${orderFinished ? 'disabled' : ''}>${escapeHtml(tok.word)}</button>`;
+        })
+        .join('');
+
+      const poolHtml = shuffledTokens
+        .map((tok) => {
+          const isUsed = selectedIds.includes(tok.id);
+          return `<button type="button" class="order-chip ${isUsed ? 'is-used' : ''}" data-pick-id="${tok.id}" ${isUsed || orderFinished ? 'disabled' : ''}>${escapeHtml(tok.word)}</button>`;
+        })
+        .join('');
+
+      container.innerHTML = `
+        <div class="app-container">
+          <div class="top-bar">
+            <button type="button" class="back-btn" id="quiz-back-btn">← 뒤로</button>
+            <span class="progress-badge">
+              ${isExtraReviewRound ? '<span class="extra-review-tag">추가 복습</span>' : ''}
+              단어 순서 · ${currentIndex + 1}/${quizItems.length}
+            </span>
+          </div>
+
+          <section class="quiz-stage" aria-label="단어 순서 맞추기">
+            <div class="quiz-blank-card" id="order-card">
+              <p class="quiz-example-ko">${escapeHtml(item.exampleKo || item.meaning)}</p>
+              <div class="order-tray" aria-label="선택한 단어">${selectedHtml || '<span class="order-placeholder">아래 단어를 순서대로 눌러 문장을 만드세요</span>'}</div>
+            </div>
+
+            <div class="order-pool" aria-label="단어 보기">${poolHtml}</div>
+
+            <div id="order-feedback-area" aria-live="polite"></div>
+
+            ${
+              !orderFinished
+                ? `
+                  <div class="nav-buttons">
+                    <button type="button" class="btn-secondary" id="order-clear-btn">초기화</button>
+                    <button type="button" class="btn-primary" id="order-submit-btn" ${selectedWords.length === 0 ? 'disabled' : ''}>확인</button>
+                  </div>
+                `
+                : `
+                  <button type="button" class="btn-primary quiz-next-btn" id="quiz-next-btn">
+                    ${currentIndex < quizItems.length - 1 ? '다음 문제 →' : !isExtraReviewRound && missedItems.length > 0 ? '추가 복습 시작 →' : '결과 보기'}
+                  </button>
+                `
+            }
+          </section>
+        </div>
+      `;
+
+      document.getElementById('quiz-back-btn').addEventListener('click', () => {
+        clearUnlockTimer();
+        stopSpeech();
+        onBack();
+      });
+
+      container.querySelectorAll('[data-pick-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedIds.push(Number(btn.dataset.pickId));
+          drawOrder();
+        });
+      });
+
+      container.querySelectorAll('[data-remove-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rid = Number(btn.dataset.removeId);
+          const idx = selectedIds.indexOf(rid);
+          if (idx !== -1) selectedIds.splice(idx, 1);
+          drawOrder();
+        });
+      });
+
+      document.getElementById('order-clear-btn')?.addEventListener('click', () => {
+        selectedIds.length = 0;
+        drawOrder();
+      });
+
+      document.getElementById('order-submit-btn')?.addEventListener('click', () => {
+        const userJoined = normalizeAlnum(selectedWords.join(' '));
+        const expectedJoined = normalizeAlnum(tokens.join(' '));
+        const fbEl = document.getElementById('order-feedback-area');
+
+        if (userJoined === expectedJoined) {
+          orderFinished = true;
+          streakCombo += 1;
+          playCorrectSound();
+          if (!isExtraReviewRound) {
+            correctCount += 1;
+            if (orderAttempts === 0) firstTryNoHintCorrectCount += 1;
+            recordCourseAttempt(targetCourseId, true);
+            recordWordAttempt(item.id, { isCorrect: true, usedHint: false });
+            if (isReview) {
+              removeWrongWord({ id: item.id, courseId: targetCourseId, word: item.word });
+            }
+          }
+          drawOrder();
+          const newFb = document.getElementById('order-feedback-area');
+          if (newFb) {
+            newFb.innerHTML = `
+              ${streakCombo >= 3 ? `<div class="combo-badge">🔥 ${streakCombo}연속 정답!</div>` : ''}
+              <div class="quiz-feedback is-correct">정답입니다!</div>
+            `;
+          }
+          document.getElementById('order-card')?.classList.add('is-correct-card');
+          return;
+        }
+
+        orderAttempts += 1;
+        if (orderAttempts === 1) {
+          fbEl.innerHTML = `<div class="quiz-feedback is-retry">순서를 한 번 더 맞춰 보세요!</div>`;
+        } else {
+          orderFinished = true;
+          streakCombo = 0;
+          if (!isExtraReviewRound) {
+            wrongCount += 1;
+            recordCourseAttempt(targetCourseId, false);
+            recordWordAttempt(item.id, { isCorrect: false, usedHint: false });
+            missedItems.push(item);
+            addWrongWord({
+              id: item.id,
+              courseId: targetCourseId,
+              courseName: targetCourseName,
+              word: item.word,
+              meaning: item.meaning,
+              example: item.example,
+              exampleKo: item.exampleKo,
+              answer: item.answer,
+              day: item.day,
+            });
+          }
+          drawOrder();
+          const newFb = document.getElementById('order-feedback-area');
+          if (newFb) {
+            newFb.innerHTML = `<div class="quiz-feedback is-wrong">다시 만나요! 정답: ${escapeHtml(item.example)}</div>`;
+          }
+        }
+      });
+
+      document.getElementById('quiz-next-btn')?.addEventListener('click', goToNext);
+    }
+
+    drawOrder();
+  }
+
   function renderQuestion() {
     clearUnlockTimer();
     const item = quizItems[currentIndex];
@@ -659,7 +986,12 @@ export function renderQuizView({
       renderChoiceQuestion(item);
       return;
     }
+    if (item.questionMode === 'order' && !isExtraReviewRound) {
+      renderOrderQuestion(item);
+      return;
+    }
 
+    const isDictation = item.questionMode === 'dictation' && !isExtraReviewRound;
     const target = item.answer || item.word;
     const total = quizItems.length;
     const { html: blankSentenceHtml, letterCount } = buildBlankSentenceHtml(
@@ -668,30 +1000,57 @@ export function renderQuizView({
     );
     const roundTitle = isExtraReviewRound ? `${title} · 추가 복습` : title;
 
+    const sentenceSizeClass =
+      item.example && item.example.length > 62
+        ? 'is-long-sentence'
+        : item.example && item.example.length > 44
+          ? 'is-medium-sentence'
+          : '';
+
     container.innerHTML = `
-      <div class="app-container quiz-app-container">
-        <div class="top-bar quiz-top-bar">
+      <div class="app-container">
+        <div class="top-bar">
           <button type="button" class="back-btn" id="quiz-back-btn">
-            ← 뒤로가기
+            ← 뒤로
           </button>
-          <span class="quiz-title-inline">${escapeHtml(roundTitle)}</span>
-          <span class="progress-badge" aria-label="진행 상황">
-            ${currentIndex + 1}/${total}
-          </span>
+          <div class="top-bar-right">
+            <button type="button" class="back-btn" id="quiz-sound-toggle" aria-label="효과음 켜고 끄기">
+              ${isSoundEnabled() ? '🔊' : '🔇'}
+            </button>
+            <span class="progress-badge" aria-label="진행 상황">
+              ${isExtraReviewRound ? '<span class="extra-review-tag">추가 복습</span>' : ''}
+              ${isDictation ? '<span class="extra-review-tag">듣고 쓰기</span>' : ''}
+              ${currentIndex + 1}/${total}
+            </span>
+          </div>
         </div>
 
         <section class="quiz-stage" aria-label="예문 빈칸 퀴즈">
-          <div class="quiz-prompt-card quiz-blank-card" id="quiz-blank-card">
+          <div class="quiz-blank-card" id="quiz-blank-card">
             <div class="sparkle-layer" aria-hidden="true">
               <span class="sparkle-star s1">✦</span>
               <span class="sparkle-star s2">✦</span>
               <span class="sparkle-star s3">✦</span>
             </div>
-            <p class="quiz-example-en">${blankSentenceHtml}</p>
             ${
-              item.exampleKo
-                ? `<p class="quiz-example-ko">${escapeHtml(item.exampleKo)}</p>`
-                : ''
+              isDictation
+                ? `
+                  <div class="dictation-prompt">
+                    <p class="quiz-example-ko">${escapeHtml(item.exampleKo || item.meaning)}</p>
+                    <div class="speak-pair">
+                      <button type="button" class="btn-secondary btn-top" id="dictation-play-btn">🔊 문장 듣기</button>
+                      <button type="button" class="icon-speak-btn icon-speak-slow" id="dictation-slow-btn">0.7x</button>
+                    </div>
+                  </div>
+                `
+                : `
+                  <p class="quiz-example-en ${sentenceSizeClass}">${blankSentenceHtml}</p>
+                  ${
+                    item.exampleKo
+                      ? `<p class="quiz-example-ko">${escapeHtml(item.exampleKo)}</p>`
+                      : ''
+                  }
+                `
             }
           </div>
 
@@ -711,39 +1070,46 @@ export function renderQuizView({
             />
             <button
               type="submit"
-              class="nav-btn nav-btn-primary quiz-submit-btn"
+              class="btn-primary quiz-submit-btn"
               id="quiz-submit-btn"
             >
               확인
             </button>
           </form>
 
-          <div id="quiz-listen-before" class="listen-before-row">
-            ${
-              hasSpeech
-                ? `
-                  <button type="button" class="listen-solve-btn" id="listen-solve-btn" aria-label="듣고 풀기 (문장 듣기)">
-                    🔊 듣고 풀기
+          ${
+            noHints
+              ? `<p class="no-hints-notice">도장 시험: 힌트와 듣고 풀기를 사용할 수 없습니다.</p>`
+              : `
+                <div class="quiz-half-actions">
+                  <button type="button" class="btn-secondary" id="quiz-hint-btn">
+                    힌트 더 보기
                   </button>
-                  <button type="button" class="icon-speak-btn icon-speak-slow" id="listen-solve-slow-btn" aria-label="느리게 듣고 풀기 (0.7배)">
-                    🔊 0.7x
-                  </button>
-                `
-                : ''
-            }
-          </div>
+                  <div class="quiz-listen-wrap" id="quiz-listen-before">
+                    ${
+                      hasSpeech
+                        ? `
+                          <button type="button" class="btn-secondary listen-solve-btn" id="listen-solve-btn" aria-label="듣고 풀기 (문장 듣기)">
+                            🔊 듣고 풀기
+                          </button>
+                          <button type="button" class="icon-speak-btn icon-speak-slow" id="listen-solve-slow-btn" aria-label="느리게 듣고 풀기 (0.7배)">
+                            0.7x
+                          </button>
+                        `
+                        : `<button type="button" class="btn-secondary listen-solve-btn" disabled>🔊 지원 안 됨</button>`
+                    }
+                  </div>
+                </div>
+              `
+          }
+
           <div id="quiz-audio-hint-note" class="audio-hint-note" hidden>
             듣고 풀기를 사용해 힌트 사용으로 기록됩니다.
           </div>
 
-          <div id="quiz-feedback-area" aria-live="polite"></div>
+          <div class="hint-box" id="quiz-hint-box" hidden></div>
 
-          <div class="hint-panel">
-            <button type="button" class="hint-btn" id="quiz-hint-btn">
-              힌트 보기 (0/3)
-            </button>
-            <div class="hint-box" id="quiz-hint-box" hidden></div>
-          </div>
+          <div id="quiz-feedback-area" aria-live="polite"></div>
         </section>
       </div>
     `;
@@ -781,6 +1147,23 @@ export function renderQuizView({
       });
     }
 
+    document.getElementById('quiz-sound-toggle')?.addEventListener('click', (e) => {
+      const next = !isSoundEnabled();
+      setSoundEnabled(next);
+      e.currentTarget.textContent = next ? '🔊' : '🔇';
+    });
+
+    document.getElementById('dictation-play-btn')?.addEventListener('click', () => {
+      speakWord(item.example, 1);
+    });
+    document.getElementById('dictation-slow-btn')?.addEventListener('click', () => {
+      speakWord(item.example, 0.7);
+    });
+
+    if (isDictation && hasSpeech) {
+      speakWord(item.example, 1);
+    }
+
     document.getElementById('quiz-back-btn').addEventListener('click', () => {
       clearUnlockTimer();
       stopSpeech();
@@ -798,7 +1181,7 @@ export function renderQuizView({
       inputEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
 
-    if (hasSpeech) {
+    if (!noHints && hasSpeech) {
       const triggerListenHint = (rate) => {
         usedAudioHint = true;
         if (audioHintNoteEl) audioHintNoteEl.hidden = false;
@@ -812,12 +1195,14 @@ export function renderQuizView({
         ?.addEventListener('click', () => triggerListenHint(0.7));
     }
 
-    hintBtn.addEventListener('click', () => {
-      if (hintStep < 3) {
-        hintStep += 1;
-        updateHintSection(item, target);
-      }
-    });
+    if (hintBtn) {
+      hintBtn.addEventListener('click', () => {
+        if (hintStep < 3) {
+          hintStep += 1;
+          updateHintSection(item, target);
+        }
+      });
+    }
 
     function showFinishedState(isCorrect) {
       inputEl.disabled = true;
@@ -839,9 +1224,14 @@ export function renderQuizView({
       const feedbackClass = isCorrect ? 'is-correct' : 'is-wrong';
       const feedbackMsg = isCorrect
         ? '정답입니다!'
-        : `오답입니다. 정답: ${escapeHtml(target)}`;
+        : `다시 만나요! 정답: ${escapeHtml(target)}`;
+      const comboHtml =
+        isCorrect && streakCombo >= 3
+          ? `<div class="combo-badge">🔥 ${streakCombo}연속 정답!</div>`
+          : '';
 
       feedbackArea.innerHTML = `
+        ${comboHtml}
         <div class="quiz-feedback ${feedbackClass}" role="status">
           ${feedbackMsg}
         </div>
@@ -864,7 +1254,7 @@ export function renderQuizView({
         <div class="quiz-after-actions">
           <button
             type="button"
-            class="nav-btn nav-btn-primary quiz-next-btn"
+            class="btn-primary quiz-next-btn"
             id="quiz-next-btn"
             ${isCorrect ? 'disabled' : ''}
           >
@@ -924,9 +1314,14 @@ export function renderQuizView({
 
       if (normalizeAlnum(userValue) === normalizeAlnum(target)) {
         questionStatus = 'correct';
+        streakCombo += 1;
+        playCorrectSound();
         if (!isExtraReviewRound) {
           correctCount += 1;
           const usedHint = hintStep > 0 || usedAudioHint;
+          if (attempts === 0 && !usedHint) {
+            firstTryNoHintCorrectCount += 1;
+          }
           recordCourseAttempt(targetCourseId, !usedHint);
           recordWordAttempt(item.id, {
             isCorrect: true,
@@ -955,6 +1350,7 @@ export function renderQuizView({
         inputEl.focus();
       } else {
         questionStatus = 'wrong';
+        streakCombo = 0;
         if (!isExtraReviewRound) {
           wrongCount += 1;
           recordCourseAttempt(targetCourseId, false);
@@ -981,4 +1377,344 @@ export function renderQuizView({
   }
 
   renderQuestion();
+}
+
+export function renderDialogueView({
+  container,
+  dialogue,
+  onBack,
+  onSaveError,
+}) {
+  const turns = dialogue.turns || [];
+  const hasSpeech = 'speechSynthesis' in window;
+
+  let currentTurnIndex = 0;
+  let attempts = 0;
+  let firstTryCount = 0;
+  let turnStatus = 'playing'; // 'playing' | 'done'
+  const chatHistory = []; // { role: 'staff' | 'user', text, ko?, revealKo?, isHint? }
+
+  function pushCurrentStaffTurn() {
+    const turn = turns[currentTurnIndex];
+    if (!turn) return;
+    chatHistory.push({
+      role: 'staff',
+      text: turn.staff,
+      ko: turn.staffKo,
+      revealKo: false,
+    });
+  }
+
+  pushCurrentStaffTurn();
+
+  function renderFinishedDialogue() {
+    const outcome = recordDialogueResult({
+      dialogueId: dialogue.id,
+      firstTryCount,
+      total: turns.length,
+    });
+
+    saveProgressForCourses(['travel']).catch(() => {
+      if (onSaveError) {
+        onSaveError(
+          '클라우드 저장에 실패했습니다. 기기(로컬)에는 저장되었으니 네트워크 확인 후 다시 시도해 주세요.'
+        );
+      }
+    });
+
+    const historyHtml = chatHistory
+      .filter((msg) => !msg.isHint)
+      .map(
+        (msg, idx) => `
+          <div class="chat-row ${msg.role === 'staff' ? 'is-staff' : 'is-user'}">
+            <div class="chat-bubble ${msg.role === 'staff' ? 'is-staff' : 'is-user'}">
+              <div class="chat-bubble-top">
+                <p class="chat-text">${escapeHtml(msg.text)}</p>
+                ${
+                  hasSpeech
+                    ? `<button type="button" class="icon-speak-btn chat-speak-btn" data-msg-idx="${idx}" aria-label="대사 듣기">🔊</button>`
+                    : ''
+                }
+              </div>
+              ${
+                msg.ko
+                  ? `<button type="button" class="chat-ko-toggle" data-ko-idx="${idx}">${msg.revealKo ? escapeHtml(msg.ko) : '해석 보기'}</button>`
+                  : ''
+              }
+            </div>
+          </div>
+        `
+      )
+      .join('');
+
+    container.innerHTML = `
+      <div class="app-container">
+        <div class="top-bar">
+          <button type="button" class="back-btn" id="dlg-back-btn">
+            ← 뒤로
+          </button>
+          <span class="progress-badge">완료</span>
+        </div>
+
+        <section class="quiz-result-card" aria-label="대화 미션 결과">
+          <h1 class="page-title">${escapeHtml(dialogue.title)}</h1>
+          <p class="quiz-score">${turns.length}개 중 ${firstTryCount}개 첫 시도 정답</p>
+          ${
+            outcome.passed
+              ? `<div class="dialogue-success-badge" role="status">🎉 대화 성공!</div>`
+              : `<div class="stone-result-badge is-failed">4개 이상 첫 시도에 맞히면 성공입니다.</div>`
+          }
+        </section>
+
+        <section class="chat-log is-review" aria-label="전체 대화 다시 보기">
+          ${historyHtml}
+        </section>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn-secondary" id="dlg-retry-btn">
+            다시 도전
+          </button>
+          <button type="button" class="btn-primary" id="dlg-done-btn">
+            지도로 돌아가기
+          </button>
+        </div>
+      </div>
+    `;
+
+    const visibleMsgs = chatHistory.filter((msg) => !msg.isHint);
+    container.querySelectorAll('.chat-speak-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const msg = visibleMsgs[Number(btn.dataset.msgIdx)];
+        if (msg) speakWord(msg.text, 1);
+      });
+    });
+
+    container.querySelectorAll('.chat-ko-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const msg = visibleMsgs[Number(btn.dataset.koIdx)];
+        if (msg) {
+          msg.revealKo = !msg.revealKo;
+          btn.textContent = msg.revealKo ? msg.ko : '해석 보기';
+        }
+      });
+    });
+
+    document.getElementById('dlg-back-btn').addEventListener('click', () => {
+      stopSpeech();
+      onBack();
+    });
+    document.getElementById('dlg-done-btn').addEventListener('click', () => {
+      stopSpeech();
+      onBack();
+    });
+    document.getElementById('dlg-retry-btn').addEventListener('click', () => {
+      stopSpeech();
+      renderDialogueView({ container, dialogue, onBack, onSaveError });
+    });
+  }
+
+  function renderTurn() {
+    const turn = turns[currentTurnIndex];
+    const { html: blankReplyHtml } = buildBlankSentenceHtml(
+      turn.user,
+      turn.answer
+    );
+
+    const chatHtml = chatHistory
+      .map((msg, idx) => {
+        const isStaff = msg.role === 'staff';
+        return `
+          <div class="chat-row ${isStaff ? 'is-staff' : 'is-user'}">
+            <div class="chat-bubble ${isStaff ? 'is-staff' : 'is-user'} ${msg.isHint ? 'is-sorry' : ''}">
+              <div class="chat-bubble-top">
+                <p class="chat-text">${escapeHtml(msg.text)}</p>
+                ${
+                  hasSpeech && !msg.isHint
+                    ? `<button type="button" class="icon-speak-btn chat-speak-btn" data-msg-idx="${idx}" aria-label="${isStaff ? '직원 대사 듣기' : '내 대사 듣기'}">🔊</button>`
+                    : ''
+                }
+              </div>
+              ${
+                msg.ko
+                  ? `<button type="button" class="chat-ko-toggle" data-ko-idx="${idx}">${msg.revealKo ? escapeHtml(msg.ko) : '해석 보기'}</button>`
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    container.innerHTML = `
+      <div class="app-container dialogue-app-container">
+        <div class="top-bar">
+          <button type="button" class="back-btn" id="dlg-back-btn">
+            ← 뒤로
+          </button>
+          <span class="progress-badge">${currentTurnIndex + 1}/${turns.length}</span>
+        </div>
+
+        <div class="chat-log" id="chat-log" aria-label="대화 내용">
+          ${chatHtml}
+        </div>
+
+        <section class="chat-composer" aria-label="내 답변 입력">
+          <p class="chat-prompt-ko">할 말: ${escapeHtml(turn.userKo)}</p>
+          <p class="chat-blank-preview">${blankReplyHtml}</p>
+          <div id="dlg-feedback" aria-live="polite"></div>
+          ${
+            turnStatus === 'playing'
+              ? `
+                <form class="quiz-form" id="dlg-form" novalidate>
+                  <input
+                    type="text"
+                    id="dlg-input"
+                    class="quiz-input"
+                    placeholder="빈칸 단어 입력"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    inputmode="text"
+                    aria-label="대화 빈칸 입력"
+                  />
+                  <button type="submit" class="btn-primary quiz-submit-btn">
+                    확인
+                  </button>
+                </form>
+              `
+              : `
+                <button type="button" class="btn-primary quiz-next-btn" id="dlg-next-btn">
+                  ${currentTurnIndex < turns.length - 1 ? '다음 대화 →' : '결과 보기'}
+                </button>
+              `
+          }
+        </section>
+      </div>
+    `;
+
+    const chatLogEl = document.getElementById('chat-log');
+    if (chatLogEl) {
+      chatLogEl.scrollTop = chatLogEl.scrollHeight;
+    }
+
+    document.getElementById('dlg-back-btn').addEventListener('click', () => {
+      stopSpeech();
+      onBack();
+    });
+
+    container.querySelectorAll('.chat-speak-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const msg = chatHistory[Number(btn.dataset.msgIdx)];
+        if (msg) speakWord(msg.text, 1);
+      });
+    });
+
+    container.querySelectorAll('.chat-ko-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const msg = chatHistory[Number(btn.dataset.koIdx)];
+        if (msg) {
+          msg.revealKo = !msg.revealKo;
+          btn.textContent = msg.revealKo ? msg.ko : '해석 보기';
+        }
+      });
+    });
+
+    if (turnStatus === 'playing') {
+      const formEl = document.getElementById('dlg-form');
+      const inputEl = document.getElementById('dlg-input');
+      const feedbackEl = document.getElementById('dlg-feedback');
+      const slotEls = [...container.querySelectorAll('.blank-char')];
+
+      inputEl.addEventListener('input', () => {
+        const cleaned = inputEl.value.replace(/[^a-zA-Z0-9]/g, '');
+        if (inputEl.value !== cleaned) {
+          inputEl.value = cleaned;
+        }
+        slotEls.forEach((slotEl, idx) => {
+          const ch = cleaned[idx] || '';
+          slotEl.textContent = ch;
+          slotEl.classList.toggle('is-filled', Boolean(ch));
+          slotEl.classList.toggle('is-active', idx === cleaned.length);
+        });
+      });
+
+      inputEl.addEventListener('focus', () => {
+        inputEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+
+      formEl.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const userNorm = normalizeAlnum(inputEl.value);
+        if (!userNorm) {
+          feedbackEl.innerHTML = `<div class="quiz-feedback is-retry">답을 입력해 주세요.</div>`;
+          inputEl.focus();
+          return;
+        }
+
+        const acceptedSet = [
+          normalizeAlnum(turn.answer),
+          ...(turn.accept || []).map((a) => normalizeAlnum(a)),
+        ];
+
+        if (acceptedSet.includes(userNorm)) {
+          if (attempts === 0) {
+            firstTryCount += 1;
+          }
+          turnStatus = 'done';
+          chatHistory.push({
+            role: 'user',
+            text: turn.user,
+            ko: turn.userKo,
+            revealKo: false,
+          });
+          if (hasSpeech) {
+            speakWord(turn.user, 1);
+          }
+          renderTurn();
+          return;
+        }
+
+        attempts += 1;
+        if (attempts === 1) {
+          const alnumLen = normalizeAlnum(turn.answer).length;
+          chatHistory.push({
+            role: 'staff',
+            text: `Sorry? (힌트: 첫 글자 '${turn.answer.charAt(0)}', ${alnumLen}글자)`,
+            isHint: true,
+          });
+          if (hasSpeech) {
+            speakWord('Sorry?', 1);
+          }
+          renderTurn();
+          const newInput = document.getElementById('dlg-input');
+          if (newInput) newInput.focus();
+        } else {
+          turnStatus = 'done';
+          chatHistory.push({
+            role: 'user',
+            text: `${turn.user} (정답: ${turn.answer})`,
+            ko: turn.userKo,
+            revealKo: false,
+          });
+          renderTurn();
+        }
+      });
+    } else {
+      document.getElementById('dlg-next-btn').addEventListener('click', () => {
+        stopSpeech();
+        if (currentTurnIndex < turns.length - 1) {
+          currentTurnIndex += 1;
+          attempts = 0;
+          turnStatus = 'playing';
+          pushCurrentStaffTurn();
+          renderTurn();
+        } else {
+          renderFinishedDialogue();
+        }
+      });
+    }
+  }
+
+  renderTurn();
 }

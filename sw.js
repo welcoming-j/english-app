@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-app-v13';
+const CACHE_NAME = 'english-app-v20';
 
 const ASSETS = [
   './',
@@ -15,6 +15,7 @@ const ASSETS = [
   './data/csat.json',
   './data/toeic.json',
   './data/travel.json',
+  './data/dialogues.json',
 ];
 
 self.addEventListener('install', (event) => {

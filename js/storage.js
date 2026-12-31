@@ -9,8 +9,22 @@ const WRONG_WORDS_KEY = 'english_app_wrong_words';
 const COMPLETED_DAYS_KEY = 'english_app_completed_days';
 const WORD_STATS_KEY = 'english_app_word_stats';
 const COURSE_HISTORY_KEY = 'english_app_course_history';
+const TRAVEL_MAP_KEY = 'english_app_travel_map';
+const DAILY_GOAL_KEY = 'english_app_daily_goal';
+const LAST_STUDY_KEY = 'english_app_last_study';
+const WEEKLY_STATS_KEY = 'english_app_weekly_stats';
+const SOUND_ENABLED_KEY = 'english_app_sound_enabled';
 const COURSE_IDS = ['middle', 'csat', 'toeic', 'travel'];
 const STAGE_INTERVALS = [0, 1, 3, 7, 14, 30];
+
+export const TRAVEL_PLACES = [
+  { id: 'airport', name: '공항', stampTitle: '공항 마스터', icon: '✈️', souvenir: '비행기 배지', souvenirIcon: '✈️' },
+  { id: 'immigration', name: '입국심사', stampTitle: '입국심사 마스터', icon: '🛂', souvenir: '여권 커버', souvenirIcon: '📘' },
+  { id: 'hotel', name: '호텔', stampTitle: '호텔 마스터', icon: '🧳', souvenir: '호텔 키', souvenirIcon: '🔑' },
+  { id: 'restaurant', name: '식당', stampTitle: '식당 마스터', icon: '🍽️', souvenir: '미니 메뉴판', souvenirIcon: '📜' },
+  { id: 'directions', name: '길 찾기', stampTitle: '길 찾기 마스터', icon: '🧭', souvenir: '황금 나침반', souvenirIcon: '🧭' },
+  { id: 'shopping', name: '쇼핑', stampTitle: '쇼핑 마스터', icon: '🛍️', souvenir: '기념품 에코백', souvenirIcon: '👜' },
+];
 
 export function getLocalDateString(offsetDays = 0) {
   const now = new Date();
@@ -240,6 +254,7 @@ export function getHomeDashboardSummary() {
 export function recordWordAttempt(wordId, { isCorrect, usedHint }) {
   if (!wordId) return null;
   const all = getAllWordStats();
+  const wasUntouched = !all[wordId] || ((all[wordId].correct || 0) === 0 && (all[wordId].wrong || 0) === 0);
   const prev = all[wordId] || {
     correct: 0,
     wrong: 0,
@@ -266,6 +281,10 @@ export function recordWordAttempt(wordId, { isCorrect, usedHint }) {
         nextReview: getLocalDateString(waitDays),
       };
     }
+    recordWeeklyActivity({
+      isNewWord: wasUntouched,
+      isReviewCorrect: !wasUntouched,
+    });
   } else {
     nextStat = {
       correct: prev.correct || 0,
@@ -273,6 +292,7 @@ export function recordWordAttempt(wordId, { isCorrect, usedHint }) {
       stage: 0,
       nextReview: getLocalDateString(0),
     };
+    recordWeeklyActivity();
   }
 
   all[wordId] = nextStat;
@@ -384,11 +404,276 @@ function mergeCourseWordStats(cloudStats, localStats) {
   return { merged, updatedFromLocal };
 }
 
+export function getCurrentWeekKey() {
+  const now = new Date();
+  const dayOfWeek = now.getDay(); // 0=Sun..6=Sat
+  const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+  const monday = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + diffToMonday
+  );
+  const y = monday.getFullYear();
+  const m = String(monday.getMonth() + 1).padStart(2, '0');
+  const d = String(monday.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function getWeeklyStats() {
+  const weekKey = getCurrentWeekKey();
+  try {
+    const raw = localStorage.getItem(WEEKLY_STATS_KEY);
+    if (!raw) {
+      return { weekKey, days: [], newCount: 0, reviewCount: 0, targetDays: 4 };
+    }
+    const parsed = JSON.parse(raw);
+    if (parsed?.weekKey !== weekKey) {
+      return { weekKey, days: [], newCount: 0, reviewCount: 0, targetDays: 4 };
+    }
+    return {
+      weekKey,
+      days: Array.isArray(parsed.days) ? parsed.days : [],
+      newCount: Number(parsed.newCount) || 0,
+      reviewCount: Number(parsed.reviewCount) || 0,
+      targetDays: 4,
+    };
+  } catch {
+    return { weekKey, days: [], newCount: 0, reviewCount: 0, targetDays: 4 };
+  }
+}
+
+export function recordWeeklyActivity({ isNewWord = false, isReviewCorrect = false } = {}) {
+  const stats = getWeeklyStats();
+  const today = getLocalDateString(0);
+  if (!stats.days.includes(today)) {
+    stats.days = [...stats.days, today];
+  }
+  if (isNewWord) stats.newCount += 1;
+  if (isReviewCorrect) stats.reviewCount += 1;
+  try {
+    localStorage.setItem(WEEKLY_STATS_KEY, JSON.stringify(stats));
+  } catch {
+    // 저장소 예외 무시
+  }
+}
+
+export function isSoundEnabled() {
+  return localStorage.getItem(SOUND_ENABLED_KEY) !== 'false';
+}
+
+export function setSoundEnabled(enabled) {
+  try {
+    localStorage.setItem(SOUND_ENABLED_KEY, enabled ? 'true' : 'false');
+  } catch {
+    // 무시
+  }
+}
+
+export function getDailyGoalMinutes() {
+  const val = Number(localStorage.getItem(DAILY_GOAL_KEY));
+  return [3, 5, 10].includes(val) ? val : 5;
+}
+
+export function setDailyGoalMinutes(minutes) {
+  if ([3, 5, 10].includes(minutes)) {
+    try {
+      localStorage.setItem(DAILY_GOAL_KEY, String(minutes));
+    } catch {
+      // 무시
+    }
+  }
+}
+
+export function getLastStudyLocation() {
+  try {
+    const raw = localStorage.getItem(LAST_STUDY_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setLastStudyLocation(info) {
+  try {
+    localStorage.setItem(LAST_STUDY_KEY, JSON.stringify(info));
+  } catch {
+    // 무시
+  }
+}
+
+export function getTravelMap() {
+  try {
+    const raw = localStorage.getItem(TRAVEL_MAP_KEY);
+    if (!raw) return { stones: {}, stamps: {}, dialogues: {}, studyDates: [] };
+    const parsed = JSON.parse(raw);
+    return {
+      stones: parsed?.stones && typeof parsed.stones === 'object' ? parsed.stones : {},
+      stamps: parsed?.stamps && typeof parsed.stamps === 'object' ? parsed.stamps : {},
+      dialogues:
+        parsed?.dialogues && typeof parsed.dialogues === 'object'
+          ? parsed.dialogues
+          : {},
+      studyDates: Array.isArray(parsed?.studyDates) ? parsed.studyDates : [],
+    };
+  } catch {
+    return { stones: {}, stamps: {}, dialogues: {}, studyDates: [] };
+  }
+}
+
+function saveTravelMap(mapData) {
+  try {
+    localStorage.setItem(TRAVEL_MAP_KEY, JSON.stringify(mapData));
+  } catch {
+    // 저장소 용량 초과 등 예외 시 앱 중단 방지
+  }
+}
+
+export function recordTravelStudyDate() {
+  const map = getTravelMap();
+  const today = getLocalDateString(0);
+  if (!map.studyDates.includes(today)) {
+    map.studyDates = [...map.studyDates, today].sort();
+    saveTravelMap(map);
+  }
+}
+
+export function getTravelStreak(studyDates) {
+  const set = new Set(studyDates || []);
+  if (set.size === 0) return 0;
+
+  let offset = 0;
+  if (!set.has(getLocalDateString(0))) {
+    if (set.has(getLocalDateString(-1))) {
+      offset = -1;
+    } else {
+      return 0;
+    }
+  }
+
+  let streak = 0;
+  while (set.has(getLocalDateString(offset))) {
+    streak += 1;
+    offset -= 1;
+  }
+  return streak;
+}
+
+export function isStoneUnlocked(travelMap, placeIndex, stone) {
+  const place = TRAVEL_PLACES[placeIndex];
+  if (!place) return false;
+  if (placeIndex === 0 && stone === 1) return true;
+  if (stone > 1) {
+    return (travelMap.stones[`${place.id}-${stone - 1}`]?.stars || 0) >= 1;
+  }
+  const prevPlace = TRAVEL_PLACES[placeIndex - 1];
+  return (travelMap.stones[`${prevPlace.id}-5`]?.stars || 0) >= 1;
+}
+
+export function getCurrentFrontierStone(travelMap) {
+  for (let pIdx = 0; pIdx < TRAVEL_PLACES.length; pIdx += 1) {
+    const place = TRAVEL_PLACES[pIdx];
+    for (let stone = 1; stone <= 5; stone += 1) {
+      const unlocked = isStoneUnlocked(travelMap, pIdx, stone);
+      const stars = travelMap.stones[`${place.id}-${stone}`]?.stars || 0;
+      if (unlocked && stars === 0) {
+        return { placeId: place.id, stone };
+      }
+    }
+  }
+  const lastPlace = TRAVEL_PLACES[TRAVEL_PLACES.length - 1];
+  return { placeId: lastPlace.id, stone: 5 };
+}
+
+export function recordStoneResult({ placeId, stone, firstTryNoHintCorrectCount }) {
+  const map = getTravelMap();
+  const today = getLocalDateString(0);
+  if (!map.studyDates.includes(today)) {
+    map.studyDates = [...map.studyDates, today].sort();
+  }
+
+  if (firstTryNoHintCorrectCount < 7) {
+    saveTravelMap(map);
+    return { passed: false, stars: 0, earnedStamp: null };
+  }
+
+  const stars =
+    firstTryNoHintCorrectCount >= 10
+      ? 3
+      : firstTryNoHintCorrectCount === 9
+        ? 2
+        : 1;
+
+  const key = `${placeId}-${stone}`;
+  const prevStars = map.stones[key]?.stars || 0;
+  map.stones[key] = { stars: Math.max(prevStars, stars) };
+
+  let earnedStamp = null;
+  if (stone === 5) {
+    const placeObj = TRAVEL_PLACES.find((p) => p.id === placeId);
+    if (placeObj && !map.stamps[placeId]) {
+      map.stamps[placeId] = {
+        title: placeObj.stampTitle,
+        date: today,
+        souvenir: placeObj.souvenir,
+        souvenirIcon: placeObj.souvenirIcon,
+      };
+      earnedStamp = map.stamps[placeId];
+    } else if (placeObj) {
+      if (!map.stamps[placeId].souvenir) {
+        map.stamps[placeId].souvenir = placeObj.souvenir;
+        map.stamps[placeId].souvenirIcon = placeObj.souvenirIcon;
+      }
+      earnedStamp = map.stamps[placeId];
+    }
+  }
+
+  saveTravelMap(map);
+  return { passed: true, stars, earnedStamp };
+}
+
+export function recordDialogueResult({ dialogueId, firstTryCount, total }) {
+  const map = getTravelMap();
+  const today = getLocalDateString(0);
+  if (!map.studyDates.includes(today)) {
+    map.studyDates = [...map.studyDates, today].sort();
+  }
+
+  const passed = firstTryCount >= 4;
+  if (passed && dialogueId) {
+    const prev = map.dialogues[dialogueId];
+    map.dialogues[dialogueId] = {
+      passed: true,
+      score: Math.max(prev?.score || 0, firstTryCount),
+      total,
+      date: prev?.date || today,
+    };
+  }
+
+  saveTravelMap(map);
+  return { passed, firstTryCount, total };
+}
+
+export function buildStone4Words(placeWords, limit = 10) {
+  const allStats = getAllWordStats();
+  const scored = placeWords.map((item) => {
+    const stat = allStats[item.id];
+    const wrong = stat?.wrong || 0;
+    const correct = stat?.correct || 0;
+    return { item, wrong, correct };
+  });
+  scored.sort((a, b) => {
+    if (b.wrong !== a.wrong) return b.wrong - a.wrong;
+    return a.correct - b.correct;
+  });
+  return scored.slice(0, limit).map((x) => x.item);
+}
+
 export async function syncOnSignIn(uid) {
   const localWrongAll = getWrongWords();
   const localDaysAll = getAllCompletedDays();
   const localStatsAll = getAllWordStats();
   const localHistoryAll = getAllCourseHistory();
+  const localTravelMap = getTravelMap();
 
   const nextWrongAll = localWrongAll.filter(
     (item) => !COURSE_IDS.includes(item.courseId)
@@ -466,13 +751,68 @@ export async function syncOnSignIn(uid) {
       nextHistoryAll[courseId] = mergedHistory;
     }
 
-    if (wrongAdded || daysAdded || statsAdded || historyAdded) {
-      await writeCourseProgress(uid, courseId, {
+    let travelMapAdded = false;
+    let mergedTravelMap = null;
+    if (courseId === 'travel') {
+      const cloudMap = cloudData?.travelMap || {
+        stones: {},
+        stamps: {},
+        studyDates: [],
+      };
+      const mergedStones = { ...(cloudMap.stones || {}) };
+      for (const [k, v] of Object.entries(localTravelMap.stones || {})) {
+        if ((v?.stars || 0) > (mergedStones[k]?.stars || 0)) {
+          mergedStones[k] = { stars: v.stars };
+          travelMapAdded = true;
+        }
+      }
+      const mergedStamps = { ...(cloudMap.stamps || {}) };
+      for (const [k, v] of Object.entries(localTravelMap.stamps || {})) {
+        if (!mergedStamps[k] && v) {
+          mergedStamps[k] = v;
+          travelMapAdded = true;
+        }
+      }
+      const mergedDialogues = { ...(cloudMap.dialogues || {}) };
+      for (const [k, v] of Object.entries(localTravelMap.dialogues || {})) {
+        if (!mergedDialogues[k] && v) {
+          mergedDialogues[k] = v;
+          travelMapAdded = true;
+        } else if (
+          v?.score &&
+          (mergedDialogues[k]?.score || 0) < v.score
+        ) {
+          mergedDialogues[k] = { ...mergedDialogues[k], score: v.score };
+          travelMapAdded = true;
+        }
+      }
+      const dateSet = new Set(cloudMap.studyDates || []);
+      for (const d of localTravelMap.studyDates || []) {
+        if (!dateSet.has(d)) {
+          dateSet.add(d);
+          travelMapAdded = true;
+        }
+      }
+      mergedTravelMap = {
+        stones: mergedStones,
+        stamps: mergedStamps,
+        dialogues: mergedDialogues,
+        studyDates: [...dateSet].sort(),
+      };
+      saveTravelMap(mergedTravelMap);
+    }
+
+    if (wrongAdded || daysAdded || statsAdded || historyAdded || travelMapAdded) {
+      const writePayload = {
         wrongWords: mergedWrong,
         completedDays: mergedDays,
         wordStats: mergedStats,
         recentAttempts: mergedHistory,
-      });
+      };
+      if (courseId === 'travel' && mergedTravelMap) {
+        writePayload.travelMap = mergedTravelMap;
+      }
+      await writeCourseProgress(uid, courseId, writePayload);
     }
   }
 
@@ -508,12 +848,17 @@ export async function saveProgressForCourses(courseIds) {
       ? allHistory[courseId].slice(-50)
       : [];
 
-    await writeCourseProgress(user.uid, courseId, {
+    const payload = {
       wrongWords: courseWrong,
       completedDays: courseDays,
       wordStats: courseStats,
       recentAttempts: courseHistory,
-    });
+    };
+    if (courseId === 'travel') {
+      payload.travelMap = getTravelMap();
+    }
+
+    await writeCourseProgress(user.uid, courseId, payload);
   }
   return { saved: true };
 }

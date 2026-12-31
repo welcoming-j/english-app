@@ -57,15 +57,15 @@ export async function fetchCourseProgress(uid, courseId) {
 
 export async function writeCourseProgress(uid, courseId, data) {
   const ref = doc(db, 'users', uid, 'progress', courseId);
-  await setDoc(
-    ref,
-    {
-      wrongWords: data.wrongWords || [],
-      completedDays: data.completedDays || [],
-      wordStats: data.wordStats || {},
-      recentAttempts: data.recentAttempts || [],
-      updatedAt: serverTimestamp(),
-    },
-    { merge: true }
-  );
+  const payload = {
+    wrongWords: data.wrongWords || [],
+    completedDays: data.completedDays || [],
+    wordStats: data.wordStats || {},
+    recentAttempts: data.recentAttempts || [],
+    updatedAt: serverTimestamp(),
+  };
+  if (data.travelMap) {
+    payload.travelMap = data.travelMap;
+  }
+  await setDoc(ref, payload, { merge: true });
 }
