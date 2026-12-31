@@ -9,6 +9,8 @@ import {
   saveProgressForCourses,
 } from './storage.js';
 
+const SET_SIZE = 10;
+
 const FALLBACK_MEANINGS = [
   '기억하다',
   '도착하다',
@@ -38,14 +40,15 @@ function speakWord(text, rate = 1) {
 }
 
 function renderSpeakPairHtml({ idPrefix, label, extraClass = '' }) {
+  const safeLabel = escapeHtml(label);
   return `
     <div class="speak-pair ${extraClass}">
       <button
         type="button"
         class="icon-speak-btn"
         id="${idPrefix}-btn"
-        aria-label="${label}"
-        title="${label}"
+        aria-label="${safeLabel}"
+        title="${safeLabel}"
       >
         🔊
       </button>
@@ -53,8 +56,8 @@ function renderSpeakPairHtml({ idPrefix, label, extraClass = '' }) {
         type="button"
         class="icon-speak-btn icon-speak-slow"
         id="${idPrefix}-slow-btn"
-        aria-label="${label} (0.7배 느리게)"
-        title="${label} (0.7배 느리게)"
+        aria-label="${safeLabel} (0.7배 느리게)"
+        title="${safeLabel} (0.7배 느리게)"
       >
         🔊 0.7x
       </button>
@@ -78,7 +81,7 @@ function shuffleArray(items) {
 }
 
 function escapeHtml(text) {
-  return String(text)
+  return String(text ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -86,23 +89,54 @@ function escapeHtml(text) {
     .replace(/'/g, '&#39;');
 }
 
+function normalizeAlnum(value) {
+  return String(value || '')
+    .replace(/[^a-zA-Z0-9]/g, '')
+    .toLowerCase();
+}
+
+function buildBlankSlotsHtml(answer) {
+  const words = String(answer || '').split(/\s+/).filter(Boolean);
+  let slotIndex = 0;
+
+  const wordGroupsHtml = words
+    .map((word) => {
+      const charsHtml = [...word]
+        .map((ch) => {
+          if (/[a-zA-Z0-9]/.test(ch)) {
+            const idx = slotIndex;
+            slotIndex += 1;
+            const activeClass = idx === 0 ? ' is-active' : '';
+            return `<span class="blank-char${activeClass}" data-slot-index="${idx}" data-expected="${escapeHtml(ch)}"></span>`;
+          }
+          return `<span class="blank-punct">${escapeHtml(ch)}</span>`;
+        })
+        .join('');
+      return `<span class="blank-word-group">${charsHtml}</span>`;
+    })
+    .join('');
+
+  return {
+    html: `<span class="blank-phrase" id="blank-phrase" aria-label="정답 빈칸">${wordGroupsHtml}</span>`,
+    letterCount: slotIndex,
+  };
+}
+
 function buildBlankSentenceHtml(example, answer) {
   if (!example || !answer) {
-    return escapeHtml(example || '');
+    return { html: escapeHtml(example || ''), letterCount: 0 };
   }
   const index = example.indexOf(answer);
   if (index === -1) {
-    return escapeHtml(example);
+    return { html: escapeHtml(example), letterCount: 0 };
   }
   const before = escapeHtml(example.slice(0, index));
   const after = escapeHtml(example.slice(index + answer.length));
-  return `${before}<span class="blank-slot" aria-label="빈칸">________</span>${after}`;
-}
-
-function normalizeAnswer(value) {
-  return String(value || '')
-    .trim()
-    .toLowerCase();
+  const { html: slotsHtml, letterCount } = buildBlankSlotsHtml(answer);
+  return {
+    html: `${before}${slotsHtml}${after}`,
+    letterCount,
+  };
 }
 
 function buildChoices(currentItem, poolWords) {
@@ -159,7 +193,7 @@ export function renderStudyView({
         </div>
 
         <header class="page-header study-header">
-          <h1 class="page-title">${escapeHtml(course.name)} · Day ${day}</h1>
+          <h1 class="page-title">${escapeHtml(course.name)} · Day ${Number(day)}</h1>
         </header>
 
         <section class="study-stage" aria-label="단어 학습 카드">
@@ -239,35 +273,28 @@ export function renderStudyView({
     });
 
     if (hasSpeech) {
-      const speakWordBtn = document.getElementById('speak-word-btn');
-      const speakWordSlowBtn = document.getElementById('speak-word-slow-btn');
-      if (speakWordBtn) {
-        speakWordBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          speakWord(item.word, 1);
-        });
-      }
-      if (speakWordSlowBtn) {
-        speakWordSlowBtn.addEventListener('click', (e) => {
+      document.getElementById('speak-word-btn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        speakWord(item.word, 1);
+      });
+      document
+        .getElementById('speak-word-slow-btn')
+        ?.addEventListener('click', (e) => {
           e.stopPropagation();
           speakWord(item.word, 0.7);
         });
-      }
-
-      const speakExBtn = document.getElementById('speak-example-btn');
-      const speakExSlowBtn = document.getElementById('speak-example-slow-btn');
-      if (speakExBtn) {
-        speakExBtn.addEventListener('click', (e) => {
+      document
+        .getElementById('speak-example-btn')
+        ?.addEventListener('click', (e) => {
           e.stopPropagation();
           speakWord(item.example, 1);
         });
-      }
-      if (speakExSlowBtn) {
-        speakExSlowBtn.addEventListener('click', (e) => {
+      document
+        .getElementById('speak-example-slow-btn')
+        ?.addEventListener('click', (e) => {
           e.stopPropagation();
           speakWord(item.example, 0.7);
         });
-      }
     }
 
     document.getElementById('prev-btn').addEventListener('click', () => {
@@ -315,8 +342,12 @@ export function renderQuizView({
   onBack,
   onSaveError,
 }) {
-  const quizItems = shuffleArray(words);
+  const initialSet = shuffleArray(words).slice(0, SET_SIZE);
   const hasSpeech = 'speechSynthesis' in window;
+
+  let quizItems = [...initialSet];
+  let missedItems = [];
+  let isExtraReviewRound = false;
   let currentIndex = 0;
   let correctCount = 0;
   let wrongCount = 0;
@@ -324,10 +355,19 @@ export function renderQuizView({
   let hintStep = 0;
   let usedAudioHint = false;
   let questionStatus = 'playing'; // 'playing' | 'correct' | 'wrong'
+  let nextUnlockTimer = null;
+
+  function clearUnlockTimer() {
+    if (nextUnlockTimer !== null) {
+      clearTimeout(nextUnlockTimer);
+      nextUnlockTimer = null;
+    }
+  }
 
   function renderResult() {
+    clearUnlockTimer();
     stopSpeech();
-    const total = quizItems.length;
+    const total = initialSet.length;
     const summaryText = isReview
       ? `맞힌 단어 ${correctCount}개는 복습 목록에서 제거되었습니다.`
       : wrongCount > 0
@@ -340,7 +380,7 @@ export function renderQuizView({
 
     const affectedCourseIds = [
       ...new Set(
-        quizItems
+        initialSet
           .map(
             (item) =>
               item.courseId ||
@@ -409,8 +449,9 @@ export function renderQuizView({
       lines.push(`<li><strong>① 뜻:</strong> ${escapeHtml(item.meaning)}</li>`);
     }
     if (hintStep >= 2) {
+      const alnumLen = normalizeAlnum(target).length;
       lines.push(
-        `<li><strong>② 첫 글자·글자 수:</strong> ${escapeHtml(target.charAt(0))} (${target.length}글자)</li>`
+        `<li><strong>② 첫 글자·글자 수:</strong> ${escapeHtml(target.charAt(0))} (${alnumLen}글자)</li>`
       );
     }
     if (hintStep >= 3) {
@@ -439,9 +480,20 @@ export function renderQuizView({
   }
 
   function goToNext() {
+    clearUnlockTimer();
     stopSpeech();
     if (currentIndex < quizItems.length - 1) {
       currentIndex += 1;
+      attempts = 0;
+      hintStep = 0;
+      usedAudioHint = false;
+      questionStatus = 'playing';
+      renderQuestion();
+    } else if (!isExtraReviewRound && missedItems.length > 0) {
+      isExtraReviewRound = true;
+      quizItems = [...missedItems];
+      missedItems = [];
+      currentIndex = 0;
       attempts = 0;
       hintStep = 0;
       usedAudioHint = false;
@@ -460,6 +512,8 @@ export function renderQuizView({
     const targetCourseName = item.courseName || course?.name || '';
     const choices = buildChoices(item, poolWords);
     let selectedMeaning = null;
+
+    const roundLabel = isExtraReviewRound ? `${title} · 추가 복습` : `${title} · 복습`;
 
     function drawChoice() {
       const isAnswered = selectedMeaning !== null;
@@ -491,7 +545,7 @@ export function renderQuizView({
             <button type="button" class="back-btn" id="quiz-back-btn">
               ← 뒤로가기
             </button>
-            <span class="quiz-title-inline">${escapeHtml(title)} · 복습</span>
+            <span class="quiz-title-inline">${escapeHtml(roundLabel)}</span>
             <span class="progress-badge" aria-label="진행 상황">
               ${currentIndex + 1}/${quizItems.length}
             </span>
@@ -520,7 +574,13 @@ export function renderQuizView({
                     }
                   </div>
                   <button type="button" class="nav-btn nav-btn-primary quiz-next-btn" id="quiz-next-btn">
-                    ${currentIndex < quizItems.length - 1 ? '다음 문제 →' : '결과 보기'}
+                    ${
+                      currentIndex < quizItems.length - 1
+                        ? '다음 문제 →'
+                        : !isExtraReviewRound && missedItems.length > 0
+                          ? '추가 복습 시작 →'
+                          : '결과 보기'
+                    }
                   </button>
                 `
                 : ''
@@ -530,22 +590,19 @@ export function renderQuizView({
       `;
 
       document.getElementById('quiz-back-btn').addEventListener('click', () => {
+        clearUnlockTimer();
         stopSpeech();
         onBack();
       });
 
-      const speakBtn = document.getElementById('choice-speak-btn');
-      const speakSlowBtn = document.getElementById('choice-speak-slow-btn');
-      if (speakBtn && hasSpeech) {
-        speakBtn.addEventListener('click', () => {
-          speakWord(item.word, 1);
-        });
-      }
-      if (speakSlowBtn && hasSpeech) {
-        speakSlowBtn.addEventListener('click', () => {
+      document.getElementById('choice-speak-btn')?.addEventListener('click', () => {
+        speakWord(item.word, 1);
+      });
+      document
+        .getElementById('choice-speak-slow-btn')
+        ?.addEventListener('click', () => {
           speakWord(item.word, 0.7);
         });
-      }
 
       if (!isAnswered) {
         container.querySelectorAll('.quiz-option').forEach((button) => {
@@ -554,32 +611,34 @@ export function renderQuizView({
             selectedMeaning = choices[idx];
             const ok = selectedMeaning === item.meaning;
 
-            recordCourseAttempt(targetCourseId, ok);
-            recordWordAttempt(item.id, { isCorrect: ok, usedHint: false });
+            if (!isExtraReviewRound) {
+              recordCourseAttempt(targetCourseId, ok);
+              recordWordAttempt(item.id, { isCorrect: ok, usedHint: false });
 
-            if (ok) {
-              correctCount += 1;
-              if (isReview) {
-                removeWrongWord({
+              if (ok) {
+                correctCount += 1;
+                if (isReview) {
+                  removeWrongWord({
+                    id: item.id,
+                    courseId: targetCourseId,
+                    word: item.word,
+                  });
+                }
+              } else {
+                wrongCount += 1;
+                missedItems.push(item);
+                addWrongWord({
                   id: item.id,
                   courseId: targetCourseId,
+                  courseName: targetCourseName,
                   word: item.word,
+                  meaning: item.meaning,
+                  example: item.example,
+                  exampleKo: item.exampleKo,
+                  answer: item.answer,
+                  day: item.day,
                 });
               }
-            } else {
-              wrongCount += 1;
-              quizItems.push(item);
-              addWrongWord({
-                id: item.id,
-                courseId: targetCourseId,
-                courseName: targetCourseName,
-                word: item.word,
-                meaning: item.meaning,
-                example: item.example,
-                exampleKo: item.exampleKo,
-                answer: item.answer,
-                day: item.day,
-              });
             }
 
             drawChoice();
@@ -594,6 +653,7 @@ export function renderQuizView({
   }
 
   function renderQuestion() {
+    clearUnlockTimer();
     const item = quizItems[currentIndex];
     if (mixChoiceReview && item.isReviewTarget) {
       renderChoiceQuestion(item);
@@ -602,7 +662,11 @@ export function renderQuizView({
 
     const target = item.answer || item.word;
     const total = quizItems.length;
-    const blankSentenceHtml = buildBlankSentenceHtml(item.example, target);
+    const { html: blankSentenceHtml, letterCount } = buildBlankSentenceHtml(
+      item.example,
+      target
+    );
+    const roundTitle = isExtraReviewRound ? `${title} · 추가 복습` : title;
 
     container.innerHTML = `
       <div class="app-container quiz-app-container">
@@ -610,14 +674,19 @@ export function renderQuizView({
           <button type="button" class="back-btn" id="quiz-back-btn">
             ← 뒤로가기
           </button>
-          <span class="quiz-title-inline">${escapeHtml(title)}</span>
+          <span class="quiz-title-inline">${escapeHtml(roundTitle)}</span>
           <span class="progress-badge" aria-label="진행 상황">
             ${currentIndex + 1}/${total}
           </span>
         </div>
 
         <section class="quiz-stage" aria-label="예문 빈칸 퀴즈">
-          <div class="quiz-prompt-card quiz-blank-card">
+          <div class="quiz-prompt-card quiz-blank-card" id="quiz-blank-card">
+            <div class="sparkle-layer" aria-hidden="true">
+              <span class="sparkle-star s1">✦</span>
+              <span class="sparkle-star s2">✦</span>
+              <span class="sparkle-star s3">✦</span>
+            </div>
             <p class="quiz-example-en">${blankSentenceHtml}</p>
             ${
               item.exampleKo
@@ -631,12 +700,13 @@ export function renderQuizView({
               type="text"
               id="quiz-input"
               class="quiz-input"
-              placeholder="빈칸에 들어갈 영어 입력"
+              placeholder="알파벳·숫자 입력 (${letterCount}글자)"
               autocomplete="off"
               autocorrect="off"
               autocapitalize="none"
               spellcheck="false"
               inputmode="text"
+              maxlength="${Math.max(1, letterCount)}"
               aria-label="빈칸 정답 입력"
             />
             <button
@@ -678,6 +748,7 @@ export function renderQuizView({
       </div>
     `;
 
+    const blankCardEl = document.getElementById('quiz-blank-card');
     const formEl = document.getElementById('quiz-form');
     const inputEl = document.getElementById('quiz-input');
     const submitBtn = document.getElementById('quiz-submit-btn');
@@ -685,32 +756,60 @@ export function renderQuizView({
     const hintBtn = document.getElementById('quiz-hint-btn');
     const listenBeforeEl = document.getElementById('quiz-listen-before');
     const audioHintNoteEl = document.getElementById('quiz-audio-hint-note');
+    const slotEls = [...container.querySelectorAll('.blank-char')];
+
+    function syncSlotsFromInput() {
+      const cleaned = inputEl.value
+        .replace(/[^a-zA-Z0-9]/g, '')
+        .slice(0, letterCount);
+      if (inputEl.value !== cleaned) {
+        inputEl.value = cleaned;
+      }
+      slotEls.forEach((slotEl, idx) => {
+        const ch = cleaned[idx] || '';
+        slotEl.textContent = ch;
+        slotEl.classList.toggle('is-filled', Boolean(ch));
+        slotEl.classList.toggle('is-active', idx === cleaned.length);
+      });
+    }
+
+    function fillSlotsWithCorrectAnswer() {
+      slotEls.forEach((slotEl) => {
+        slotEl.textContent = slotEl.dataset.expected || '';
+        slotEl.classList.add('is-filled', 'is-completed');
+        slotEl.classList.remove('is-active');
+      });
+    }
 
     document.getElementById('quiz-back-btn').addEventListener('click', () => {
+      clearUnlockTimer();
       stopSpeech();
       onBack();
     });
 
+    blankCardEl.addEventListener('click', () => {
+      if (questionStatus === 'playing') {
+        inputEl.focus();
+      }
+    });
+
+    inputEl.addEventListener('input', syncSlotsFromInput);
     inputEl.addEventListener('focus', () => {
       inputEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
 
     if (hasSpeech) {
-      const listenSolveBtn = document.getElementById('listen-solve-btn');
-      const listenSolveSlowBtn = document.getElementById('listen-solve-slow-btn');
       const triggerListenHint = (rate) => {
         usedAudioHint = true;
         if (audioHintNoteEl) audioHintNoteEl.hidden = false;
         speakWord(item.example, rate);
       };
-      if (listenSolveBtn) {
-        listenSolveBtn.addEventListener('click', () => triggerListenHint(1));
-      }
-      if (listenSolveSlowBtn) {
-        listenSolveSlowBtn.addEventListener('click', () =>
-          triggerListenHint(0.7)
-        );
-      }
+      document
+        .getElementById('listen-solve-btn')
+        ?.addEventListener('click', () => triggerListenHint(1));
+      document
+        .getElementById('listen-solve-slow-btn')
+        ?.addEventListener('click', () => triggerListenHint(0.7));
     }
 
     hintBtn.addEventListener('click', () => {
@@ -725,9 +824,21 @@ export function renderQuizView({
       submitBtn.disabled = true;
       if (listenBeforeEl) listenBeforeEl.hidden = true;
 
+      if (isCorrect) {
+        fillSlotsWithCorrectAnswer();
+        blankCardEl.classList.add('is-correct-card');
+      }
+
+      const nextBtnLabel =
+        currentIndex < quizItems.length - 1
+          ? '다음 문제 →'
+          : !isExtraReviewRound && missedItems.length > 0
+            ? '추가 복습 시작 →'
+            : '결과 보기';
+
       const feedbackClass = isCorrect ? 'is-correct' : 'is-wrong';
       const feedbackMsg = isCorrect
-        ? `정답입니다! (${escapeHtml(target)})`
+        ? '정답입니다!'
         : `오답입니다. 정답: ${escapeHtml(target)}`;
 
       feedbackArea.innerHTML = `
@@ -751,16 +862,21 @@ export function renderQuizView({
             : ''
         }
         <div class="quiz-after-actions">
-          <button type="button" class="nav-btn nav-btn-primary quiz-next-btn" id="quiz-next-btn">
-            ${currentIndex < quizItems.length - 1 ? '다음 문제 →' : '결과 보기'}
+          <button
+            type="button"
+            class="nav-btn nav-btn-primary quiz-next-btn"
+            id="quiz-next-btn"
+            ${isCorrect ? 'disabled' : ''}
+          >
+            ${nextBtnLabel}
           </button>
         </div>
       `;
 
       if (hasSpeech) {
-        document.getElementById('after-word-btn')?.addEventListener('click', () =>
-          speakWord(target, 1)
-        );
+        document
+          .getElementById('after-word-btn')
+          ?.addEventListener('click', () => speakWord(target, 1));
         document
           .getElementById('after-word-slow-btn')
           ?.addEventListener('click', () => speakWord(target, 0.7));
@@ -772,7 +888,17 @@ export function renderQuizView({
           ?.addEventListener('click', () => speakWord(item.example, 0.7));
       }
 
-      document.getElementById('quiz-next-btn').addEventListener('click', goToNext);
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.addEventListener('click', goToNext);
+
+      if (isCorrect) {
+        nextUnlockTimer = setTimeout(() => {
+          nextUnlockTimer = null;
+          if (nextBtn) {
+            nextBtn.disabled = false;
+          }
+        }, 1500);
+      }
     }
 
     formEl.addEventListener('submit', (event) => {
@@ -780,7 +906,7 @@ export function renderQuizView({
       if (questionStatus !== 'playing') return;
 
       const userValue = inputEl.value;
-      if (!userValue.trim()) {
+      if (!normalizeAlnum(userValue)) {
         feedbackArea.innerHTML = `
           <div class="quiz-feedback is-retry" role="status">
             답을 입력해 주세요.
@@ -796,21 +922,23 @@ export function renderQuizView({
         (course?.id !== 'review' ? course?.id : null);
       const targetCourseName = item.courseName || course?.name || '';
 
-      if (normalizeAnswer(userValue) === normalizeAnswer(target)) {
+      if (normalizeAlnum(userValue) === normalizeAlnum(target)) {
         questionStatus = 'correct';
-        correctCount += 1;
-        const usedHint = hintStep > 0 || usedAudioHint;
-        recordCourseAttempt(targetCourseId, !usedHint);
-        recordWordAttempt(item.id, {
-          isCorrect: true,
-          usedHint,
-        });
-        if (isReview) {
-          removeWrongWord({
-            id: item.id,
-            courseId: targetCourseId,
-            word: item.word,
+        if (!isExtraReviewRound) {
+          correctCount += 1;
+          const usedHint = hintStep > 0 || usedAudioHint;
+          recordCourseAttempt(targetCourseId, !usedHint);
+          recordWordAttempt(item.id, {
+            isCorrect: true,
+            usedHint,
           });
+          if (isReview) {
+            removeWrongWord({
+              id: item.id,
+              courseId: targetCourseId,
+              word: item.word,
+            });
+          }
         }
         showFinishedState(true);
         return;
@@ -827,24 +955,26 @@ export function renderQuizView({
         inputEl.focus();
       } else {
         questionStatus = 'wrong';
-        wrongCount += 1;
-        recordCourseAttempt(targetCourseId, false);
-        recordWordAttempt(item.id, {
-          isCorrect: false,
-          usedHint: hintStep > 0 || usedAudioHint,
-        });
-        quizItems.push(item);
-        addWrongWord({
-          id: item.id,
-          courseId: targetCourseId,
-          courseName: targetCourseName,
-          word: item.word,
-          meaning: item.meaning,
-          example: item.example,
-          exampleKo: item.exampleKo,
-          answer: item.answer,
-          day: item.day,
-        });
+        if (!isExtraReviewRound) {
+          wrongCount += 1;
+          recordCourseAttempt(targetCourseId, false);
+          recordWordAttempt(item.id, {
+            isCorrect: false,
+            usedHint: hintStep > 0 || usedAudioHint,
+          });
+          missedItems.push(item);
+          addWrongWord({
+            id: item.id,
+            courseId: targetCourseId,
+            courseName: targetCourseName,
+            word: item.word,
+            meaning: item.meaning,
+            example: item.example,
+            exampleKo: item.exampleKo,
+            answer: item.answer,
+            day: item.day,
+          });
+        }
         showFinishedState(false);
       }
     });
