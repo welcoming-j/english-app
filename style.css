@@ -362,7 +362,37 @@ button:disabled {
   color: var(--accent-contrast);
 }
 
-/* 과정 카드 그리드 */
+/* 과정 선택 섹션 구분 & 이동 가능한 카드 강조 */
+.course-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--border);
+}
+
+.course-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.course-section-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.course-section-hint {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 .course-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -380,19 +410,44 @@ button:disabled {
   flex-direction: column;
   align-items: stretch;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   width: 100%;
   padding: 18px;
   background-color: var(--surface);
   border: 2px solid var(--border);
+  border-left: 6px solid var(--accent);
   border-radius: 20px;
   box-shadow: var(--shadow);
   text-align: left;
+  transition: transform 0.12s ease, border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .course-card:hover {
   background-color: var(--surface-hover);
   border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.course-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.course-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--soft-pill);
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
 .course-name {

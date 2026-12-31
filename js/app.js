@@ -361,9 +361,12 @@ function renderHome() {
         class="course-card"
         data-course-id="${escapeHtml(course.id)}"
       >
-        <div>
-          <span class="course-name">${escapeHtml(course.name)}</span>
-          <span class="course-desc">${escapeHtml(course.description)}</span>
+        <div class="course-card-top">
+          <div>
+            <span class="course-name">${escapeHtml(course.name)}</span>
+            <span class="course-desc">${escapeHtml(course.description)}</span>
+          </div>
+          <span class="course-arrow" aria-hidden="true">→</span>
         </div>
         <div class="course-progress-row">
           <div class="course-progress-text">
@@ -429,8 +432,14 @@ function renderHome() {
         </p>
       </section>
 
-      <section class="course-grid" aria-label="과정 선택">
-        ${cardsHtml}
+      <section class="course-section" aria-label="과정 선택">
+        <div class="course-section-header">
+          <h2 class="course-section-title">과정 선택</h2>
+          <span class="course-section-hint">눌러서 학습 화면으로 이동</span>
+        </div>
+        <div class="course-grid">
+          ${cardsHtml}
+        </div>
       </section>
     </div>
     ${renderBottomNavHtml()}
