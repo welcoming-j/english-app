@@ -392,6 +392,7 @@ export function renderQuizView({
   onBack,
   onSaveError,
 }) {
+  const hasSpeech = 'speechSynthesis' in window;
   const rawSlice = shuffleArray(words).slice(0, SET_SIZE);
   const initialSet = rawSlice.map((item, idx) => {
     if (noHints || isReview || item.isReviewTarget) {
@@ -406,7 +407,6 @@ export function renderQuizView({
     }
     return { ...item, questionMode: 'blank' };
   });
-  const hasSpeech = 'speechSynthesis' in window;
 
   let quizItems = [...initialSet];
   let missedItems = [];
