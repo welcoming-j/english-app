@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-app-v22';
+const CACHE_NAME = 'english-app-v34';
 
 const ASSETS = [
   './',
@@ -15,6 +15,7 @@ const ASSETS = [
   './data/csat.json',
   './data/toeic.json',
   './data/travel.json',
+  './data/travel-extra.json',
   './data/dialogues.json',
 ];
 

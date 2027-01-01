@@ -449,5 +449,1013 @@
         ]
       }
     ]
+  },
+  {
+    "id": "d007",
+    "place": "airport",
+    "title": "환승 게이트 문의",
+    "turns": [
+      {
+        "staff": "Hello! How can I help you today?",
+        "staffKo": "안녕하세요! 무엇을 도와드릴까요?",
+        "user": "Hi, where is my connecting flight?",
+        "userKo": "안녕하세요, 제 환승 항공편이 어디에 있나요?",
+        "answer": "connecting",
+        "accept": [
+          "connecting",
+          "next"
+        ]
+      },
+      {
+        "staff": "May I see your boarding pass?",
+        "staffKo": "탑승권을 보여 주시겠어요?",
+        "user": "Sure, here is my boarding pass.",
+        "userKo": "네, 여기 제 탑승권입니다.",
+        "answer": "boarding pass",
+        "accept": [
+          "boarding pass",
+          "ticket"
+        ]
+      },
+      {
+        "staff": "Your next flight leaves from Gate 24.",
+        "staffKo": "다음 항공편은 24번 탑승구에서 출발합니다.",
+        "user": "How long does it take to walk there?",
+        "userKo": "거기까지 걸어서 얼마나 걸리나요?",
+        "answer": "walk",
+        "accept": [
+          "walk",
+          "get"
+        ]
+      },
+      {
+        "staff": "About ten minutes. Follow the green signs.",
+        "staffKo": "약 10분 걸립니다. 초록색 표지판을 따라가세요.",
+        "user": "Do I need to pick up my bag?",
+        "userKo": "가방을 다시 찾아야 하나요?",
+        "answer": "pick up",
+        "accept": [
+          "pick up",
+          "collect",
+          "grab"
+        ]
+      },
+      {
+        "staff": "No, your bag goes straight to your destination.",
+        "staffKo": "아니요, 짐은 최종 목적지까지 바로 연결됩니다.",
+        "user": "That is a relief. Thank you!",
+        "userKo": "다행이네요. 감사합니다!",
+        "answer": "relief",
+        "accept": [
+          "relief",
+          "great"
+        ]
+      },
+      {
+        "staff": "You are welcome. Have a great flight!",
+        "staffKo": "천만에요. 좋은 비행 되세요!",
+        "user": "Thanks, have a nice day.",
+        "userKo": "감사합니다, 좋은 하루 보내세요.",
+        "answer": "nice",
+        "accept": [
+          "nice",
+          "good",
+          "great"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d008",
+    "place": "immigration",
+    "title": "세관 신고 확인",
+    "turns": [
+      {
+        "staff": "Good afternoon. Do you have anything to declare?",
+        "staffKo": "안녕하세요. 신고하실 물건이 있나요?",
+        "user": "No, I have nothing to declare.",
+        "userKo": "아니요, 신고할 물건이 없습니다.",
+        "answer": "nothing",
+        "accept": [
+          "nothing"
+        ]
+      },
+      {
+        "staff": "What is inside this small box?",
+        "staffKo": "이 작은 상자 안에는 무엇이 들어 있나요?",
+        "user": "They are just cookies for my friends.",
+        "userKo": "친구들에게 줄 과자일 뿐입니다.",
+        "answer": "cookies",
+        "accept": [
+          "cookies",
+          "snacks",
+          "gifts"
+        ]
+      },
+      {
+        "staff": "Are you carrying any fresh fruit?",
+        "staffKo": "신선한 과일을 가지고 계신가요?",
+        "user": "No, only sealed snacks.",
+        "userKo": "아니요, 밀봉된 간식만 있습니다.",
+        "answer": "sealed",
+        "accept": [
+          "sealed",
+          "packed"
+        ]
+      },
+      {
+        "staff": "Okay. Could you put your bag on the belt?",
+        "staffKo": "알겠습니다. 가방을 벨트 위에 올려 주시겠어요?",
+        "user": "Of course, right here.",
+        "userKo": "물론이죠, 바로 여기요.",
+        "answer": "here",
+        "accept": [
+          "here"
+        ]
+      },
+      {
+        "staff": "Everything looks clear. Here is your passport.",
+        "staffKo": "모두 문제없습니다. 여권 여기 있습니다.",
+        "user": "Thank you very much.",
+        "userKo": "대단히 감사합니다.",
+        "answer": "Thank you",
+        "accept": [
+          "Thank you",
+          "Thanks"
+        ]
+      },
+      {
+        "staff": "You are all set. Enjoy your trip!",
+        "staffKo": "모두 끝났습니다. 즐거운 여행 되세요!",
+        "user": "Thanks, I will!",
+        "userKo": "감사합니다, 그럴게요!",
+        "answer": "will",
+        "accept": [
+          "will"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d009",
+    "place": "hotel",
+    "title": "객실 수건·와이파이 요청",
+    "turns": [
+      {
+        "staff": "Front desk speaking. How can I help?",
+        "staffKo": "프런트 데스크입니다. 무엇을 도와드릴까요?",
+        "user": "Hi, could I get two fresh towels?",
+        "userKo": "안녕하세요, 새 수건 두 장 받을 수 있을까요?",
+        "answer": "towels",
+        "accept": [
+          "towels",
+          "fresh towels"
+        ]
+      },
+      {
+        "staff": "Certainly. What is your room number?",
+        "staffKo": "물론이죠. 객실 번호가 몇 호인가요?",
+        "user": "It is room five zero two.",
+        "userKo": "502호입니다.",
+        "answer": "room",
+        "accept": [
+          "room"
+        ]
+      },
+      {
+        "staff": "Got it. Anything else you need?",
+        "staffKo": "알겠습니다. 더 필요한 것이 있으신가요?",
+        "user": "Yes, the Wi-Fi password is not working.",
+        "userKo": "네, 와이파이 비밀번호가 작동하지 않아요.",
+        "answer": "working",
+        "accept": [
+          "working",
+          "connecting"
+        ]
+      },
+      {
+        "staff": "Let me reset it for your room.",
+        "staffKo": "객실 와이파이를 다시 설정해 드릴게요.",
+        "user": "Thank you. What time is breakfast?",
+        "userKo": "감사합니다. 아침 식사는 몇 시인가요?",
+        "answer": "breakfast",
+        "accept": [
+          "breakfast"
+        ]
+      },
+      {
+        "staff": "From seven to ten in the lobby.",
+        "staffKo": "7시부터 10시까지 로비에서 제공됩니다.",
+        "user": "Great, thank you for your help.",
+        "userKo": "좋습니다, 도와주셔서 감사합니다.",
+        "answer": "help",
+        "accept": [
+          "help",
+          "assistance"
+        ]
+      },
+      {
+        "staff": "My pleasure. Have a restful night!",
+        "staffKo": "별말씀을요. 편안한 밤 되세요!",
+        "user": "Good night!",
+        "userKo": "안녕히 주무세요!",
+        "answer": "Good night",
+        "accept": [
+          "Good night",
+          "Night"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d010",
+    "place": "restaurant",
+    "title": "알레르기·포장 요청",
+    "turns": [
+      {
+        "staff": "Hello! Are you ready to order?",
+        "staffKo": "안녕하세요! 주문하시겠어요?",
+        "user": "Yes, does this pasta have nuts?",
+        "userKo": "네, 이 파스타에 견과류가 들어가나요?",
+        "answer": "nuts",
+        "accept": [
+          "nuts",
+          "peanuts"
+        ]
+      },
+      {
+        "staff": "No, it is completely nut-free.",
+        "staffKo": "아니요, 견과류는 전혀 들어가지 않습니다.",
+        "user": "Great. I will order the pasta, then.",
+        "userKo": "좋아요. 그럼 그 파스타로 주문할게요.",
+        "answer": "order",
+        "accept": [
+          "order",
+          "have",
+          "take"
+        ]
+      },
+      {
+        "staff": "Would you like any salad with it?",
+        "staffKo": "함께 샐러드도 드시겠어요?",
+        "user": "No thanks, just tap water, please.",
+        "userKo": "괜찮습니다, 그냥 일반 물만 주세요.",
+        "answer": "water",
+        "accept": [
+          "water",
+          "tap water"
+        ]
+      },
+      {
+        "staff": "Here is your pasta. Enjoy!",
+        "staffKo": "파스타 나왔습니다. 맛있게 드세요!",
+        "user": "Wow, it looks really delicious.",
+        "userKo": "와, 정말 맛있어 보이네요.",
+        "answer": "delicious",
+        "accept": [
+          "delicious",
+          "good",
+          "great"
+        ]
+      },
+      {
+        "staff": "Would you like me to pack the rest?",
+        "staffKo": "남은 음식을 포장해 드릴까요?",
+        "user": "Yes, please pack this to go.",
+        "userKo": "네, 이것 좀 포장해 주세요.",
+        "answer": "to go",
+        "accept": [
+          "to go"
+        ]
+      },
+      {
+        "staff": "Here you go. Have a lovely evening!",
+        "staffKo": "여기 있습니다. 즐거운 저녁 보내세요!",
+        "user": "Thank you so much!",
+        "userKo": "정말 감사합니다!",
+        "answer": "Thank you",
+        "accept": [
+          "Thank you",
+          "Thanks"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d011",
+    "place": "directions",
+    "title": "버스·지하철 환승",
+    "turns": [
+      {
+        "staff": "Hi! Do you need directions?",
+        "staffKo": "안녕하세요! 길을 찾으시나요?",
+        "user": "Yes, does this bus go to the museum?",
+        "userKo": "네, 이 버스가 박물관에 가나요?",
+        "answer": "museum",
+        "accept": [
+          "museum"
+        ]
+      },
+      {
+        "staff": "No, you need to transfer at City Hall.",
+        "staffKo": "아니요, 시청에서 갈아타셔야 합니다.",
+        "user": "How many stops is City Hall?",
+        "userKo": "시청까지 몇 정거장인가요?",
+        "answer": "stops",
+        "accept": [
+          "stops"
+        ]
+      },
+      {
+        "staff": "Three stops from here. Then take Line 2.",
+        "staffKo": "여기서 세 정거장입니다. 그다음 2호선을 타세요.",
+        "user": "Should I buy another ticket?",
+        "userKo": "표를 새로 사야 하나요?",
+        "answer": "another",
+        "accept": [
+          "another",
+          "new",
+          "a"
+        ]
+      },
+      {
+        "staff": "No, just tap your card again.",
+        "staffKo": "아니요, 그냥 카드를 한 번 더 대시면 됩니다.",
+        "user": "Got it. Is it far from the station?",
+        "userKo": "알겠습니다. 역에서 먼가요?",
+        "answer": "far",
+        "accept": [
+          "far"
+        ]
+      },
+      {
+        "staff": "Just a two-minute walk out Exit 3.",
+        "staffKo": "3번 출구로 나와서 걸어서 2분 거리입니다.",
+        "user": "Thank you for explaining so clearly.",
+        "userKo": "이렇게 자세히 설명해 주셔서 감사합니다.",
+        "answer": "clearly",
+        "accept": [
+          "clearly",
+          "well"
+        ]
+      },
+      {
+        "staff": "You are welcome. Enjoy the museum!",
+        "staffKo": "천만에요. 박물관 즐겁게 관람하세요!",
+        "user": "Thanks, goodbye!",
+        "userKo": "감사합니다, 안녕히 가세요!",
+        "answer": "goodbye",
+        "accept": [
+          "goodbye",
+          "bye"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d012",
+    "place": "shopping",
+    "title": "상품 교환·환불",
+    "turns": [
+      {
+        "staff": "Hello! How can I assist you today?",
+        "staffKo": "안녕하세요! 오늘 무엇을 도와드릴까요?",
+        "user": "Hi, I would like to exchange this shirt.",
+        "userKo": "안녕하세요, 이 셔츠를 교환하고 싶습니다.",
+        "answer": "exchange",
+        "accept": [
+          "exchange",
+          "return"
+        ]
+      },
+      {
+        "staff": "Sure. Do you have the receipt?",
+        "staffKo": "물론이죠. 영수증을 가지고 계신가요?",
+        "user": "Yes, here is my receipt.",
+        "userKo": "네, 여기 제 영수증입니다.",
+        "answer": "receipt",
+        "accept": [
+          "receipt"
+        ]
+      },
+      {
+        "staff": "Thank you. What size would you like?",
+        "staffKo": "감사합니다. 어떤 사이즈를 원하시나요?",
+        "user": "Do you have a larger size?",
+        "userKo": "더 큰 사이즈가 있나요?",
+        "answer": "larger",
+        "accept": [
+          "larger",
+          "bigger"
+        ]
+      },
+      {
+        "staff": "Yes, here is a large. Would you like to check?",
+        "staffKo": "네, 라지 사이즈입니다. 확인해 보시겠어요?",
+        "user": "It looks great. I will take it.",
+        "userKo": "아주 좋네요. 이걸로 할게요.",
+        "answer": "take",
+        "accept": [
+          "take",
+          "get"
+        ]
+      },
+      {
+        "staff": "All done! Would you like a bag?",
+        "staffKo": "다 되었습니다! 쇼핑백이 필요하신가요?",
+        "user": "No, I have my own bag.",
+        "userKo": "아니요, 제 가방이 있습니다.",
+        "answer": "own",
+        "accept": [
+          "own"
+        ]
+      },
+      {
+        "staff": "Great, thank you for shopping with us!",
+        "staffKo": "좋습니다, 이용해 주셔서 감사합니다!",
+        "user": "Thank you, have a good day!",
+        "userKo": "감사합니다, 좋은 하루 보내세요!",
+        "answer": "good",
+        "accept": [
+          "good",
+          "nice",
+          "great"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d013",
+    "place": "cafe",
+    "title": "카페 음료 주문",
+    "turns": [
+      {
+        "staff": "Welcome to Bean Cafe! What can I get you?",
+        "staffKo": "빈 카페에 오신 것을 환영합니다! 무엇을 드릴까요?",
+        "user": "One iced americano, please.",
+        "userKo": "아이스 아메리카노 한 잔 주세요.",
+        "answer": "iced americano",
+        "accept": [
+          "iced americano",
+          "americano"
+        ]
+      },
+      {
+        "staff": "What size would you like?",
+        "staffKo": "사이즈는 어떤 것으로 드릴까요?",
+        "user": "A medium size is fine.",
+        "userKo": "미디엄 사이즈로 괜찮습니다.",
+        "answer": "medium",
+        "accept": [
+          "medium",
+          "regular"
+        ]
+      },
+      {
+        "staff": "For here or to go?",
+        "staffKo": "매장에서 드시나요, 가지고 가시나요?",
+        "user": "To go, please.",
+        "userKo": "가지고 갈게요.",
+        "answer": "To go",
+        "accept": [
+          "To go",
+          "takeaway"
+        ]
+      },
+      {
+        "staff": "Would you like any pastry today?",
+        "staffKo": "오늘 빵이나 디저트도 같이 드시겠어요?",
+        "user": "Yes, one blueberry muffin, please.",
+        "userKo": "네, 블루베리 머핀 하나 주세요.",
+        "answer": "muffin",
+        "accept": [
+          "muffin",
+          "blueberry muffin"
+        ]
+      },
+      {
+        "staff": "Should I warm it up for you?",
+        "staffKo": "조금 데워 드릴까요?",
+        "user": "Yes, please warm it up.",
+        "userKo": "네, 데워 주세요.",
+        "answer": "warm",
+        "accept": [
+          "warm"
+        ]
+      },
+      {
+        "staff": "That will be nine dollars. Pick up at the end!",
+        "staffKo": "9달러입니다. 저쪽 끝에서 받아 가세요!",
+        "user": "Thank you very much.",
+        "userKo": "대단히 감사합니다.",
+        "answer": "Thank you",
+        "accept": [
+          "Thank you",
+          "Thanks"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d014",
+    "place": "cafe",
+    "title": "디저트·와이파이 문의",
+    "turns": [
+      {
+        "staff": "Hi there! Can I help you with anything?",
+        "staffKo": "안녕하세요! 도움이 필요하신가요?",
+        "user": "Yes, is there a power outlet nearby?",
+        "userKo": "네, 근처에 전원 콘센트가 있나요?",
+        "answer": "outlet",
+        "accept": [
+          "outlet",
+          "power outlet"
+        ]
+      },
+      {
+        "staff": "Yes, right under the window bench.",
+        "staffKo": "네, 창가 벤치 바로 아래에 있습니다.",
+        "user": "Thank you! What is the restroom code?",
+        "userKo": "감사합니다! 화장실 비밀번호가 뭔가요?",
+        "answer": "code",
+        "accept": [
+          "code",
+          "password"
+        ]
+      },
+      {
+        "staff": "It is one two three four.",
+        "staffKo": "1234입니다.",
+        "user": "Got it. Could I also get a water refill?",
+        "userKo": "알겠습니다. 물 리필도 좀 받을 수 있을까요?",
+        "answer": "refill",
+        "accept": [
+          "refill",
+          "water"
+        ]
+      },
+      {
+        "staff": "Of course, here is cold water.",
+        "staffKo": "물론이죠, 여기 찬물입니다.",
+        "user": "Thanks! What is your closing time?",
+        "userKo": "감사합니다! 마감 시간이 몇 시인가요?",
+        "answer": "closing",
+        "accept": [
+          "closing"
+        ]
+      },
+      {
+        "staff": "We close at nine tonight.",
+        "staffKo": "오늘 밤 9시에 문을 닫습니다.",
+        "user": "Plenty of time. This is a nice cafe.",
+        "userKo": "시간 충분하네요. 정말 좋은 카페예요.",
+        "answer": "nice",
+        "accept": [
+          "nice",
+          "good",
+          "great"
+        ]
+      },
+      {
+        "staff": "Glad you like it! Enjoy your afternoon.",
+        "staffKo": "마음에 드신다니 다행이네요! 즐거운 오후 보내세요.",
+        "user": "You too, thanks!",
+        "userKo": "그쪽도요, 감사합니다!",
+        "answer": "too",
+        "accept": [
+          "too"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d015",
+    "place": "transit",
+    "title": "기차표 예매",
+    "turns": [
+      {
+        "staff": "Hello! Where are you traveling today?",
+        "staffKo": "안녕하세요! 오늘 어디로 이동하시나요?",
+        "user": "One round trip ticket to York, please.",
+        "userKo": "요크행 왕복 표 한 장 주세요.",
+        "answer": "round trip",
+        "accept": [
+          "round trip",
+          "return"
+        ]
+      },
+      {
+        "staff": "Would you like a reserved seat?",
+        "staffKo": "지정석으로 해 드릴까요?",
+        "user": "Yes, a window seat if possible.",
+        "userKo": "네, 가능하면 창가 자리로요.",
+        "answer": "window",
+        "accept": [
+          "window"
+        ]
+      },
+      {
+        "staff": "Here you go. Car four, seat twelve.",
+        "staffKo": "여기 있습니다. 4호차 12번 좌석입니다.",
+        "user": "When does the next train leave?",
+        "userKo": "다음 열차는 언제 출발하나요?",
+        "answer": "leave",
+        "accept": [
+          "leave",
+          "depart"
+        ]
+      },
+      {
+        "staff": "In fifteen minutes from Platform 5.",
+        "staffKo": "15분 뒤에 5번 승강장에서 출발합니다.",
+        "user": "Great. Where is the luggage rack?",
+        "userKo": "좋아요. 짐 선반은 어디에 있나요?",
+        "answer": "rack",
+        "accept": [
+          "rack",
+          "luggage rack"
+        ]
+      },
+      {
+        "staff": "Right at the front of each car.",
+        "staffKo": "각 객차 맨 앞쪽에 있습니다.",
+        "user": "Thank you for your help.",
+        "userKo": "도와주셔서 감사합니다.",
+        "answer": "help",
+        "accept": [
+          "help"
+        ]
+      },
+      {
+        "staff": "Have a pleasant train ride!",
+        "staffKo": "즐거운 기차 여행 되세요!",
+        "user": "Thanks, goodbye!",
+        "userKo": "감사합니다, 안녕히 계세요!",
+        "answer": "goodbye",
+        "accept": [
+          "goodbye",
+          "bye"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d016",
+    "place": "transit",
+    "title": "렌터카 인수",
+    "turns": [
+      {
+        "staff": "Welcome to Auto Rent. Do you have a booking?",
+        "staffKo": "오토 렌트에 오신 것을 환영합니다. 예약하셨나요?",
+        "user": "Yes, I booked a car rental online.",
+        "userKo": "네, 온라인으로 렌터카를 예약했습니다.",
+        "answer": "car rental",
+        "accept": [
+          "car rental",
+          "car"
+        ]
+      },
+      {
+        "staff": "May I see your driver license?",
+        "staffKo": "운전면허증을 보여 주시겠어요?",
+        "user": "Sure, here is my license and passport.",
+        "userKo": "네, 여기 면허증과 여권입니다.",
+        "answer": "license",
+        "accept": [
+          "license",
+          "driver license"
+        ]
+      },
+      {
+        "staff": "Would you like to add full insurance?",
+        "staffKo": "완전 보험을 추가하시겠어요?",
+        "user": "Yes, please add full insurance.",
+        "userKo": "네, 완전 보험 추가해 주세요.",
+        "answer": "insurance",
+        "accept": [
+          "insurance",
+          "full insurance"
+        ]
+      },
+      {
+        "staff": "Okay. Do you need a child seat?",
+        "staffKo": "알겠습니다. 어린이용 카시트가 필요하신가요?",
+        "user": "No, just a GPS or road map.",
+        "userKo": "아니요, 내비게이션이나 도로 지도만 있으면 됩니다.",
+        "answer": "map",
+        "accept": [
+          "map",
+          "road map"
+        ]
+      },
+      {
+        "staff": "Here are the keys. Return with a full tank.",
+        "staffKo": "열쇠 여기 있습니다. 기름을 가득 채워서 반납하세요.",
+        "user": "Got it. Where can I drop off the car?",
+        "userKo": "알겠습니다. 차는 어디에 반납하나요?",
+        "answer": "drop off",
+        "accept": [
+          "drop off",
+          "return"
+        ]
+      },
+      {
+        "staff": "Right at this garage. Drive safely!",
+        "staffKo": "바로 이 주차장에 반납하시면 됩니다. 안전 운전하세요!",
+        "user": "Thank you!",
+        "userKo": "감사합니다!",
+        "answer": "Thank you",
+        "accept": [
+          "Thank you",
+          "Thanks"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d017",
+    "place": "sightseeing",
+    "title": "박물관 매표",
+    "turns": [
+      {
+        "staff": "Hello! Welcome to the City Museum.",
+        "staffKo": "안녕하세요! 시립 박물관에 오신 것을 환영합니다.",
+        "user": "Hi, two adult tickets, please.",
+        "userKo": "안녕하세요, 성인 표 두 장 주세요.",
+        "answer": "adult",
+        "accept": [
+          "adult",
+          "two"
+        ]
+      },
+      {
+        "staff": "Do you want an audio guide as well?",
+        "staffKo": "음성 안내기도 함께 이용하시겠어요?",
+        "user": "Yes, is it available in Korean?",
+        "userKo": "네, 한국어로 이용 가능한가요?",
+        "answer": "Korean",
+        "accept": [
+          "Korean"
+        ]
+      },
+      {
+        "staff": "Yes, pick it up at the desk inside.",
+        "staffKo": "네, 안쪽 데스크에서 받으시면 됩니다.",
+        "user": "Can I take photos inside here?",
+        "userKo": "이 안에서 사진을 찍어도 되나요?",
+        "answer": "photos",
+        "accept": [
+          "photos",
+          "pictures"
+        ]
+      },
+      {
+        "staff": "Yes, just no flash, please.",
+        "staffKo": "네, 플래시만 끄고 찍어 주세요.",
+        "answer": "flash",
+        "user": "Of course, no flash. Where is the special exhibit?",
+        "userKo": "물론이죠, 플래시 없이요. 특별 전시는 어디인가요?",
+        "accept": [
+          "flash"
+        ]
+      },
+      {
+        "staff": "On the second floor. Here is a map.",
+        "staffKo": "2층에 있습니다. 여기 지도입니다.",
+        "user": "Thank you! What time is last entry?",
+        "userKo": "감사합니다! 입장 마감이 몇 시인가요?",
+        "answer": "last entry",
+        "accept": [
+          "last entry",
+          "closing"
+        ]
+      },
+      {
+        "staff": "Five thirty. Enjoy the tour!",
+        "staffKo": "5시 30분입니다. 즐겁게 관람하세요!",
+        "user": "Thanks, we will!",
+        "userKo": "감사합니다, 그럴게요!",
+        "answer": "will",
+        "accept": [
+          "will"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d018",
+    "place": "sightseeing",
+    "title": "전망대·사진 부탁",
+    "turns": [
+      {
+        "staff": "Good evening! Going up to the observation deck?",
+        "staffKo": "안녕하세요! 전망대로 올라가시나요?",
+        "user": "Yes, what time is sunset time today?",
+        "userKo": "네, 오늘 일몰 시간이 몇 시인가요?",
+        "answer": "sunset",
+        "accept": [
+          "sunset",
+          "sunset time"
+        ]
+      },
+      {
+        "staff": "Around six forty. You are right on time.",
+        "staffKo": "6시 40분쯤입니다. 딱 맞춰 오셨네요.",
+        "user": "Awesome! That tower has a great view.",
+        "userKo": "멋지네요! 저 탑은 전망이 정말 좋아요.",
+        "answer": "view",
+        "accept": [
+          "view"
+        ]
+      },
+      {
+        "staff": "Yes, the city lights look amazing too.",
+        "staffKo": "네, 도시 야경도 정말 아름답습니다.",
+        "user": "Could you take a photo of us?",
+        "userKo": "저희 사진 좀 찍어 주시겠어요?",
+        "answer": "photo",
+        "accept": [
+          "photo",
+          "picture"
+        ]
+      },
+      {
+        "staff": "Happy to! Stand near the glass rail.",
+        "staffKo": "기꺼이요! 유리 난간 쪽에 서 보세요.",
+        "user": "Ready! How does it look?",
+        "userKo": "준비됐어요! 어떻게 나왔나요?",
+        "answer": "look",
+        "accept": [
+          "look"
+        ]
+      },
+      {
+        "staff": "Looks fantastic! Check out the gift shop downstairs.",
+        "staffKo": "멋지게 나왔어요! 아래층 기념품 가게도 들러 보세요.",
+        "user": "Great idea, I want a small souvenir.",
+        "userKo": "좋은 생각이에요, 작은 기념품을 하나 사고 싶어요.",
+        "answer": "souvenir",
+        "accept": [
+          "souvenir",
+          "gift"
+        ]
+      },
+      {
+        "staff": "Have a wonderful evening!",
+        "staffKo": "즐거운 저녁 보내세요!",
+        "user": "Thank you so much!",
+        "userKo": "정말 감사합니다!",
+        "answer": "Thank you",
+        "accept": [
+          "Thank you",
+          "Thanks"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d019",
+    "place": "hospital",
+    "title": "약국 증상 설명",
+    "turns": [
+      {
+        "staff": "Hello, how can I help you today?",
+        "staffKo": "안녕하세요, 오늘 어디가 불편하신가요?",
+        "user": "Hi, I feel sick and have a headache.",
+        "userKo": "안녕하세요, 몸이 안 좋고 두통이 있어요.",
+        "answer": "headache",
+        "accept": [
+          "headache",
+          "sick"
+        ]
+      },
+      {
+        "staff": "Do you also have a high fever?",
+        "staffKo": "고열도 있으신가요?",
+        "user": "No, just a mild sore throat.",
+        "userKo": "아니요, 가벼운 목 아픔만 있어요.",
+        "answer": "throat",
+        "accept": [
+          "throat",
+          "sore throat"
+        ]
+      },
+      {
+        "staff": "Do you have any drug allergy?",
+        "staffKo": "약물 알레르기가 있으신가요?",
+        "user": "No, I have no allergy.",
+        "userKo": "아니요, 알레르기는 없습니다.",
+        "answer": "allergy",
+        "accept": [
+          "allergy",
+          "allergies"
+        ]
+      },
+      {
+        "staff": "Okay, I recommend this mild painkiller.",
+        "staffKo": "알겠습니다, 이 순한 진통제를 추천해 드릴게요.",
+        "user": "How should I take this medicine?",
+        "userKo": "이 약은 어떻게 복용해야 하나요?",
+        "answer": "medicine",
+        "accept": [
+          "medicine",
+          "pills",
+          "it"
+        ]
+      },
+      {
+        "staff": "Take one pill twice a day after meals.",
+        "staffKo": "식후에 하루 두 번 한 알씩 드세요.",
+        "user": "Got it. Thank you for your help.",
+        "userKo": "알겠습니다. 도와주셔서 감사합니다.",
+        "answer": "help",
+        "accept": [
+          "help"
+        ]
+      },
+      {
+        "staff": "You are welcome. Get well soon!",
+        "staffKo": "천만에요. 빨리 나으세요!",
+        "user": "Thank you!",
+        "userKo": "감사합니다!",
+        "answer": "Thank you",
+        "accept": [
+          "Thank you",
+          "Thanks"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d020",
+    "place": "hospital",
+    "title": "병원 접수·보험 서류",
+    "turns": [
+      {
+        "staff": "Good morning. Please check in here.",
+        "staffKo": "안녕하세요. 여기서 접수해 주세요.",
+        "user": "Hi, I need to see a doctor today.",
+        "userKo": "안녕하세요, 오늘 의사 진료를 받아야 합니다.",
+        "answer": "doctor",
+        "accept": [
+          "doctor",
+          "see a doctor"
+        ]
+      },
+      {
+        "staff": "What seems to be the problem?",
+        "staffKo": "어디가 아프신가요?",
+        "user": "I think I have a sprained ankle.",
+        "userKo": "발목을 삔 것 같아요.",
+        "answer": "ankle",
+        "accept": [
+          "ankle",
+          "sprained ankle"
+        ]
+      },
+      {
+        "staff": "Okay. Please fill this form with your name.",
+        "staffKo": "알겠습니다. 이 양식에 성함을 적어 주세요.",
+        "user": "Sure. I also have travel insurance.",
+        "userKo": "네. 여행자 보험도 가지고 있습니다.",
+        "answer": "insurance",
+        "accept": [
+          "insurance",
+          "travel insurance"
+        ]
+      },
+      {
+        "staff": "Good to know. We will prepare a receipt.",
+        "staffKo": "알겠습니다. 영수증을 준비해 드릴게요.",
+        "user": "Thank you. Should I wait outside?",
+        "userKo": "감사합니다. 밖에서 기다리면 될까요?",
+        "answer": "wait",
+        "accept": [
+          "wait"
+        ]
+      },
+      {
+        "staff": "Yes, the nurse will call your name.",
+        "staffKo": "네, 간호사가 성함을 부를 거예요.",
+        "user": "Okay, thank you very much.",
+        "userKo": "네, 대단히 감사합니다.",
+        "answer": "thank you",
+        "accept": [
+          "thank you",
+          "thanks"
+        ]
+      },
+      {
+        "staff": "Take care and rest well!",
+        "staffKo": "조심하시고 푹 쉬세요!",
+        "user": "I will, thanks!",
+        "userKo": "그럴게요, 감사합니다!",
+        "answer": "thanks",
+        "accept": [
+          "thanks",
+          "thank you"
+        ]
+      }
+    ]
   }
 ]

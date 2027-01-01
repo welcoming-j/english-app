@@ -13,6 +13,8 @@ import {
   getDailyGoalMinutes,
   getHomeDashboardSummary,
   getLastStudyLocation,
+  getSelectedTravelDest,
+  getSelectedTravelTrack,
   getTravelMap,
   getWeeklyStats,
   getWrongWords,
@@ -21,6 +23,8 @@ import {
   recordStoneResult,
   setDailyGoalMinutes,
   setLastStudyLocation,
+  setSelectedTravelDest,
+  setSelectedTravelTrack,
   setSoundEnabled,
   syncOnSignIn,
 } from './storage.js';
@@ -34,7 +38,7 @@ const COURSES = [
   { id: 'middle', name: '중학', description: '중학교 필수 기초 어휘', defaultTotal: 120 },
   { id: 'csat', name: '수능', description: '수능 대비 핵심 어휘', defaultTotal: 120 },
   { id: 'toeic', name: '토익', description: '토익 빈출 실전 어휘', defaultTotal: 120 },
-  { id: 'travel', name: '여행회화', description: '여행 상황별 필수 표현', defaultTotal: 180 },
+  { id: 'travel', name: '여행회화', description: '여행 상황별 필수 표현', defaultTotal: 300 },
 ];
 
 const appEl = document.getElementById('app');
@@ -48,6 +52,7 @@ let noticeMessage = '';
 let syncedUid = null;
 let justAdvancedTo = null;
 let dialoguesCache = null;
+let travelExtraCache = null;
 
 function escapeHtml(text) {
   return String(text ?? '')
@@ -67,6 +72,18 @@ async function loadDialogues() {
     return Array.isArray(dialoguesCache) ? dialoguesCache : [];
   } catch {
     return [];
+  }
+}
+
+async function loadTravelExtra() {
+  if (travelExtraCache) return travelExtraCache;
+  try {
+    const res = await fetch('data/travel-extra.json');
+    if (!res.ok) return { regional: [], advanced: [] };
+    travelExtraCache = await res.json();
+    return travelExtraCache || { regional: [], advanced: [] };
+  } catch {
+    return { regional: [], advanced: [] };
   }
 }
 
@@ -263,7 +280,7 @@ function getContinueSummary() {
     courseName: '여행회화',
     placeId: frontier.placeId,
     stone: frontier.stone,
-    meta: `${placeObj ? placeObj.name : '공항'} · 돌 ${frontier.stone}`,
+    meta: `${placeObj ? placeObj.name : '공항'} · ${frontier.stone}코스`,
     title: `${placeObj ? placeObj.name : '공항'} 표현 배우기`,
   };
 }
@@ -283,7 +300,7 @@ async function launchContinueLocation(loc) {
     currentView = 'quiz';
     renderQuizView({
       container: appEl,
-      title: `${placeObj ? placeObj.name : ''} · 돌 ${loc.stone}`,
+      title: `${placeObj ? placeObj.name : ''} · ${loc.stone}코스`,
       course: COURSES.find((c) => c.id === 'travel'),
       words: stoneWords,
       poolWords: placeWords,
@@ -338,7 +355,7 @@ function renderHome() {
   const continueInfo = getContinueSummary();
   const allLoaded = COURSES.every((c) => courseCache.has(c.id));
 
-  const weekDotsHtml = [0, 1, 2, 3]
+  const weekDotsHtml = [0, 1, 2, 3, 4, 5, 6]
     .map(
       (i) =>
         `<span class="week-dot ${i < weekly.days.length ? 'is-filled' : ''}" aria-hidden="true"></span>`
@@ -398,7 +415,7 @@ function renderHome() {
       </section>
 
       <section class="home-card" aria-label="이번 주 학습일">
-        <h2 class="home-card-title">이번 주 ${Math.min(weekly.days.length, 4)} / 4일</h2>
+        <h2 class="home-card-title">이번 주 ${Math.min(weekly.days.length, 7)} / 7일</h2>
         <div class="week-dots" role="img" aria-label="이번 주 학습 ${weekly.days.length}일">
           ${weekDotsHtml}
         </div>
@@ -558,7 +575,7 @@ function renderPassportScreen() {
       <section class="home-card" aria-label="이번 주 학습일">
         <h2 class="home-card-title">이번 주 학습일</h2>
         <p class="home-card-sub">
-          이번 주 ${Math.min(weekly.days.length, 4)} / 4일 학습했어요 (하루 쉬어도 괜찮아요)
+          이번 주 ${Math.min(weekly.days.length, 7)} / 7일 학습했어요 (하루 쉬어도 괜찮아요)
         </p>
       </section>
 
@@ -579,17 +596,17 @@ function renderPassportScreen() {
   bindBottomNavEvents();
 }
 
-function renderPlaceStones(placeObj, allWords, dialogues = []) {
+function renderPlaceStones(placeObj, allWords, dialogues = [], travelExtra = { regional: [], advanced: [] }) {
   activeTab = 'travel';
   currentView = 'travel';
   const travelMap = getTravelMap();
   const frontier = getCurrentFrontierStone(travelMap);
   const placeIndex = TRAVEL_PLACES.findIndex((p) => p.id === placeObj.id);
   const stamp = travelMap.stamps?.[placeObj.id];
-  const placeDialogue = dialogues.find((d) => d.place === placeObj.id);
-  const dialogueDone = placeDialogue
-    ? Boolean(travelMap.dialogues?.[placeDialogue.id]?.passed)
-    : false;
+  const placeDialogues = dialogues.filter((d) => d.place === placeObj.id);
+  const advancedWords = (travelExtra.advanced || []).filter(
+    (w) => w.place === placeObj.id
+  );
 
   const stonesHtml = [1, 2, 3, 4, 5]
     .map((stone) => {
@@ -603,7 +620,7 @@ function renderPlaceStones(placeObj, allWords, dialogues = []) {
         justAdvancedTo.stone === stone;
 
       const stoneLabel =
-        stone === 4 ? '4·복습' : stone === 5 ? '5·도장' : `${stone}`;
+        stone === 4 ? '4·복습' : stone === 5 ? '5·도장' : `${stone}코스`;
       const statusText = !unlocked
         ? '🔒'
         : stars > 0
@@ -616,14 +633,14 @@ function renderPlaceStones(placeObj, allWords, dialogues = []) {
           : 'is-available';
 
       return `
-        <div class="stone-slot stone-offset-${stone}">
+        <div class="stone-slot">
           <button
             type="button"
             class="stone-btn ${stateClass}"
             data-place-id="${escapeHtml(placeObj.id)}"
             data-stone="${stone}"
             ${unlocked ? '' : 'disabled'}
-            aria-label="${escapeHtml(placeObj.name)} 돌 ${stone} ${!unlocked ? '잠김' : stars > 0 ? `완료 별 ${stars}개` : '도전 가능'}"
+            aria-label="${escapeHtml(placeObj.name)} ${stone}코스 ${!unlocked ? '잠김' : stars > 0 ? `완료 별 ${stars}개` : '도전 가능'}"
           >
             ${
               isCurrent
@@ -653,29 +670,44 @@ function renderPlaceStones(placeObj, allWords, dialogues = []) {
       </div>
 
       <h1 class="page-title">${placeObj.icon} ${escapeHtml(placeObj.name)}</h1>
-      <p class="page-subtitle">힌트 없이 7개 이상 맞히면 다음 돌이 열립니다.</p>
+      <p class="page-subtitle">힌트 없이 7개 이상 맞히면 다음 여정이 열립니다.</p>
 
       <section class="place-section">
         <div class="stone-path">
           ${stonesHtml}
         </div>
         ${
-          placeDialogue
+          advancedWords.length > 0
             ? `
               <button
                 type="button"
-                class="${stamp ? 'btn-primary' : 'btn-secondary'} dialogue-mission-btn"
-                data-dialogue-id="${escapeHtml(placeDialogue.id)}"
-                ${stamp ? '' : 'disabled'}
+                class="btn-secondary dialogue-mission-btn"
+                id="start-advanced-btn"
               >
-                <span>💬 대화 미션: ${escapeHtml(placeDialogue.title)}</span>
-                <span class="today-start-count">
-                  ${!stamp ? '🔒 도장 필요' : dialogueDone ? '성공 ✓' : '도전'}
-                </span>
+                <span>✨ 심화 코스: 정중한 문장 (10문제 / 총 ${advancedWords.length}문제)</span>
+                <span class="today-start-count">도전 →</span>
               </button>
             `
             : ''
         }
+        ${placeDialogues
+          .map((dlg) => {
+            const done = Boolean(travelMap.dialogues?.[dlg.id]?.passed);
+            return `
+              <button
+                type="button"
+                class="${stamp ? 'btn-primary' : 'btn-secondary'} dialogue-mission-btn"
+                data-dialogue-id="${escapeHtml(dlg.id)}"
+                ${stamp ? '' : 'disabled'}
+              >
+                <span>💬 대화 미션: ${escapeHtml(dlg.title)}</span>
+                <span class="today-start-count">
+                  ${!stamp ? '🔒 도장 필요' : done ? '성공 ✓' : '도전'}
+                </span>
+              </button>
+            `;
+          })
+          .join('')}
       </section>
     </div>
     ${renderBottomNavHtml()}
@@ -686,7 +718,20 @@ function renderPlaceStones(placeObj, allWords, dialogues = []) {
   bindBottomNavEvents();
 
   document.getElementById('back-to-map').addEventListener('click', () => {
-    renderTravelMap(allWords, dialogues);
+    renderTravelMap(allWords, dialogues, travelExtra);
+  });
+
+  document.getElementById('start-advanced-btn')?.addEventListener('click', () => {
+    currentView = 'quiz';
+    renderQuizView({
+      container: appEl,
+      title: `${placeObj.name} · 심화 코스`,
+      course: selectedCourse,
+      words: advancedWords,
+      poolWords: [...allWords, ...advancedWords],
+      onBack: () => renderPlaceStones(placeObj, allWords, dialogues, travelExtra),
+      onSaveError: setNotice,
+    });
   });
 
   appEl
@@ -699,7 +744,7 @@ function renderPlaceStones(placeObj, allWords, dialogues = []) {
         renderDialogueView({
           container: appEl,
           dialogue: dlg,
-          onBack: () => renderPlaceStones(placeObj, allWords, dialogues),
+          onBack: () => renderPlaceStones(placeObj, allWords, dialogues, travelExtra),
           onSaveError: setNotice,
         });
       });
@@ -715,7 +760,7 @@ function renderPlaceStones(placeObj, allWords, dialogues = []) {
         courseName: '여행회화',
         placeId: placeObj.id,
         stone,
-        meta: `${placeObj.name} · 돌 ${stone}`,
+        meta: `${placeObj.name} · ${stone}코스`,
         title: `${placeObj.name} 표현 배우기`,
       });
 
@@ -731,7 +776,7 @@ function renderPlaceStones(placeObj, allWords, dialogues = []) {
 
       renderQuizView({
         container: appEl,
-        title: `${placeObj.name} · 돌 ${stone}`,
+        title: `${placeObj.name} · ${stone}코스`,
         course: selectedCourse,
         words: stoneWords,
         poolWords: placeWords,
@@ -753,70 +798,313 @@ function renderPlaceStones(placeObj, allWords, dialogues = []) {
           }
           return outcome;
         },
-        onBack: () => renderPlaceStones(placeObj, allWords, dialogues),
+        onBack: () => renderPlaceStones(placeObj, allWords, dialogues, travelExtra),
         onSaveError: setNotice,
       });
     });
   });
 }
 
-function renderTravelMap(allWords, dialogues = []) {
+const WORLD_DESTINATIONS = [
+  { id: 'usa', name: '미국', goLabel: '미국으로 여행하기', city: '뉴욕', flag: '🇺🇸', theme: '공항·호텔 체크인' },
+  { id: 'canada', name: '캐나다', goLabel: '캐나다로 여행하기', city: '밴쿠버', flag: '🇨🇦', theme: '여권 분실·긴급 대처' },
+  { id: 'uk', name: '영국', goLabel: '영국으로 여행하기', city: '런던', flag: '🇬🇧', theme: '입국심사·길 찾기' },
+  { id: 'australia', name: '호주', goLabel: '호주로 여행하기', city: '시드니', flag: '🇦🇺', theme: '식당 주문·쇼핑' },
+];
+
+const COUNTRY_TRACKS = {
+  usa: [
+    {
+      id: 'all',
+      label: '전체 여정',
+      desc: '공항부터 병원·약국까지 10곳 순서대로',
+      places: ['airport', 'immigration', 'hotel', 'restaurant', 'directions', 'shopping', 'cafe', 'transit', 'sightseeing', 'hospital'],
+    },
+    {
+      id: 'usa_airport_hotel',
+      label: '공항 → 호텔·델리',
+      desc: '뉴욕 공항 도착 후 택시 타고 호텔 체크인',
+      places: ['airport', 'transit', 'directions', 'hotel'],
+      dialogueId: 'd001',
+    },
+    {
+      id: 'usa_convenience',
+      label: '편의점·약국 쇼핑',
+      desc: '미국 편의점·약국에서 생필품과 약 사기',
+      places: ['shopping', 'hospital'],
+      keywords: ['pharmacy', 'medication', 'battery', 'snack', 'water', 'tax', 'receipt'],
+      dialogueId: 'd019',
+    },
+    {
+      id: 'usa_outlet_tip',
+      label: '아울렛 & 팁 계산',
+      desc: '미국 아울렛 쇼핑과 식당 팁·세금 계산',
+      places: ['restaurant', 'shopping'],
+      dialogueId: 'd004',
+    },
+  ],
+  canada: [
+    {
+      id: 'all',
+      label: '전체 여정',
+      desc: '공항부터 병원·약국까지 10곳 순서대로',
+      places: ['airport', 'immigration', 'hotel', 'restaurant', 'directions', 'shopping', 'cafe', 'transit', 'sightseeing', 'hospital'],
+    },
+    {
+      id: 'ca_airport_restroom',
+      label: '공항 화장실 → 호텔',
+      desc: '밴쿠버 공항 화장실(washroom)·스카이트레인·숙소',
+      places: ['airport', 'directions', 'hotel'],
+      keywords: ['washroom', 'restroom', 'skytrain', 'cabin', 'airport', 'hotel', 'check in'],
+      dialogueId: 'd002',
+    },
+    {
+      id: 'ca_park_rental',
+      label: '국립공원 렌터카·길 찾기',
+      desc: '캐나다 렌터카 인수·공원 패스·길 묻기',
+      places: ['transit', 'directions', 'sightseeing'],
+      dialogueId: 'd016',
+    },
+    {
+      id: 'ca_cafe_winter',
+      label: '카페(더블더블) & 쇼핑',
+      desc: '캐나다 카페 주문과 방한용품 쇼핑',
+      places: ['cafe', 'shopping'],
+      dialogueId: 'd013',
+    },
+  ],
+  uk: [
+    {
+      id: 'all',
+      label: '전체 여정',
+      desc: '공항부터 병원·약국까지 10곳 순서대로',
+      places: ['airport', 'immigration', 'hotel', 'restaurant', 'directions', 'shopping', 'cafe', 'transit', 'sightseeing', 'hospital'],
+    },
+    {
+      id: 'uk_tube_hotel',
+      label: '히드로 공항 → 튜브·호텔',
+      desc: '런던 입국심사·지하철 튜브(오이스터 카드)·호텔',
+      places: ['airport', 'immigration', 'transit', 'hotel'],
+      dialogueId: 'd003',
+    },
+    {
+      id: 'uk_pub_takeaway',
+      label: '펍·애프터눈 티 & 계산',
+      desc: '영국식 식당 주문·포장(takeaway)·계산서',
+      places: ['restaurant', 'cafe'],
+      dialogueId: 'd010',
+    },
+    {
+      id: 'uk_museum_book',
+      label: '박물관·서점 & 길 찾기',
+      desc: '런던 박물관 무료 입장·서점(bookshop)·길 묻기',
+      places: ['sightseeing', 'directions', 'shopping'],
+      dialogueId: 'd017',
+    },
+  ],
+  australia: [
+    {
+      id: 'all',
+      label: '전체 여정',
+      desc: '공항부터 병원·약국까지 10곳 순서대로',
+      places: ['airport', 'immigration', 'hotel', 'restaurant', 'directions', 'shopping', 'cafe', 'transit', 'sightseeing', 'hospital'],
+    },
+    {
+      id: 'au_tram_hotel',
+      label: '시드니 공항 → 트램·호텔',
+      desc: '시드니 공항·시티 트램·항구 페리·호텔',
+      places: ['airport', 'transit', 'directions', 'hotel'],
+      dialogueId: 'd007',
+    },
+    {
+      id: 'au_beach_safety',
+      label: '해변 투어 & 약국·응급',
+      desc: '선크림·산호초 투어·햇볕 화상 약국',
+      places: ['sightseeing', 'hospital'],
+      dialogueId: 'd018',
+    },
+    {
+      id: 'au_brunch_shop',
+      label: '브런치(플랫화이트) & 쇼핑',
+      desc: '호주 브런치 카페 주문과 기념품 쇼핑',
+      places: ['cafe', 'restaurant', 'shopping'],
+      dialogueId: 'd014',
+    },
+  ],
+};
+
+let flightFromId = null;
+
+function renderTravelMap(allWords, dialogues = [], travelExtra = { regional: [], advanced: [] }) {
   activeTab = 'travel';
   currentView = 'travel';
   const travelMap = getTravelMap();
   const frontier = getCurrentFrontierStone(travelMap);
+  const selectedDestId = getSelectedTravelDest();
+  const selectedTrackId = getSelectedTravelTrack();
+  const activeDest =
+    WORLD_DESTINATIONS.find((d) => d.id === selectedDestId) || WORLD_DESTINATIONS[0];
+  const regionalWords = (travelExtra.regional || []).filter(
+    (w) => w.region === activeDest.id
+  );
+  const countryTracks = [
+    ...(COUNTRY_TRACKS[activeDest.id] || COUNTRY_TRACKS.usa),
+    ...(regionalWords.length > 0
+      ? [
+          {
+            id: 'regional',
+            label: activeDest.goLabel,
+            desc: `${activeDest.name} 현지 문화·특화 표현 (10문제 / 총 ${regionalWords.length}문제)`,
+            places: TRAVEL_PLACES.map((p) => p.id),
+            isRegional: true,
+          },
+        ]
+      : []),
+  ];
+  const activeTrack =
+    countryTracks.find((t) => t.id === selectedTrackId) || countryTracks[0];
 
-  const nodesHtml = TRAVEL_PLACES.map((place, placeIndex) => {
-    const unlocked = isStoneUnlocked(travelMap, placeIndex, 1);
-    const stamp = travelMap.stamps?.[place.id];
-    const stone5Stars = travelMap.stones?.[`${place.id}-5`]?.stars || 0;
-    const isCurrent = frontier.placeId === place.id;
-    const alignClass = placeIndex % 2 === 0 ? 'is-left' : 'is-right';
+  const isFlying = Boolean(flightFromId);
+  flightFromId = null;
 
-    let stateClass = 'is-locked';
-    let statusLine = '🔒 잠김';
-    if (stamp) {
-      stateClass = 'is-completed';
-      statusLine = `도장 획득 ${'★'.repeat(Math.max(1, stone5Stars))}`;
-    } else if (isCurrent || unlocked) {
-      stateClass = 'is-current';
-      statusLine = isCurrent
-        ? `현재 위치 · 돌 ${frontier.stone} / 5`
-        : '도전 가능';
-    }
+  const subwayStations = [
+    { id: 'origin', name: '서울', flag: '🇰🇷', selectable: false },
+    ...WORLD_DESTINATIONS.map((d) => ({ ...d, selectable: true })),
+  ];
 
-    const connectorHtml =
-      placeIndex < TRAVEL_PLACES.length - 1
-        ? `<div class="zigzag-dots" aria-hidden="true"><span></span><span></span><span></span></div>`
-        : '';
-
-    return `
-      <div class="zigzag-row ${alignClass}">
+  const subwayHtml = subwayStations
+    .map((st) => {
+      const isActive = st.id === activeDest.id;
+      if (!st.selectable) {
+        return `
+          <div class="subway-station is-origin">
+            <span class="subway-dot"></span>
+            <span class="subway-label">${st.flag} ${st.name}</span>
+          </div>
+        `;
+      }
+      return `
         <button
           type="button"
-          class="zigzag-place-btn ${stateClass}"
-          data-place-id="${escapeHtml(place.id)}"
-          ${unlocked ? '' : 'disabled'}
-          aria-label="${escapeHtml(place.name)} ${statusLine}"
+          class="subway-station ${isActive ? 'is-active' : ''}"
+          data-dest-id="${st.id}"
+          aria-label="${st.name} ${st.city}"
         >
-          <span class="zigzag-circle" aria-hidden="true">
-            ${unlocked ? place.icon : '🔒'}
-          </span>
-          <span class="zigzag-info">
-            <span class="zigzag-name">${escapeHtml(place.name)}</span>
-            <span class="zigzag-status">${statusLine}</span>
-          </span>
+          ${isActive ? `<span class="subway-plane ${isFlying ? 'is-flying' : ''}" aria-hidden="true">✈️</span>` : ''}
+          <span class="subway-dot"></span>
+          <span class="subway-label">${st.flag} ${st.name}</span>
         </button>
-      </div>
-      ${connectorHtml}
-    `;
-  }).join('');
+      `;
+    })
+    .join('');
+
+  const tracksHtml = countryTracks
+    .map(
+      (track) => `
+      <button
+        type="button"
+        class="track-chip ${track.id === activeTrack.id ? 'is-selected' : ''}"
+        data-track-id="${track.id}"
+      >
+        ${escapeHtml(track.label)}
+      </button>
+    `
+    )
+    .join('');
+
+  const visiblePlaces = TRAVEL_PLACES.filter((p) =>
+    activeTrack.places.includes(p.id)
+  );
+
+  const nodesHtml = visiblePlaces
+    .map((place) => {
+      const placeIndex = TRAVEL_PLACES.findIndex((p) => p.id === place.id);
+      const unlocked = isStoneUnlocked(travelMap, placeIndex, 1);
+      const stamp = travelMap.stamps?.[place.id];
+      const stone5Stars = travelMap.stones?.[`${place.id}-5`]?.stars || 0;
+      const isCurrent = frontier.placeId === place.id;
+      const doneCourses = [1, 2, 3, 4, 5].filter(
+        (s) => (travelMap.stones?.[`${place.id}-${s}`]?.stars || 0) > 0
+      ).length;
+
+      let stateClass = 'is-locked';
+      let statusLine = '이전 장소 완료 시 열림';
+      if (stamp) {
+        stateClass = 'is-completed';
+        statusLine = `도장 획득 ${'★'.repeat(Math.max(1, stone5Stars))}`;
+      } else if (isCurrent || unlocked) {
+        stateClass = 'is-current';
+        statusLine = isCurrent
+          ? `현재 위치 · ${frontier.stone} / 5코스`
+          : '도전 가능';
+      }
+
+      const dotsHtml = [1, 2, 3, 4, 5]
+        .map(
+          (s) =>
+            `<span class="route-mini-dot ${(travelMap.stones?.[`${place.id}-${s}`]?.stars || 0) > 0 ? 'is-done' : ''}"></span>`
+        )
+        .join('');
+
+      return `
+        <div class="route-stop ${stateClass}">
+          <div class="route-marker" aria-hidden="true">
+            ${unlocked ? place.icon : '🔒'}
+          </div>
+          <button
+            type="button"
+            class="route-card ${stateClass}"
+            data-place-id="${escapeHtml(place.id)}"
+            ${unlocked ? '' : 'disabled'}
+            aria-label="${escapeHtml(place.name)} ${statusLine}"
+          >
+            <div class="route-card-main">
+              <span class="route-name">${escapeHtml(place.name)}</span>
+              <span class="route-status">${statusLine}</span>
+              <div class="route-mini-dots" aria-label="완료 코스 ${doneCourses} / 5">${dotsHtml}</div>
+            </div>
+            <span class="route-action-pill" aria-hidden="true">
+              ${!unlocked ? '잠김' : stamp ? '다시 보기' : '출발 →'}
+            </span>
+          </button>
+        </div>
+      `;
+    })
+    .join('');
 
   appEl.innerHTML = `
     <div class="app-container has-bottom-nav">
       ${renderNoticeHtml()}
-      <h1 class="page-title">나의 여행 지도</h1>
-      <div class="zigzag-map" aria-label="장소 6곳 지그재그 지도">
+      <div>
+        <h1 class="page-title">나의 여행 지도</h1>
+        <p class="page-subtitle">나라를 눌러 이동하고 상황별 트랙을 선택해 보세요.</p>
+      </div>
+
+      <section class="world-map-card" aria-label="여행 노선">
+        <div class="world-map-header">
+          <span class="world-location-badge">📍 내 위치: ${activeDest.flag} ${activeDest.name} (${activeDest.city})</span>
+          <span class="world-theme-note">${escapeHtml(activeDest.theme)}</span>
+        </div>
+
+        <div class="subway-line" role="group" aria-label="나라별 노선도">
+          ${subwayHtml}
+        </div>
+      </section>
+
+      <section class="home-card" aria-label="상황 트랙 선택">
+        <h2 class="home-card-title">${activeDest.flag} ${escapeHtml(activeDest.name)} 상황 트랙 선택</h2>
+        <div class="track-chips" role="group" aria-label="상황 트랙">
+          ${tracksHtml}
+        </div>
+        <p class="home-card-sub">${escapeHtml(activeTrack.desc)}</p>
+        ${
+          activeTrack.id !== 'all'
+            ? `<button type="button" class="btn-primary" id="start-track-quiz-btn">🎯 ${escapeHtml(activeTrack.label)} ${activeTrack.isRegional ? `(10문제 / 총 ${regionalWords.length}문제)` : '풀기 (10문제)'}</button>`
+            : ''
+        }
+      </section>
+
+      <div class="route-timeline" aria-label="장소별 여정">
         ${nodesHtml}
       </div>
     </div>
@@ -826,11 +1114,80 @@ function renderTravelMap(allWords, dialogues = []) {
   bindNoticeClose();
   bindBottomNavEvents();
 
-  appEl.querySelectorAll('.zigzag-place-btn:not(:disabled)').forEach((btn) => {
+  const selectDestination = (destId) => {
+    if (destId === activeDest.id) return;
+    flightFromId = activeDest.id;
+    setSelectedTravelDest(destId);
+    renderTravelMap(allWords, dialogues, travelExtra);
+  };
+
+  appEl.querySelectorAll('[data-dest-id]').forEach((el) => {
+    el.addEventListener('click', () => selectDestination(el.dataset.destId));
+  });
+
+  appEl.querySelectorAll('[data-track-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setSelectedTravelTrack(btn.dataset.trackId);
+      renderTravelMap(allWords, dialogues, travelExtra);
+    });
+  });
+
+  document
+    .getElementById('start-track-quiz-btn')
+    ?.addEventListener('click', () => {
+      if (activeTrack.isRegional) {
+        currentView = 'quiz';
+        renderQuizView({
+          container: appEl,
+          title: `${activeDest.flag} ${activeDest.goLabel}`,
+          course: selectedCourse,
+          words: regionalWords,
+          poolWords: [...allWords, ...regionalWords],
+          onBack: () => renderTravelMap(allWords, dialogues, travelExtra),
+          onSaveError: setNotice,
+        });
+        return;
+      }
+      const placeWords = allWords.filter((w) =>
+        activeTrack.places.includes(w.place)
+      );
+      let trackWords = [...regionalWords.slice(0, 5), ...placeWords];
+      if (activeTrack.keywords) {
+        const matched = [...regionalWords, ...allWords].filter((w) =>
+          activeTrack.keywords.some((kw) =>
+            `${w.word} ${w.example}`.toLowerCase().includes(kw)
+          )
+        );
+        if (matched.length >= 6) {
+          trackWords = [...matched, ...placeWords];
+        }
+      }
+      const uniqueMap = new Map();
+      for (const item of trackWords) {
+        if (!uniqueMap.has(item.id)) uniqueMap.set(item.id, item);
+      }
+      trackWords = [...uniqueMap.values()];
+      const followUpDlg = activeTrack.dialogueId
+        ? dialogues.find((d) => d.id === activeTrack.dialogueId) || null
+        : null;
+      currentView = 'quiz';
+      renderQuizView({
+        container: appEl,
+        title: `${activeDest.name} · ${activeTrack.label}`,
+        course: selectedCourse,
+        words: trackWords,
+        poolWords: allWords,
+        followUpDialogue: followUpDlg,
+        onBack: () => renderTravelMap(allWords, dialogues, travelExtra),
+        onSaveError: setNotice,
+      });
+    });
+
+  appEl.querySelectorAll('.route-card:not(:disabled)').forEach((btn) => {
     btn.addEventListener('click', () => {
       const placeObj = TRAVEL_PLACES.find((p) => p.id === btn.dataset.placeId);
       if (placeObj) {
-        renderPlaceStones(placeObj, allWords, dialogues);
+        renderPlaceStones(placeObj, allWords, dialogues, travelExtra);
       }
     });
   });
@@ -876,9 +1233,12 @@ async function renderDaySelect() {
     if (!selectedCourse || currentView !== 'day') return;
 
     if (selectedCourse.id === 'travel') {
-      const dialogues = await loadDialogues();
+      const [dialogues, travelExtra] = await Promise.all([
+        loadDialogues(),
+        loadTravelExtra(),
+      ]);
       if (!selectedCourse || currentView !== 'day') return;
-      renderTravelMap(allWords, dialogues);
+      renderTravelMap(allWords, dialogues, travelExtra);
       return;
     }
 

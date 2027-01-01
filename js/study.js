@@ -388,6 +388,7 @@ export function renderQuizView({
   mixChoiceReview = false,
   noHints = false,
   isReview = false,
+  followUpDialogue = null,
   onQuizComplete = null,
   onBack,
   onSaveError,
@@ -557,7 +558,7 @@ export function renderQuizView({
               다시 풀기
             </button>
             <button type="button" class="btn-primary" id="quiz-done-btn">
-              다음 ▶
+              ${followUpDialogue ? '대화 정리 시작 ▶' : '다음 ▶'}
             </button>
           </div>
         </section>
@@ -565,7 +566,18 @@ export function renderQuizView({
     `;
 
     document.getElementById('quiz-back-btn').addEventListener('click', onBack);
-    document.getElementById('quiz-done-btn').addEventListener('click', onBack);
+    document.getElementById('quiz-done-btn').addEventListener('click', () => {
+      if (followUpDialogue) {
+        renderDialogueView({
+          container,
+          dialogue: followUpDialogue,
+          onBack,
+          onSaveError,
+        });
+      } else {
+        onBack();
+      }
+    });
     document.getElementById('quiz-retry-btn').addEventListener('click', () => {
       renderQuizView({
         container,
@@ -577,6 +589,7 @@ export function renderQuizView({
         mixChoiceReview,
         noHints,
         isReview,
+        followUpDialogue,
         onQuizComplete,
         onBack,
         onSaveError,
@@ -641,6 +654,13 @@ export function renderQuizView({
       usedAudioHint = false;
       questionStatus = 'playing';
       renderQuestion();
+    } else if (followUpDialogue) {
+      renderDialogueView({
+        container,
+        dialogue: followUpDialogue,
+        onBack,
+        onSaveError,
+      });
     } else {
       renderResult();
     }
@@ -742,6 +762,10 @@ export function renderQuizView({
     });
     document.getElementById('dictation-slow-btn')?.addEventListener('click', () => {
       speakWord(item.example, 0.7);
+    });
+    document.getElementById('dictation-skip-btn')?.addEventListener('click', () => {
+      if (questionStatus !== 'playing') return;
+      goToNext();
     });
 
     if (isDictation && hasSpeech) {
@@ -876,6 +900,16 @@ export function renderQuizView({
                   </div>
                 `
                 : `
+                  ${
+                    hasSpeech
+                      ? `
+                        <div class="audio-group">
+                          <span class="audio-group-label">문장 듣기</span>
+                          ${renderSpeakPairHtml({ idPrefix: 'order-example', label: '문장 듣기' })}
+                        </div>
+                      `
+                      : ''
+                  }
                   <button type="button" class="btn-primary quiz-next-btn" id="quiz-next-btn">
                     ${currentIndex < quizItems.length - 1 ? '다음 문제 →' : !isExtraReviewRound && missedItems.length > 0 ? '추가 복습 시작 →' : '결과 보기'}
                   </button>
@@ -973,6 +1007,15 @@ export function renderQuizView({
         }
       });
 
+      document.getElementById('order-example-btn')?.addEventListener('click', () => {
+        speakWord(item.example, 1);
+      });
+      document
+        .getElementById('order-example-slow-btn')
+        ?.addEventListener('click', () => {
+          speakWord(item.example, 0.7);
+        });
+
       document.getElementById('quiz-next-btn')?.addEventListener('click', goToNext);
     }
 
@@ -1036,11 +1079,16 @@ export function renderQuizView({
               isDictation
                 ? `
                   <div class="dictation-prompt">
-                    <p class="quiz-example-ko">${escapeHtml(item.exampleKo || item.meaning)}</p>
                     <div class="speak-pair">
                       <button type="button" class="btn-secondary btn-top" id="dictation-play-btn">🔊 문장 듣기</button>
                       <button type="button" class="icon-speak-btn icon-speak-slow" id="dictation-slow-btn">0.7x</button>
                     </div>
+                    <p class="quiz-example-en ${sentenceSizeClass}">${blankSentenceHtml}</p>
+                    ${
+                      item.exampleKo
+                        ? `<p class="quiz-example-ko">${escapeHtml(item.exampleKo)}</p>`
+                        : ''
+                    }
                   </div>
                 `
                 : `
@@ -1065,7 +1113,6 @@ export function renderQuizView({
               autocapitalize="none"
               spellcheck="false"
               inputmode="text"
-              maxlength="${Math.max(1, letterCount)}"
               aria-label="빈칸 정답 입력"
             />
             <button
@@ -1080,7 +1127,18 @@ export function renderQuizView({
           ${
             noHints
               ? `<p class="no-hints-notice">도장 시험: 힌트와 듣고 풀기를 사용할 수 없습니다.</p>`
-              : `
+              : isDictation
+                ? `
+                  <div class="quiz-half-actions">
+                    <button type="button" class="btn-secondary" id="quiz-hint-btn">
+                      힌트 더 보기
+                    </button>
+                    <button type="button" class="btn-secondary" id="dictation-skip-btn">
+                      건너뛰기 →
+                    </button>
+                  </div>
+                `
+                : `
                 <div class="quiz-half-actions">
                   <button type="button" class="btn-secondary" id="quiz-hint-btn">
                     힌트 더 보기
@@ -1125,18 +1183,44 @@ export function renderQuizView({
     const slotEls = [...container.querySelectorAll('.blank-char')];
 
     function syncSlotsFromInput() {
-      const cleaned = inputEl.value
+      const cleanedInput = inputEl.value.replace(/[^a-zA-Z0-9 ]/g, '');
+      if (inputEl.value !== cleanedInput) {
+        inputEl.value = cleanedInput;
+      }
+      const lettersOnly = cleanedInput
         .replace(/[^a-zA-Z0-9]/g, '')
         .slice(0, letterCount);
-      if (inputEl.value !== cleaned) {
-        inputEl.value = cleaned;
-      }
       slotEls.forEach((slotEl, idx) => {
-        const ch = cleaned[idx] || '';
+        const ch = lettersOnly[idx] || '';
         slotEl.textContent = ch;
         slotEl.classList.toggle('is-filled', Boolean(ch));
-        slotEl.classList.toggle('is-active', idx === cleaned.length);
+        slotEl.classList.toggle('is-active', idx === lettersOnly.length);
+        slotEl.classList.remove('is-slot-correct', 'is-slot-wrong');
       });
+    }
+
+    function highlightSlotDiff(userRaw) {
+      const lettersOnly = String(userRaw || '').replace(/[^a-zA-Z0-9]/g, '');
+      let matchedPrefix = 0;
+      let prefixBroken = false;
+      slotEls.forEach((slotEl, idx) => {
+        const expected = (slotEl.dataset.expected || '').toLowerCase();
+        const typed = (lettersOnly[idx] || '').toLowerCase();
+        if (!typed) {
+          prefixBroken = true;
+          slotEl.classList.remove('is-slot-correct', 'is-slot-wrong');
+          return;
+        }
+        const isMatch = typed === expected;
+        if (isMatch && !prefixBroken) {
+          matchedPrefix += 1;
+        } else {
+          prefixBroken = true;
+        }
+        slotEl.classList.toggle('is-slot-correct', isMatch);
+        slotEl.classList.toggle('is-slot-wrong', !isMatch);
+      });
+      return matchedPrefix;
     }
 
     function fillSlotsWithCorrectAnswer() {
@@ -1158,6 +1242,10 @@ export function renderQuizView({
     });
     document.getElementById('dictation-slow-btn')?.addEventListener('click', () => {
       speakWord(item.example, 0.7);
+    });
+    document.getElementById('dictation-skip-btn')?.addEventListener('click', () => {
+      if (questionStatus !== 'playing') return;
+      goToNext();
     });
 
     if (isDictation && hasSpeech) {
@@ -1341,12 +1429,16 @@ export function renderQuizView({
 
       attempts += 1;
       if (attempts === 1) {
+        const matchedCount = highlightSlotDiff(userValue);
+        const hintMsg =
+          matchedCount > 0
+            ? `앞 ${matchedCount}글자는 맞았어요! 빨간색 부분만 고쳐 보세요.`
+            : '틀린 부분을 고쳐서 한 번 더 입력해 보세요!';
         feedbackArea.innerHTML = `
           <div class="quiz-feedback is-retry" role="status">
-            틀렸습니다. 한 번 더 입력해 보세요!
+            ${hintMsg}
           </div>
         `;
-        inputEl.select();
         inputEl.focus();
       } else {
         questionStatus = 'wrong';
@@ -1627,15 +1719,16 @@ export function renderDialogueView({
       const slotEls = [...container.querySelectorAll('.blank-char')];
 
       inputEl.addEventListener('input', () => {
-        const cleaned = inputEl.value.replace(/[^a-zA-Z0-9]/g, '');
-        if (inputEl.value !== cleaned) {
-          inputEl.value = cleaned;
+        const cleanedInput = inputEl.value.replace(/[^a-zA-Z0-9 ]/g, '');
+        if (inputEl.value !== cleanedInput) {
+          inputEl.value = cleanedInput;
         }
+        const lettersOnly = cleanedInput.replace(/[^a-zA-Z0-9]/g, '');
         slotEls.forEach((slotEl, idx) => {
-          const ch = cleaned[idx] || '';
+          const ch = lettersOnly[idx] || '';
           slotEl.textContent = ch;
           slotEl.classList.toggle('is-filled', Boolean(ch));
-          slotEl.classList.toggle('is-active', idx === cleaned.length);
+          slotEl.classList.toggle('is-active', idx === lettersOnly.length);
         });
       });
 

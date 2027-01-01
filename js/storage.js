@@ -14,6 +14,8 @@ const DAILY_GOAL_KEY = 'english_app_daily_goal';
 const LAST_STUDY_KEY = 'english_app_last_study';
 const WEEKLY_STATS_KEY = 'english_app_weekly_stats';
 const SOUND_ENABLED_KEY = 'english_app_sound_enabled';
+const TRAVEL_DEST_KEY = 'english_app_travel_dest';
+const TRAVEL_TRACK_KEY = 'english_app_travel_track';
 const COURSE_IDS = ['middle', 'csat', 'toeic', 'travel'];
 const STAGE_INTERVALS = [0, 1, 3, 7, 14, 30];
 
@@ -24,6 +26,10 @@ export const TRAVEL_PLACES = [
   { id: 'restaurant', name: '식당', stampTitle: '식당 마스터', icon: '🍽️', souvenir: '미니 메뉴판', souvenirIcon: '📜' },
   { id: 'directions', name: '길 찾기', stampTitle: '길 찾기 마스터', icon: '🧭', souvenir: '황금 나침반', souvenirIcon: '🧭' },
   { id: 'shopping', name: '쇼핑', stampTitle: '쇼핑 마스터', icon: '🛍️', souvenir: '기념품 에코백', souvenirIcon: '👜' },
+  { id: 'cafe', name: '카페', stampTitle: '카페 마스터', icon: '☕', souvenir: '라떼 아트 컵', souvenirIcon: '☕' },
+  { id: 'transit', name: '교통·렌터카', stampTitle: '교통 마스터', icon: '🚆', souvenir: '교통 패스', souvenirIcon: '🚆' },
+  { id: 'sightseeing', name: '관광지', stampTitle: '관광 마스터', icon: '🎟️', souvenir: '관광 티켓', souvenirIcon: '🎟️' },
+  { id: 'hospital', name: '병원·약국', stampTitle: '응급 마스터', icon: '🏥', souvenir: '구급 파우치', souvenirIcon: '🩹' },
 ];
 
 export function getLocalDateString(offsetDays = 0) {
@@ -41,7 +47,9 @@ export function getLocalDateString(offsetDays = 0) {
 
 export function inferCourseIdFromWordId(wordId) {
   if (!wordId) return null;
-  if (wordId.startsWith('tr')) return 'travel';
+  if (wordId.startsWith('tr') || wordId.startsWith('tx') || wordId.startsWith('ta')) {
+    return 'travel';
+  }
   if (wordId.startsWith('m')) return 'middle';
   if (wordId.startsWith('c')) return 'csat';
   if (wordId.startsWith('t')) return 'toeic';
@@ -424,21 +432,21 @@ export function getWeeklyStats() {
   try {
     const raw = localStorage.getItem(WEEKLY_STATS_KEY);
     if (!raw) {
-      return { weekKey, days: [], newCount: 0, reviewCount: 0, targetDays: 4 };
+      return { weekKey, days: [], newCount: 0, reviewCount: 0, targetDays: 7 };
     }
     const parsed = JSON.parse(raw);
     if (parsed?.weekKey !== weekKey) {
-      return { weekKey, days: [], newCount: 0, reviewCount: 0, targetDays: 4 };
+      return { weekKey, days: [], newCount: 0, reviewCount: 0, targetDays: 7 };
     }
     return {
       weekKey,
       days: Array.isArray(parsed.days) ? parsed.days : [],
       newCount: Number(parsed.newCount) || 0,
       reviewCount: Number(parsed.reviewCount) || 0,
-      targetDays: 4,
+      targetDays: 7,
     };
   } catch {
-    return { weekKey, days: [], newCount: 0, reviewCount: 0, targetDays: 4 };
+    return { weekKey, days: [], newCount: 0, reviewCount: 0, targetDays: 7 };
   }
 }
 
@@ -454,6 +462,30 @@ export function recordWeeklyActivity({ isNewWord = false, isReviewCorrect = fals
     localStorage.setItem(WEEKLY_STATS_KEY, JSON.stringify(stats));
   } catch {
     // 저장소 예외 무시
+  }
+}
+
+export function getSelectedTravelDest() {
+  return localStorage.getItem(TRAVEL_DEST_KEY) || 'usa';
+}
+
+export function setSelectedTravelDest(destId) {
+  try {
+    localStorage.setItem(TRAVEL_DEST_KEY, destId);
+  } catch {
+    // 무시
+  }
+}
+
+export function getSelectedTravelTrack() {
+  return localStorage.getItem(TRAVEL_TRACK_KEY) || 'all';
+}
+
+export function setSelectedTravelTrack(trackId) {
+  try {
+    localStorage.setItem(TRAVEL_TRACK_KEY, trackId);
+  } catch {
+    // 무시
   }
 }
 

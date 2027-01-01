@@ -101,6 +101,24 @@ button:disabled {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  animation: page-slide-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes page-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-container {
+    animation: none;
+  }
 }
 
 .app-container.has-bottom-nav {
@@ -823,6 +841,14 @@ button:disabled {
 
 .blank-char.is-active { border-bottom-width: 4px; }
 .blank-char.is-filled { color: var(--text); }
+.blank-char.is-slot-correct {
+  color: var(--correct-text);
+  border-bottom-color: var(--correct-border);
+}
+.blank-char.is-slot-wrong {
+  color: var(--wrong-text);
+  border-bottom-color: var(--wrong-border);
+}
 .blank-char.is-completed {
   color: var(--correct-text);
   border-bottom-color: var(--correct-border);
@@ -1106,107 +1132,279 @@ button:disabled {
   font-size: 16px;
 }
 
-/* 지그재그 장소 지도 */
-.zigzag-map {
+/* 세계 지도 & 비행 경로 & 상황 트랙 */
+.world-map-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.world-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.world-location-badge {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.world-theme-note {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* 지하철 노선도 스타일 나라 선택 */
+.subway-line {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 22px 4px 4px;
+  align-items: start;
+}
+
+.subway-line::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: 10%;
+  right: 10%;
+  height: 5px;
+  background-color: var(--accent);
+  border-radius: 999px;
+}
+
+.subway-station {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 8px 0;
+  gap: 6px;
+  padding: 0;
+  min-height: 48px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  z-index: 1;
 }
 
-.zigzag-row {
-  width: 100%;
+.subway-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--surface);
+  border: 4px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.subway-station.is-origin .subway-dot {
+  border-color: var(--text-muted);
+}
+
+.subway-station.is-active .subway-dot {
+  background-color: #FBBF24;
+  border-color: #D97706;
+  transform: scale(1.2);
+}
+
+.subway-label {
+  font-size: clamp(11px, 3vw, 13px);
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.subway-plane {
+  position: absolute;
+  top: -22px;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.subway-plane.is-flying {
+  animation: plane-arrive 0.55s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subway-plane.is-flying {
+    animation: none;
+  }
+}
+
+.dest-chips,
+.track-chips {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.zigzag-row.is-left {
-  justify-content: flex-start;
-  padding-left: 8px;
+.dest-chip,
+.track-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background-color: var(--soft-pill);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
 }
 
-.zigzag-row.is-right {
-  justify-content: flex-end;
-  padding-right: 8px;
+.dest-chip.is-selected,
+.track-chip.is-selected {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
 }
 
-.zigzag-place-btn {
+/* 여행 노선도 타임라인 */
+.route-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.route-timeline::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 26px;
+  width: 4px;
+  background-color: var(--border);
+  border-radius: 999px;
+}
+
+.route-stop {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: 22px;
-  border: 2px solid transparent;
-  background-color: var(--surface);
-  box-shadow: var(--shadow);
-  text-align: left;
-  max-width: 85%;
+  gap: 14px;
+  z-index: 1;
 }
 
-.zigzag-place-btn.is-current {
-  border-color: #F59E0B;
-}
-
-.zigzag-place-btn.is-completed {
-  border-color: var(--correct-border);
-}
-
-.zigzag-place-btn.is-locked {
-  opacity: 0.65;
-}
-
-.zigzag-circle {
+.route-marker {
   width: 56px;
   height: 56px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   flex-shrink: 0;
-  background-color: #DBEAFE;
+  background-color: #E2E8F0;
+  border: 3px solid var(--surface);
+  box-shadow: var(--shadow);
 }
 
-.zigzag-place-btn.is-current .zigzag-circle {
+.route-stop.is-current .route-marker {
   background-color: #FBBF24;
 }
 
-.zigzag-place-btn.is-completed .zigzag-circle {
+.route-stop.is-completed .route-marker {
   background-color: #DCFCE7;
 }
 
-.zigzag-place-btn.is-locked .zigzag-circle {
-  background-color: #E2E8F0;
+.route-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: left;
+  transition: transform 0.12s ease, border-color 0.15s ease;
 }
 
-.zigzag-info {
+.route-card.is-current {
+  border-color: #F59E0B;
+}
+
+.route-card.is-completed {
+  border-color: var(--correct-border);
+}
+
+.route-card.is-locked {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.route-card:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.route-card-main {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
+  min-width: 0;
 }
 
-.zigzag-name {
+.route-name {
   font-size: 18px;
   font-weight: 800;
 }
 
-.zigzag-status {
+.route-status {
   font-size: 14px;
   font-weight: 700;
   color: var(--text-muted);
 }
 
-.zigzag-dots {
+.route-mini-dots {
   display: flex;
-  gap: 6px;
-  justify-content: center;
+  gap: 5px;
+  margin-top: 2px;
 }
 
-.zigzag-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--border);
+.route-mini-dot {
+  width: 16px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--track-bg);
+}
+
+.route-mini-dot.is-done {
+  background-color: var(--correct-border);
+}
+
+.route-action-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: var(--soft-pill);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.route-card.is-current .route-action-pill {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.route-card.is-completed .route-action-pill {
+  background-color: var(--correct-bg);
+  color: var(--correct-text);
 }
 
 /* 여행회화 징검다리 지도 & 여권 */
@@ -1258,36 +1456,20 @@ button:disabled {
 
 .stone-path {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 6px 0;
-}
-
-.stone-path::before {
-  content: "";
-  position: absolute;
-  top: 24px;
-  bottom: 24px;
-  left: 50%;
-  width: 4px;
-  transform: translateX(-50%);
-  background-color: var(--border);
-  border-radius: 999px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 18px 0 4px;
+  align-items: stretch;
 }
 
 .stone-slot {
   position: relative;
   display: flex;
   justify-content: center;
+  min-width: 0;
   z-index: 1;
 }
-
-.stone-offset-1 { transform: translateX(-38px); }
-.stone-offset-2 { transform: translateX(0); }
-.stone-offset-3 { transform: translateX(38px); }
-.stone-offset-4 { transform: translateX(0); }
-.stone-offset-5 { transform: translateX(-38px); }
 
 .stone-btn {
   position: relative;
@@ -1295,11 +1477,12 @@ button:disabled {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  min-width: 112px;
-  min-height: 60px;
-  padding: 8px 14px;
-  border-radius: 20px;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  min-height: 68px;
+  padding: 8px 4px;
+  border-radius: 16px;
   border: 2px solid var(--border);
   background-color: var(--bg);
   color: var(--text);
@@ -1319,18 +1502,27 @@ button:disabled {
 }
 
 .stone-btn.is-locked {
-  opacity: 0.55;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
-.stone-num { font-size: 16px; font-weight: 800; }
-.stone-status { font-size: 14px; font-weight: 700; }
+.stone-num {
+  font-size: clamp(12px, 3.2vw, 15px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.stone-status {
+  font-size: clamp(11px, 3vw, 14px);
+  font-weight: 700;
+}
 
 .stone-character {
   position: absolute;
   top: -18px;
-  right: -10px;
-  font-size: 1.45rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.35rem;
   line-height: 1;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
 }
